@@ -10,7 +10,7 @@ import SwiftUI
 struct viewHome: View {
     var body: some View {
         VStack{
-            Image("victoriaHabour")
+            Image("imageVictoriaHabour")
                 .resizable()
                 .aspectRatio(contentMode: .fill)
                 .padding(.top, 30.0)
@@ -31,7 +31,7 @@ struct viewHome: View {
                     
                     Image(systemName: "arrow.counterclockwise")
                         .resizable()
-                        .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.lofiPink, .lofiBlue]), startPoint: .top, endPoint: .bottom))
+                        .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .top, endPoint: .bottom))
                         .frame(width: 30, height: 30)
                 }
                 .padding()
@@ -47,7 +47,7 @@ struct viewHome: View {
         
             HStack{
                 Rectangle()
-                    .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.lofiPink, .lofiBlue]), startPoint: .bottom, endPoint: .top)).opacity(0.9)
+                    .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top)).opacity(0.9)
                     .cornerRadius(20)
                     .frame(width: 180, height: 120)
                     .padding(.leading, 15)
@@ -69,7 +69,7 @@ struct viewHome: View {
                 Spacer()
                 
                 Rectangle()
-                    .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.lofiPink, .lofiBlue]), startPoint: .bottom, endPoint: .top)).opacity(0.9)
+                    .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top)).opacity(0.9)
                     .cornerRadius(20)
                     .frame(width: 180, height: 120)
                     .padding(.trailing, 15)

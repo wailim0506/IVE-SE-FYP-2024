@@ -39,7 +39,7 @@ struct ContentView: View {
                 }
 
         }
-        .accentColor(.lofiPink)
+        .accentColor(.colorLofiPink)
 
         
     }

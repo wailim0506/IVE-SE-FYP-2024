@@ -23,7 +23,7 @@ struct viewUser: View {
                             .frame(width: 80, height: 80)
                             .clipShape(Circle())
                             .overlay{
-                                Circle().stroke(.lofiPink, lineWidth: 6)
+                                Circle().stroke(.colorLofiPink, lineWidth: 6)
                             }
                         
                         VStack(alignment: .leading, spacing: 10) {
@@ -43,7 +43,7 @@ struct viewUser: View {
             Rectangle()
                 .cornerRadius(20)
                 .frame(width: 350, height: 80)
-                .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.lofiPink, .lofiBlue]), startPoint: .bottom, endPoint: .top)).opacity(0.85)
+                .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top)).opacity(0.85)
                 .overlay{
                     HStack {
                         Image(systemName: "envelope")

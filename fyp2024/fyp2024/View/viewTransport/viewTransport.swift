@@ -12,7 +12,7 @@ struct viewTransport: View {
     
     var textFieldBorder: some View {
             RoundedRectangle(cornerRadius: 20)
-            .stroke(LinearGradient(gradient: Gradient(colors: [.lofiPink, .lofiBlue]), startPoint: .bottom, endPoint: .top), lineWidth: 3.5)
+            .stroke(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top), lineWidth: 3.5)
                 .opacity(0.6)
         }
     
@@ -28,6 +28,66 @@ struct viewTransport: View {
         
         VStack{
             VStack {
+                HStack {
+                    Text("Search by : ")
+                        .foregroundColor(.secondary)
+                        .font(.subheadline)
+                        .padding(.leading, 15.0)
+                        .padding(.bottom, 10.0)
+                    
+                    ScrollView(.horizontal, showsIndicators: false){
+                        HStack{
+                            Button(action: {
+                                // 所需執行的內容
+                            }) {
+                                Text("Train")
+                                    .foregroundStyle(Color.purple)
+                                    .font(.subheadline)
+                                    .padding(.horizontal, 8)
+                                    .padding(10)
+                                    .overlay {
+                                        btnBorder
+                                    }
+                            }
+                            .padding(2)
+                            
+                            Button(action: {
+                                // 所需執行的內容
+                            }) {
+                                Text("Bus")
+                                    .foregroundStyle(Color.purple)
+                                    .font(.subheadline)
+                                    .padding(.horizontal, 8)
+                                    .padding(10)
+                                    .overlay {
+                                        btnBorder
+                                    }
+                            }
+                            .padding(2)
+                            
+                            Button(action: {
+                                // 所需執行的內容
+                            }) {
+                                Text("Location")
+                                    .foregroundStyle(Color.purple)
+                                    .font(.subheadline)
+                                    .padding(.horizontal, 8)
+                                    .padding(10)
+                                    .overlay {
+                                        btnBorder
+                                    }
+                            }
+                            .padding(2)
+                            
+                            Spacer()
+                        }
+                        .padding(.bottom, 5)
+                    }
+                    .padding(5)
+                    
+                }
+
+                
                 VStack {
                     TextField("Starting Point", text: $name)
                         .padding()
@@ -42,49 +102,10 @@ struct viewTransport: View {
                             textFieldBorder
                         }
                         .padding(.horizontal)
-                    
                 }
                 
-                ScrollView(.horizontal, showsIndicators: false){
+                ScrollView(.horizontal, showsIndicators: true){
                     HStack{
-                        Button(action: {
-                            // 所需執行的內容
-                        }) {
-                            Text("Train")
-                                .foregroundStyle(Color.purple)
-                                .font(.subheadline)
-                                .padding(.horizontal, 8)
-                                .padding(10)
-                                .overlay {
-                                    btnBorder
-                                }
-                        }
-                        
-                        Button(action: {
-                            // 所需執行的內容
-                        }) {
-                            Text("Bus")
-                                .foregroundStyle(Color.purple)
-                                .font(.subheadline)
-                                .padding(.horizontal, 8)
-                                .padding(10)
-                                .overlay {
-                                    btnBorder
-                                }
-                        }
-                        
-                        Button(action: {
-                            // 所需執行的內容
-                        }) {
-                            Text("Taxi")
-                                .foregroundStyle(Color.purple)
-                                .font(.subheadline)
-                                .padding(.horizontal, 8)
-                                .padding(10)
-                                .overlay {
-                                    btnBorder
-                                }
-                        }
                         
                         Button(action: {
                             // 所需執行的內容
@@ -98,6 +119,7 @@ struct viewTransport: View {
                                     btnBorder
                                 }
                         }
+                        .padding(2)
                         
                         Button(action: {
                             // 所需執行的內容
@@ -111,6 +133,7 @@ struct viewTransport: View {
                                     btnBorder
                                 }
                         }
+                        .padding(2)
                         
                         Spacer()
                     }
@@ -129,6 +152,7 @@ struct viewTransport: View {
                     viewListTransport()
 
                 }
+                .padding(.top, 1)
 //                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 Spacer()
             }

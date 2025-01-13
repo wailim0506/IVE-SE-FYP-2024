@@ -10,7 +10,7 @@ import SwiftUI
 struct btnSetting: View {
     var body: some View {
         Image(systemName: "gear")
-            .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.lofiPink, .lofiBlue]), startPoint: .top, endPoint: .bottom))
+            .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .top, endPoint: .bottom))
             .font(Font.system(size: 50))
             .frame(alignment: .center)
     }

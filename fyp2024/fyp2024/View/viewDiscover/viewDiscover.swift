@@ -13,14 +13,14 @@ struct viewDiscover: View {
     var textFieldBorder: some View {
             RoundedRectangle(cornerRadius: 20)
             .fill(Color.white)
-            .stroke(LinearGradient(gradient: Gradient(colors: [.lofiPink, .lofiBlue]), startPoint: .bottom, endPoint: .top), lineWidth: 3.5)
+            .stroke(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top), lineWidth: 3.5)
             .opacity(0.95)
                 .frame(width: 380, height: 50)
         }
     var buttonBorderShape: some View {
             Circle()
             .fill(Color.white)
-            .stroke(LinearGradient(gradient: Gradient(colors: [.lofiPink, .lofiBlue]), startPoint: .bottom, endPoint: .top), lineWidth: 3.5)
+            .stroke(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top), lineWidth: 3.5)
                 .opacity(0.9)
                 .frame(width: 70, height: 70)
         }

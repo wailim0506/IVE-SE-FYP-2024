@@ -19,7 +19,7 @@ struct viewRecent: View {
                 HStack{
                     Image(systemName: "clock.fill")
                         .resizable()
-                        .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.lofiPink, .lofiBlue]), startPoint: .top, endPoint: .bottom))
+                        .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .top, endPoint: .bottom))
                         .frame(width: 30, height: 30)
                     
                     Text("Activity")
@@ -29,11 +29,10 @@ struct viewRecent: View {
                         .padding(.trailing, 160.0)
                         .padding(.leading, 10.0)
                 }
-                
-                
-                
-                
+
             }
+            .frame(height: 85)
+            
             
             ScrollView(.vertical, showsIndicators: false){
                 viewActivityRecord()
