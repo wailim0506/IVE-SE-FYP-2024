@@ -1,0 +1,54 @@
+//
+//  list3dObjDownload.swift
+//  fyp2024
+//
+//  Created by Delta Lamda on 16/1/2025.
+//
+
+import SwiftUI
+
+struct viewDownload3dObj: View {
+    var name: String
+    var image: String
+    var description: String
+    
+    var body: some View {
+        HStack {
+            Image(image)
+                .resizable()
+                .frame(width: 85, height: 85)
+                .clipShape(Rectangle())
+                .cornerRadius(CGFloat(8))
+            Spacer()
+            VStack(alignment: .trailing, spacing: 3) {
+                Text(name)
+                    .foregroundStyle(.primary)
+                    .font(.title2)
+                Text(description)
+                    .foregroundStyle(.secondary)
+                    .font(.headline)
+                RoundedRectangle(cornerRadius: 10)
+                .foregroundStyle(Color.colorDarkLofiPink)
+                .opacity(0.9)
+                    .frame(width: 120, height: 30)
+                    .overlay{
+                        HStack {
+                            Text("Download")
+                                .foregroundStyle(Color.white)
+                                .font(.subheadline)
+                            Image(systemName: "arrow.down.circle")
+                                .resizable()
+                                .foregroundStyle(Color.white)
+                                .frame(width: 20, height: 20)
+                        }
+                    }
+            }
+            .padding(2)
+        }
+        .padding(4)
+    }
+}
+
+#Preview {
+    viewDownload3dObj(name:"123", image:"imageVictoriaHabour", description:"123")
+}

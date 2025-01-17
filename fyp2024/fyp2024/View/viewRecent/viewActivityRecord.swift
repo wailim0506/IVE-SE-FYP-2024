@@ -13,8 +13,6 @@ struct viewActivityRecord: View {
             .foregroundStyle(Color.colorDarkLofiPink)
             .opacity(0.3)
                 .frame(width: 360, height: 120)
-
-                
         }
     
     

@@ -1,0 +1,23 @@
+{
+  "images" : [
+    {
+      "filename" : "JumboFloatingRestaurantNight.jpg",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "JumboFloatingRestaurantNight 1.jpg",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "JumboFloatingRestaurantNight 2.jpg",
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

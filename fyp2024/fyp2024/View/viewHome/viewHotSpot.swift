@@ -8,64 +8,58 @@
 import SwiftUI
 
 struct viewHotSpot: View {
-    
-    var btn_pictureBox: some View {
-            Button(action: {
-                // 所需執行的內容
-            }) {
-                Image("imageBuddha")
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(width: 150, height: 200)
-                    .cornerRadius(15)
-            }
-            .padding(1)
-        }
-    
+
     var body: some View {
-        HStack{
-            Image(systemName: "flame.fill")
-                .resizable()
-                .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .top, endPoint: .bottom))
+        HStack{ //header
+            buttonSetView(image : "flame.fill", size :35, description: "")
                 .frame(width: 30, height: 30)
+                .padding(.top, 18)
+                .padding(.leading, -24.0)
+//            Image(systemName: "flame.fill")
+//                .resizable()
+//                .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .top, endPoint: .bottom))
+//                .frame(width: 30, height: 30)
             
             Text("HOT SPOT")
                 .font(.title)
                 .padding(.trailing, 140.0)
-                .padding(.leading, 10.0)
+                .padding(.leading, 8.0)
         }
-        
-        
-        ScrollView (.horizontal, showsIndicators: false) {
-            HStack{
-                Image("imageTaiKwun")
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(width: 150, height: 200)
-                    .cornerRadius(15)
-                
-                Image("imageStarFerry")
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(width: 150, height: 200)
-                    .cornerRadius(15)
-            
-                
-                Button(action: {
+            ScrollView (.horizontal, showsIndicators: false) {
+                HStack{
+                    NavigationLink {
+                        viewIntroNObjPage(name :"Victoria Habour", image : "imageVictoriaHabour")
+                    } label: {
+                        buttonLanscapeRectangle(image : "imageTaiKwun")
+                    }
+                    NavigationLink {
+                        viewHelp()
+                    } label: {
+                        buttonLanscapeRectangle(image : "imageJumboFloatingRestaurant")
+                    }
                     
-                }) {
-                    Image("imageBuddha")
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
-                        .frame(width: 150, height: 200)
-                        .cornerRadius(15)
+                    NavigationLink {
+                        viewHelp()
+                    } label: {
+                        buttonLanscapeRectangle(image : "imageNeonLight")
+                    }
+                    
+                    NavigationLink {
+                        viewHelp()
+                    } label: {
+                        buttonLanscapeRectangle(image : "imageBuddha")
+                    }
+
+                    NavigationLink {
+                        viewHelp()
+                    } label: {
+                        buttonLanscapeRectangle(image : "imageStarFerry")
+                    }
+                    
                 }
-                .padding(1)
-                
             }
-        }
-        .padding(.bottom, 10.0)
-        .padding(.horizontal, 5.0)
+            .padding(.top, -8)
+            .padding(.horizontal, 5.0)
     }
 }
 
