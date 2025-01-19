@@ -1,0 +1,37 @@
+function openEditModal() {
+    var name = $(this).parent().siblings('.name').text();
+    var id = $(this).parent().siblings('.id').text();
+    $('#editName').val(name);
+    $('#modelID').val(id);
+}
+
+$(document).ready(function () {
+    $('.editBtn').click(openEditModal);
+
+    $('#addModel').on('change', function () {
+        var fileNames = Array.from(this.files).map(file => file.name).join(', ');
+        $('#addModelFileNames').text(`Selected File: ${fileNames}`);
+    });
+
+    $('#addPreview').on('change', function () {
+        var fileNames = Array.from(this.files).map(file => file.name).join(', ');
+        $('#addImageFileNames').text(`Selected File: ${fileNames}`);
+    });
+
+    $('#editModel').on('change', function () {
+        var fileNames = Array.from(this.files).map(file => file.name).join(', ');
+        $('#editModelFileNames').text(`Selected File: ${fileNames}`);
+    });
+
+    $('#editPreview').on('change', function () {
+        var fileNames = Array.from(this.files).map(file => file.name).join(', ');
+        $('#editImageFileNames').text(`Selected File: ${fileNames}`);
+    });
+
+    $('.delBtn').click(function () {
+        var id = $(this).parent().siblings('.id').text();
+        if (confirm(`Are you sure you want to delete this model (ID: ${id})?`)) {
+            window.location.href = `../php/model.php?del=${id}`;
+        };
+    });
+});
