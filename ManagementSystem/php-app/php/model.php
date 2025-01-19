@@ -37,6 +37,7 @@ include 'databaseConnection.php';
         $sql = "INSERT INTO model (ModelID, ModelName, ModelFileName, PreviewImgName) VALUES ('$newID', '$name', '$file_name', '$preview_name')";
         if (mysqli_query($conn, $sql)) {
             echo "<script>console.log('Hot Spot added successfully!');</script>";
+            echo "<script>location.href='model.php?alert=addSuccess&id={$newID}';</script>";
         } else {
             echo "<script>console.log('Failed to add tourist place!');</script>";
         }
@@ -91,7 +92,7 @@ include 'databaseConnection.php';
         } else {
             echo "<script>console.log('Failed to update model!');</script>";
         }
-        echo "<script>location.href='model.php';</script>";
+        echo "<script>location.href='model.php?alert=editSuccess&id={$id}';</script>";
 
     }else if(isset($_GET['del'])){
         $id = $_GET['del'];
@@ -120,7 +121,21 @@ include 'databaseConnection.php';
         } else {
             echo "<script>console.log('Failed to delete model!');</script>";
         }
-        echo "<script>location.href='model.php';</script>";
+        echo "<script>location.href='model.php?alert=delSuccess&id={$id}';</script>";
+    }else if(isset($_GET['alert'])){
+        $alert = $_GET['alert'];
+        $id = $_GET['id'];
+        if ($alert == 'editSuccess') {
+            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo "Model {$id} updated successfully!";
+        }else if($alert == 'delSuccess'){
+            echo "<div class='alert alert-danger alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo "Model {$id} deleted successfully!";
+        }else if($alert == 'addSuccess'){
+            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo "Model {$id} added successfully!";
+        }
+        echo  "<button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button></div>";
     }
 ?>
 
@@ -143,7 +158,7 @@ include 'databaseConnection.php';
 <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
         <div class="container">
-            <a class="navbar-brand" href="#">AR Geospatial Manager</a>
+            <a class="navbar-brand" href="#">AR Geospatial Management System</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>

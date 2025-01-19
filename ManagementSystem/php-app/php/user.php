@@ -12,7 +12,7 @@
         $sql = "UPDATE user SET UserName='$editUserName', Email='$editUserEmail', JoinDate='$editJoinDate' WHERE UserID='$editUserID'";
         if (mysqli_query($conn, $sql)) {
             echo "<script>console.log('user updated successfully')</script>";
-            echo "<script>location.href='user.php'</script>";
+            echo "<script>location.href='user.php?alert=editSuccess&id={$editUserID}'</script>";
         }else{
             echo "<script>console.log('Error updating user: ".mysqli_error($conn)."')</script>";
         }
@@ -21,7 +21,7 @@
         $sql = "UPDATE user SET status='deleted' WHERE UserID='$delUserID'";
         if (mysqli_query($conn, $sql)) {
             echo "<script>console.log('user deleted successfully')</script>";
-            echo "<script>location.href='user.php'</script>";
+            echo "<script>location.href='user.php?alert=delSuccess&id={$delUserID}'</script>";
         }else{
             echo "<script>console.log('Error deleting user: ".mysqli_error($conn)."')</script>";
         }
@@ -41,11 +41,25 @@
         $sql = "INSERT INTO user (UserID, UserName, Email, Password, JoinDate, Status) VALUES ('$newUserID', '$addUserName', '$addUserEmail', '$addUserPassword', '$addJoinDate', 'active')";
         if (mysqli_query($conn, $sql)) {
             echo "<script>console.log('user added successfully')</script>";
-            echo "<script>location.href='user.php'</script>";
+            echo "<script>location.href='user.php?alert=addSuccess&id={$newUserID}'</script>";
         }else{
             echo "<script>console.log('Error adding user: ".mysqli_error($conn)."')</script>";
 
         }  
+    }else if (isset($_GET['alert'])){
+        $alert = $_GET['alert'];
+        $id = $_GET['id'];
+        if ($alert == 'editSuccess') {
+            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo " User {$id} updated successfully!";
+        } else if ($alert == 'delSuccess') {
+            echo "<div class='alert alert-danger alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo " User {$id} deleted successfully!";
+        } else if ($alert == 'addSuccess') {
+            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo " User {$id} added successfully!";
+        }
+        echo "<button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button></div>";
     }
 ?>
 
@@ -72,7 +86,7 @@
 <body>
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <div class="container">
-        <a class="navbar-brand" href="#">AR Geospatial Manager</a>
+        <a class="navbar-brand" href="#">AR Geospatial Management System</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>

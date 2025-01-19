@@ -32,10 +32,11 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
     $sql = "INSERT INTO hot_spot (HotSpotID, name, location, description, coverImage) VALUES ('$newID', '$name', '$location', '$description', '$file_name')";
     if (mysqli_query($conn, $sql)) {
         echo "<script>console.log('Hot Spot added successfully!');</script>";
+        echo "<script>location.href='hotSpot.php?alert=addSuccess&id={$newID}';</script>";
     } else {
         echo "<script>console.log('Failed to add tourist place!');</script>";
     }
-    
+
 } elseif (isset($_POST['editID']) && isset($_POST['editName']) && isset($_POST['editLocation'])) {
     $id = $_POST['editID'];
     $name = $_POST['editName'];
@@ -45,22 +46,36 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
     $result = mysqli_query($conn, $sql);
     if ($result) {
         echo "<script>console.log('Tourist place updated successfully!');</script>";
-        echo "<script>location.href='hotSpot.php';</script>";
+        echo "<script>location.href='hotSpot.php?alert=editSuccess&id={$id}';</script>";
     } else {
         echo "<script>console.log('Failed to update tourist place!');</script>";
     }
-} elseif (isset($_GET['del'])) {
+} else if (isset($_GET['del'])) {
     $id = $_GET['del'];
 
     $sql = "UPDATE hot_spot SET status='deleted' WHERE HotSpotID='$id'";
     $result = mysqli_query($conn, $sql);
     if ($result) {
         echo "<script>console.log('Tourist place deleted successfully!');</script>";
-        echo "<script>location.href='hotSpot.php';</script>";
+        echo "<script>location.href='hotSpot.php?alert=delSuccess&id={$id}';</script>";
     } else {
         echo "<script>console.log('Failed to delete tourist place!');</script>";
     }
-} 
+}else if (isset($_GET['alert'])){
+    $alert = $_GET['alert'];
+    $id = $_GET['id'];
+    if ($alert == 'editSuccess') {
+        echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+        echo " Hot Spot {$id} updated successfully!";
+    }else if($alert == 'delSuccess'){
+        echo "<div class='alert alert-danger alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+        echo " Hot Spot {$id} deleted successfully!";
+    }else if($alert == 'addSuccess'){
+        echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+        echo " Hot Spot {$id} added successfully!";
+    }
+    echo  "<button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button></div>";
+}
 ?>
 
 <!DOCTYPE html>
@@ -84,7 +99,7 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
 
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
         <div class="container">
-            <a class="navbar-brand" href="#">AR Geospatial Manager</a>
+            <a class="navbar-brand" href="#">AR Geospatial Management System</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -116,7 +131,6 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
             </div>
         </div>
     </nav>
-
     <div class="container mt-4 main" style='min-height: 85vh;'>
         <div class="row">
             <div class="col-md-12">

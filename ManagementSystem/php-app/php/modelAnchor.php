@@ -14,7 +14,7 @@
         $anchorID = $_POST['addAnchor'];
         $sql = "INSERT INTO model_anchor (ModelAnchorID, AnchorID, ModelID) VALUES ('$newRecordID','$anchorID', '$modelID')";
         if(mysqli_query($conn, $sql)){
-            echo "<script>window.location.href='modelAnchor.php';</script>";
+            echo "<script>window.location.href='modelAnchor.php?alert=addSuccess&id={$newRecordID}';</script>";
         }else{
             echo "<script>window.location.href='modelAnchor.php';</script>";
         }
@@ -24,7 +24,7 @@
         $anchorID = $_POST['editAnchor'];
         $sql = "UPDATE model_anchor SET AnchorID = '$anchorID', ModelID = '$modelID' WHERE ModelAnchorID = '$recordID'";
         if(mysqli_query($conn, $sql)){
-            echo "<script>window.location.href='modelAnchor.php';</script>";
+            echo "<script>window.location.href='modelAnchor.php?alert=editSuccess&id={$recordID}';</script>";
         }else{
             echo "<script>window.location.href='modelAnchor.php';</script>";
         }
@@ -32,12 +32,27 @@
         $recordID = $_GET['del'];
         $sql = "UPDATE model_anchor SET Status = 'deleted' WHERE ModelAnchorID = '$recordID'";
         if(mysqli_query($conn, $sql)){
-            echo "<script>window.location.href='modelAnchor.php';</script>";
+            echo "<script>window.location.href='modelAnchor.php?alert=delSuccess&id={$recordID}';</script>";
         }else{
             echo '<script>alert("Failed to delete record");</script>';
             echo "<script>window.location.href='modelAnchor.php';</script>";
         }
+    }else if (isset($_GET['alert'])){
+        $alert = $_GET['alert'];
+        $id = $_GET['id'];
+        if ($alert == 'editSuccess') {
+            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo " Model's Anchor {$id} updated successfully!";
+        }else if($alert == 'delSuccess'){
+            echo "<div class='alert alert-danger alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo " Model's Anchor {$id} deleted successfully!";
+        }else if($alert == 'addSuccess'){
+            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo " Model's Anchor {$id} added successfully!";
+        }
+        echo  "<button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button></div>";
     }
+
 ?>
 
 <!DOCTYPE html>
@@ -62,7 +77,7 @@
 
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
         <div class="container">
-            <a class="navbar-brand" href="#">AR Geospatial Manager</a>
+            <a class="navbar-brand" href="#">AR Geospatial Management System</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
