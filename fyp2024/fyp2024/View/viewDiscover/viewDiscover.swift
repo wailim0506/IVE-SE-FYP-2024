@@ -10,13 +10,6 @@ import MapKit
 
 struct viewDiscover: View {
     @State private var name = ""
-    var textFieldBorder: some View {
-            RoundedRectangle(cornerRadius: 20)
-            .fill(Color.white)
-            .stroke(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top), lineWidth: 3.5)
-            .opacity(0.95)
-                .frame(width: 380, height: 50)
-        }
     var buttonBorderShape: some View {
             Circle()
             .fill(Color.white)
@@ -30,11 +23,7 @@ struct viewDiscover: View {
             
             Map(initialPosition: .region(region))
             VStack{
-                textFieldBorder
-                    .overlay {
-                        TextField("Enter to Search", text: $name)
-                            .padding()
-                    }
+                ViewTextField(width: 350, hintText:  "Enter to Search")
                     .padding(.horizontal)
                     .padding(.top, 8)
                 Spacer()

@@ -35,7 +35,7 @@ struct viewRecent: View {
             
             
             ScrollView(.vertical, showsIndicators: false){
-                viewActivityRecord()
+                viewActivityRecordList()
             }
             .scrollClipDisabled()
             .padding(.top, 20.0)
