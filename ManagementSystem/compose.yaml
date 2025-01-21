@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: fyp2024
+      MYSQL_DATABASE: fyp2024
+    ports:
+      - 3307:3306
+    volumes:
+      - fyp2024:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: fyp2024
+    ports:
+      - 8080:80
+    depends_on:
+      - db
+
+  php-app:
+    build: ./php-app
+    container_name: php-app
+    ports:
+      - 8000:80
+    volumes:
+      - ./php-app:/var/www/html
+      - ./php-app/uploads:/var/www/html/uploads
+    depends_on:
+      - db
+
+volumes:
+  fyp2024:
