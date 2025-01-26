@@ -82,7 +82,7 @@ if (isset($_GET['id'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo htmlspecialchars($place['name']); ?></title>
+    <title>AR Geospatial Management System</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
@@ -275,12 +275,25 @@ if (isset($_GET['id'])) {
                         echo "<form action='viewHotSpot.php?id={$id}' method='post'>";
                     ?>
                         <input type="hidden" name="id" value="<?php echo $id; ?>">
+                        
                         <div class="mb-3">
-                            <div class="w-100 d-flex justify-content-start">
+                            <div class="w-100 d-flex justify-content-between">
                                 <label for="editDesc" class="form-label text-start">Description:</label>
+                                <!-- Add AI Generate Description Button -->
+                                <div class="mb-3 text-end">
+                                    <button type="button" class="btn btn-secondary btn-sm" id="generateDescriptionBtn">Generate Description with AI</button>
+                                </div>
                             </div>
-                            <textarea class="form-control" id="editDesc" name="editDesc" rows="5" required><?php echo htmlspecialchars($place['Description']); ?></textarea>
+                            <div class="position-relative">
+                                <textarea class="form-control" id="editDesc" name="editDesc" rows="15" required><?php echo htmlspecialchars($place['Description']); ?></textarea>
+                                <div id="loadingOverlay" class="position-absolute w-100 h-100 d-none" style="top: 0; left: 0; background: rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center;">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
+                        
                         <!-- Modal footer -->
                         <div class="modal-footer">
                             <button type="submit" class="btn btn-primary">Save</button>
@@ -290,6 +303,46 @@ if (isset($_GET['id'])) {
             </div>
         </div>
     </div>
+
+    <style>
+        .dot-flashing {
+            position: relative;
+            width: 1em;
+            height: 1em;
+            margin: 0 auto;
+        }
+        .dot-flashing::before, .dot-flashing::after, .dot-flashing div {
+            content: '';
+            display: inline-block;
+            position: absolute;
+            top: 0;
+            width: 1em;
+            height: 1em;
+            border-radius: 50%;
+            background: #007bff;
+            animation: dotFlashing 1s infinite linear alternate;
+        }
+        .dot-flashing::before {
+            left: -2em;
+            animation-delay: 0s;
+        }
+        .dot-flashing::after {
+            left: 2em;
+            animation-delay: 1s;
+        }
+        .dot-flashing div {
+            left: 0;
+            animation-delay: 0.5s;
+        }
+        @keyframes dotFlashing {
+            0% {
+                background: #007bff;
+            }
+            50%, 100% {
+                background: #fff;
+            }
+        }
+    </style>
 
     <div class="container">
         <footer class="py-3 my-4">
@@ -310,6 +363,54 @@ if (isset($_GET['id'])) {
         style="position:fixed; bottom: 10px; right: 10px; cursor: pointer;">wb_sunny</i>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('generateDescriptionBtn').onclick = async function() {
+            const descriptionTextarea = document.getElementById('editDesc');
+            const generateButton = document.getElementById('generateDescriptionBtn');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            generateButton.classList.add('loading');
+            descriptionTextarea.disabled = true;
+            loadingOverlay.classList.remove('d-none');
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        messages: [
+                            { role: 'user', content: `You are a tour guide, write a 5-paragraph description for <?php echo htmlspecialchars($place['Name']); ?> in Hong Kong. Follow this structure:
+
+                                                    Paragraph 1 (Introduction): Start with a vivid hook (e.g., historical significance, natural beauty). Mention its location and why it’s iconic.
+
+                                                    Paragraph 2 (Key Attractions): List 3 must-see spots (e.g., landmarks, museums, viewpoints).
+
+                                                    Paragraph 3 (Activities/Experiences): Describe activities (e.g., hiking, guided tours, cultural events).
+
+                                                    Paragraph 4 (Practical Info): Include best time to visit, entry fees, and travel tips.
+
+                                                    Paragraph 5 (Call to Action): End with a persuasive reason to visit and a memorable closing line."
+                                                    no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, the max output token is 8K, write as long as possibe but dont exceed it (8K max token output)` }
+                        ],
+                        temperature: 0.7
+                    })
+                });
+
+                if (!response.ok) throw new Error(await response.text());
+                
+                const data = await response.json();
+                descriptionTextarea.value = data.response;
+                
+            } catch (error) {
+                console.error('AI Generation error:', error);
+                alert('Failed to generate description. Please try again.');
+            } finally {
+                generateButton.classList.remove('loading');
+                descriptionTextarea.disabled = false;
+                loadingOverlay.classList.add('d-none');
+            }
+        };
+    </script>
 </body>
 
 </html>

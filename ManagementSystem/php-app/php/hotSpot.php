@@ -251,8 +251,21 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                                         <input type="text" class="form-control" id="addLocation" name="addLocation" required>
                                     </div>
                                     <div class="mb-3">
-                                        <label for="addDescription" class="form-label">Description:</label>
-                                        <textarea class="form-control" id="addDescription" name="addDescription" required></textarea>
+                                        <div class="w-100 d-flex justify-content-between">
+                                            <label for="addDescription" class="form-label text-start">Description:</label>
+                                            <!-- Add AI Generate Description Button -->
+                                            <div class="mb-3 text-end">
+                                                <button type="button" class="btn btn-secondary btn-sm" id="generateAddDescriptionBtn">Generate Description with AI</button>
+                                            </div>
+                                        </div>
+                                        <div class="position-relative">
+                                            <textarea class="form-control" id="addDescription" name="addDescription" rows='10' required></textarea>
+                                            <div id="addLoadingOverlay" class="position-absolute w-100 h-100 d-none" style="top: 0; left: 0; background: rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center;">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="mb-3">
                                         <label for="image" class="form-label">Cover Image Name:</label>
@@ -335,6 +348,60 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
         style="position:fixed; bottom: 10px; right: 10px; cursor: pointer;">wb_sunny</i>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('generateAddDescriptionBtn').onclick = async function() {
+            const descriptionTextarea = document.getElementById('addDescription');
+            const generateButton = document.getElementById('generateAddDescriptionBtn');
+            const loadingOverlay = document.getElementById('addLoadingOverlay');
+            const placeName = document.getElementById('addName').value;
+
+            if (!placeName) {
+                alert('Please enter a place name first.');
+                return;
+            }
+            
+            generateButton.classList.add('loading');
+            descriptionTextarea.disabled = true;
+            loadingOverlay.classList.remove('d-none');
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        messages: [
+                            { role: 'user', content: `You are a tour guide, write a 5-paragraph description for  ${placeName} in Hong Kong. Follow this structure:
+
+                                                    Paragraph 1 (Introduction): Start with a vivid hook (e.g., historical significance, natural beauty). Mention its location and why it’s iconic.
+
+                                                    Paragraph 2 (Key Attractions): List 3 must-see spots (e.g., landmarks, museums, viewpoints).
+
+                                                    Paragraph 3 (Activities/Experiences): Describe activities (e.g., hiking, guided tours, cultural events).
+
+                                                    Paragraph 4 (Practical Info): Include best time to visit, entry fees, and travel tips.
+
+                                                    Paragraph 5 (Call to Action): End with a persuasive reason to visit and a memorable closing line."
+                                                    no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, the max output token is 8K, write as long as possibe but dont exceed it (8K max token output)` }
+                        ],
+                        temperature: 0.7
+                    })
+                });
+
+                if (!response.ok) throw new Error(await response.text());
+                
+                const data = await response.json();
+                descriptionTextarea.value = data.response;
+                
+            } catch (error) {
+                console.error('AI Generation error:', error);
+                alert('Failed to generate description. Please try again.');
+            } finally {
+                generateButton.classList.remove('loading');
+                descriptionTextarea.disabled = false;
+                loadingOverlay.classList.add('d-none');
+            }
+        };
+    </script>
 </body>
 
 </html>
