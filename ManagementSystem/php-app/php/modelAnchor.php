@@ -3,7 +3,7 @@
 ?>
 
 <?php
-    if(isset($_POST['addArContent']) && isset($_POST['addAnchor'])){
+    if(isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POST['addLongitude']) && isset($_POST['addAltitude'])){
         $sql = "SELECT COUNT(ModelAnchorID) AS total FROM model_anchor";
         $result = mysqli_query($conn, $sql);
         $row = mysqli_fetch_assoc($result);
@@ -11,18 +11,22 @@
         $newRecordID = "MA".str_pad($newRecordID, 5, "0", STR_PAD_LEFT);
 
         $modelID = $_POST['addArContent'];
-        $anchorID = $_POST['addAnchor'];
-        $sql = "INSERT INTO model_anchor (ModelAnchorID, AnchorID, ModelID) VALUES ('$newRecordID','$anchorID', '$modelID')";
+        $latitude = $_POST['addLatitude'];
+        $longitude = $_POST['addLongitude'];
+        $altitude = $_POST['addAltitude'];
+        $sql = "INSERT INTO model_anchor (ModelAnchorID, ModelID, Latitude, Longitude, Altitude) VALUES ('$newRecordID', '$modelID', '$latitude', '$longitude', '$altitude')";
         if(mysqli_query($conn, $sql)){
             echo "<script>window.location.href='modelAnchor.php?alert=addSuccess&id={$newRecordID}';</script>";
         }else{
             echo "<script>window.location.href='modelAnchor.php';</script>";
         }
-    }elseif(isset($_POST['editRecordID']) && isset($_POST['editArContent']) && isset($_POST['editAnchor'])){
+    }elseif(isset($_POST['editRecordID']) && isset($_POST['editArContent']) && isset($_POST['editLatitude']) && isset($_POST['editLongitude']) && isset($_POST['editAltitude'])){
         $recordID = $_POST['editRecordID'];
         $modelID = $_POST['editArContent'];
-        $anchorID = $_POST['editAnchor'];
-        $sql = "UPDATE model_anchor SET AnchorID = '$anchorID', ModelID = '$modelID' WHERE ModelAnchorID = '$recordID'";
+        $latitude = $_POST['editLatitude'];
+        $longitude = $_POST['editLongitude'];
+        $altitude = $_POST['editAltitude'];
+        $sql = "UPDATE model_anchor SET ModelID = '$modelID', Latitude = '$latitude', Longitude = '$longitude', Altitude = '$altitude' WHERE ModelAnchorID = '$recordID'";
         if(mysqli_query($conn, $sql)){
             echo "<script>window.location.href='modelAnchor.php?alert=editSuccess&id={$recordID}';</script>";
         }else{
@@ -70,7 +74,13 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <script src="../js/darkModeControl.js"></script>
     <script src="../js/modelAnchor.js"></script>
-
+    <style>
+        gmp-map-3d {
+            height: 400px;
+            width: 800px;
+        }
+        .vAygCK-api-load-alpha-banner { display: none; }
+    </style>
 </head>
 
 <body>
@@ -130,21 +140,17 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <div class="d-flex justify-content-center">
-                            <div id="map" style="height: 390px; margin-bottom: 20px;">
-                                <iframe id="mapFrame" width="550" height="400" style="border:0" loading="lazy"
-                                    allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/place?key=AIzaSyAp6s5-r-447AdmXd1qHWEYmz1iaMizPEg
-    &q=22.390793979100643, 114.19849634931023&language=en">
-                                </iframe>
-                            </div>
+                        <div class="d-flex justify-content-center mb-3">
+                        </div>
+                        <div id="mapContainer" class="d-flex justify-content-center">
+                            <div id="map" style="height: 390px; margin-bottom: 20px;"></div>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
                                         <th class="text-center">ID</th>
-                                        <th class="text-center">Anchor ID</th>
-                                        <th class="text-center">Model ID</th>
+                                        <th class="text-center">Model Name</th>
                                         <th class="text-center">Location (Latitude, Longitude, Altitude)</th>
                                         <th class="text-center">Actions</th>
                                     </tr>
@@ -156,16 +162,14 @@
                                         while($row = mysqli_fetch_assoc($result)){
                                             echo "<tr>";
                                             echo "<td class='id text-center'>{$row['ModelAnchorID']}</td>";
-                                            echo "<td class='text-center aID'>{$row['AnchorID']}</td>";
-                                            echo "<td class='text-center mId'>{$row['ModelID']}</td>";
-                                            //retrieve latlong form anchor table
-                                            $sql2 = "SELECT * FROM anchor WHERE AnchorID = '{$row['AnchorID']}'";
-                                            $result2 = mysqli_query($conn, $sql2);
-                                            $row2 = mysqli_fetch_assoc($result2);
-                                            echo "<td class='latlong text-center'>{$row2['Latitude']}, {$row2['Longitude']}, {$row2['Altitude']}</td>";
+                                            $modelSql = "SELECT ModelName FROM model WHERE ModelID = '{$row['ModelID']}'";
+                                            $modelResult = mysqli_query($conn, $modelSql);
+                                            $modelRow = mysqli_fetch_assoc($modelResult);
+                                            echo "<td class='text-center mId' data-modelId='{$row['ModelID']}'>{$modelRow['ModelName']}</td>";
+                                            echo "<td class='latlong text-center'>{$row['Latitude']}, {$row['Longitude']}, {$row['Altitude']}</td>";
                                             echo "<td class='text-center'>";
                                             echo "<button class='btn btn-primary btn-sm me-1 viewBtn'>View on Map<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>visibility</i></button>";
-                                            echo "<button class='btn btn-warning btn-sm me-1 editBtn' data-bs-toggle='modal' data-bs-target='#EditModal'>Edit<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>edit</i></button>";
+                                            echo "<button class='btn btn-warning btn-sm me-1 editBtn' onclick=\"location.href='editModelAnchor.php?id={$row['ModelAnchorID']}'\">Edit<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>edit</i></button>";
                                             echo "<button class='btn btn-danger btn-sm me-1 delBtn'>Delete<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>delete</i></button>";
                                             echo "</td>";
                                             echo "</tr>";
@@ -214,82 +218,19 @@
                                         </select>
                                     </div>
                                     <div class="mb-3">
-                                        <label for="addAnchor" class="form-label">Select Anchor</label>
-                                        <select class="form-select" id="addAnchor" required name="addAnchor">
-                                            <option value="">Select Anchor</option>
-                                            <?php 
-                                                $sql = "SELECT * FROM anchor";
-                                                $result = mysqli_query($conn, $sql);
-                                                while($row = mysqli_fetch_assoc($result)){
-                                                    echo "<option value='{$row['AnchorID']}'>{$row['AnchorID']} - {$row['AnchorName']}</option>";
-                                                }
-                                            ?>
-                                        </select>
+                                        <label for="addLatitude" class="form-label">Latitude</label>
+                                        <input type="text" class="form-control" id="addLatitude" name="addLatitude" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="addLongitude" class="form-label">Longitude</label>
+                                        <input type="text" class="form-control" id="addLongitude" name="addLongitude" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="addAltitude" class="form-label">Altitude</label>
+                                        <input type="text" class="form-control" id="addAltitude" name="addAltitude" required>
                                     </div>
                                     <div class="d-flex justify-content-end">
                                         <button type="submit" class="btn btn-primary">Add Anchor</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="modal fade" id="EditModal">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-
-                <!-- Modal Header -->
-                <div class="modal-header">
-                    <h4 class="modal-title">Edit Model's Anchor</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-
-                <!-- Modal body -->
-                <div class="modal-body">
-                    <div class="col-md-12">
-                        <div class="">
-                            <div class="card-header">
-                                <h5>Edit Model's Anchor</h5>
-                            </div>
-                            <div class="card-body">
-                                <form id="editAnchorForm" method="POST" action="modelAnchor.php">
-                                    <div class="mb-3">
-                                        <label for="editReocrdID" class="form-label">User ID</label>
-                                        <input type="text" class="form-control" id="editRecordID" readonly
-                                               data-bs-toggle="tooltip" title="Read Only" name="editRecordID">
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="editArContent" class="form-label">Select Model</label>
-                                        <select class="form-select" id="editArContent" required name="editArContent">
-                                            <option value="">Select Model</option>
-                                            <?php 
-                                                $sql = "SELECT * FROM model";
-                                                $result = mysqli_query($conn, $sql);
-                                                while($row = mysqli_fetch_assoc($result)){
-                                                    echo "<option value='{$row['ModelID']}'>{$row['ModelID']} - {$row['ModelName']}</option>";
-                                                }
-                                            ?>
-                                        </select>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="editAnchor" class="form-label">Select Anchor</label>
-                                        <select class="form-select" id="editAnchor" required name="editAnchor">
-                                            <option value="">Select Anchor</option>
-                                            <?php 
-                                                $sql = "SELECT * FROM anchor";
-                                                $result = mysqli_query($conn, $sql);
-                                                while($row = mysqli_fetch_assoc($result)){
-                                                    echo "<option value='{$row['AnchorID']}'>{$row['AnchorID']} - {$row['AnchorName']}</option>";
-                                                }
-                                            ?>
-                                        </select>
-                                    </div>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button type="submit" class="btn btn-primary">Save Changes</button>
                                     </div>
                                 </form>
                             </div>
@@ -318,6 +259,78 @@
         style="position:fixed; bottom: 10px; right: 10px; cursor: pointer;">wb_sunny</i>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
+            key: "AIzaSyAp6s5-r-447AdmXd1qHWEYmz1iaMizPEg",
+            v: "alpha",
+            language: "en"
+        });
+
+        let is3DMap = true;
+
+        async function init3DMap(isZoom,flyLat,flyLng) {
+            var zoom = isZoom;
+            var flyLat = parseFloat(flyLat);
+            var flyLng = parseFloat(flyLng);
+            const { Map3DElement, Marker3DElement } = await google.maps.importLibrary("maps3d");
+            const { PinElement } = await google.maps.importLibrary("marker");
+
+            
+            const flyToCamera = {
+              center: { lat: flyLat, lng: flyLng, altitude: 0 },
+              tilt: 50.5,
+              range: 400
+            };
+            
+            
+            map3d = new Map3DElement({
+                center: { lat: 22.308942172939737, lng: 114.17449857421508, altitude: 0 },
+                tilt: 50.5,
+                range: 29000,
+                defaultLabelsDisabled: true,
+            });
+
+            <?php 
+                $sql = "SELECT ma.*, m.ModelName 
+                       FROM model_anchor ma 
+                       JOIN model m ON ma.ModelID = m.ModelID 
+                       WHERE ma.Status = 'active'";
+                $result = mysqli_query($conn, $sql);
+                while($row = mysqli_fetch_assoc($result)){
+                    echo "const marker_{$row['ModelAnchorID']} = new Marker3DElement({
+                        position: { lat: {$row['Latitude']}, lng: {$row['Longitude']},},
+                        label: '{$row['ModelName']}',
+                        title: '{$row['ModelAnchorID']}',
+                        collisionBehavior: google.maps.CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY
+                      });
+                      map3d.append(marker_{$row['ModelAnchorID']});";
+                }
+            ?>
+            var mapDiv = document.getElementById('map');
+            mapDiv.innerHTML = '';
+            mapDiv.append(map3d);
+
+            if (zoom){
+                map3d.flyCameraTo({
+                  endCamera: flyToCamera,
+                  durationMillis: 3000,
+                });
+            }
+        
+            // map.addEventListener('gmp-animationend', () => {
+            //   map.flyCameraAround({
+            //     camera: flyToCamera,
+            //     durationMillis: 60000,
+            //     rounds: 1
+            //   });
+            // }, {once: true});
+
+        }
+    
+
+        init3DMap(false,22.308942172939737,114.17449857421508);
+
+    </script>
 </body>
 
 </html>
