@@ -31,13 +31,16 @@ $(document).ready(function () {
     });
 
     $('.viewBtn').click(function () {
-        var latLong = $(this).parent().siblings('.latlong').text().split(',');
-        // Instead of reinitializing the map, use the existing map instance
-        if (map3d) {
+        var row = $(this).closest('tr');
+        var lat = row.find('.latlong').attr('data-lat');
+        var lng = row.find('.latlong').attr('data-lng');
+
+        // Ensure we have valid coordinates and map instance
+        if (map3d && lat && lng) {
             const flyToCamera = {
                 center: {
-                    lat: parseFloat(latLong[0]),
-                    lng: parseFloat(latLong[1]),
+                    lat: parseFloat(lat),
+                    lng: parseFloat(lng),
                     altitude: 0
                 },
                 tilt: 50.5,
@@ -50,5 +53,7 @@ $(document).ready(function () {
             });
         }
     });
-
 });
+
+// Make map3d accessible globally
+window.map3d = map3d;

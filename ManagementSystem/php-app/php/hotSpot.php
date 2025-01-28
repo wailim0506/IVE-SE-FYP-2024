@@ -84,7 +84,7 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Popular Tourist Places</title>
+    <title>AR Geospatial Management System - Hot Spot</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
@@ -93,131 +93,110 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <script src="../js/darkModeControl.js"></script>
     <script src="../js/hotSpot.js"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/shared-styles.css">
+    <link rel="stylesheet" href="../css/hotSpot.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 
 <body>
+    <?php include 'components/navbar.php'; ?>
 
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <div class="container">
-            <a class="navbar-brand" href="#">AR Geospatial Management System</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" href="../index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="modelAnchor.php">Model's Anchor</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="anchor.php">Anchor</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="model.php">Model</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="hotSpot.php">Hot Spot</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="user.php">User</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="userVisitingHistory.php">User Visit History</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <div class="container mt-4 main" style='min-height: 85vh;'>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-header d-flex justify-content-between">
-                        <h5>Hot Spots List</h5>
-                        <div class="d-flex">
-                        <select class="form-select form-select-sm me-1" id="idFilter" style="width: 106px;">
-                            <?php 
-                                $sql = "SELECT * FROM hot_spot WHERE status='active'";
-                                $result = mysqli_query($conn, $sql);
-                                $resultCheck = mysqli_num_rows($result);
-                                if (isset($_GET['ID'])) {
-                                
-                                    $id = $_GET['ID'];
-                                    if ($id == 'all'){
-                                        echo "<option value='all' selected>All</option>";
-                                        for ($i=0; $i < $resultCheck; $i++) { 
-                                            $row = mysqli_fetch_assoc($result);
-                                            echo "<option value='".$row['HotSpotID']."'>".$row['HotSpotID']."</option>";
-                                        }
-                                    }else{
-                                        echo "<option value='all'>All</option>";
-                                        for ($i=0; $i < $resultCheck; $i++) { 
-                                            $row = mysqli_fetch_assoc($result);
-                                            if ($id == $row['HotSpotID']) {
-                                                echo "<option value='".$row['HotSpotID']."' selected>".$row['HotSpotID']."</option>";
-                                            }else{
-                                                echo "<option value='".$row['HotSpotID']."'>".$row['HotSpotID']."</option>";
-                                            }
-                                        }
-                                    }
-                                }else{
-                                    echo "<option value='all' selected>All</option>";
-                                        for ($i=0; $i < $resultCheck; $i++) { 
-                                            $row = mysqli_fetch_assoc($result);
-                                            echo "<option value='".$row['HotSpotID']."'>".$row['HotSpotID']."</option>";
-                                        }
-                                };
-                            ?>
-                        </select>
-                            <button class="btn btn-primary btn-sm d-flex align-item-center ms-2" data-bs-toggle="modal" data-bs-target="#AddModal">Add Place<i class='material-icons' style='font-size:inherit;position:relative;top:4px'>add</i></button>
-                            <button class="btn btn-sm ms-1 text-light d-flex align-item-center" onclick="location.href='hotSpot.php'" style="background-color:teal">Refresh<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:4px'>refresh</i></button>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <div>
-                            <table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                        <th class="text-center">ID</th>
-                                        <th class="text-center">Name</th>
-                                        <th class="text-center">Location</th>
-                                        <th class="text-center">Cover Image</th>
-                                        <th class="text-center">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="placeList">
+    <div class="main">
+        <div class="container mt-4">
+            <div class="row animated-fade">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Hot Spots List</h5>
+                            <div class="d-flex">
+                                <select class="form-select form-select-sm me-1" id="idFilter" style="width: 106px;">
                                     <?php 
                                         $sql = "SELECT * FROM hot_spot WHERE status='active'";
-                                        if (isset($_GET['ID'])){
-                                            $id = $_GET['ID'];
-                                            if ($id != 'all') {
-                                                $sql = "SELECT * FROM hot_spot WHERE HotSpotID='$id' AND status='active'";
-                                            }
-                                        }
                                         $result = mysqli_query($conn, $sql);
                                         $resultCheck = mysqli_num_rows($result);
-                                    
-                                        if ($resultCheck > 0) {
-                                            while ($row = mysqli_fetch_assoc($result)) {
-                                                echo "<tr class='align-middle'>";
-                                                echo "<td class='id text-center'>".$row['HotSpotID']."</td>";
-                                                echo "<td class='name text-center'>".$row['Name']."</td>";
-                                                echo "<td class='location text-center'>".$row['Location']."</td>";
-                                                echo "<td class='text-center'><img src='../uploads/HotSpot/".$row['CoverImage']."' alt='".$row['Name']."' style='width: 250px; height: auto;' class='rounded'></td>";
-                                                echo "<td class='text-center'>";
-                                                echo "<a href='viewHotSpot.php?id=".$row['HotSpotID']."' class='btn btn-info btn-sm me-1'>View Details<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>visibility</i></a>";
-                                                echo "<button class='btn btn-warning btn-sm me-1 editBtn' data-bs-toggle='modal' data-bs-target='#EditModal'>Edit<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>edit</i></button>";
-                                                echo "<button class='btn btn-danger btn-sm delBtn'>Delete<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>delete</i></button>";
-                                                echo "</td>";
-                                                echo "</tr>";
+                                        if (isset($_GET['ID'])) {
+                                        
+                                            $id = $_GET['ID'];
+                                            if ($id == 'all'){
+                                                echo "<option value='all' selected>All</option>";
+                                                for ($i=0; $i < $resultCheck; $i++) { 
+                                                    $row = mysqli_fetch_assoc($result);
+                                                    echo "<option value='".$row['HotSpotID']."'>".$row['HotSpotID']."</option>";
+                                                }
+                                            }else{
+                                                echo "<option value='all'>All</option>";
+                                                for ($i=0; $i < $resultCheck; $i++) { 
+                                                    $row = mysqli_fetch_assoc($result);
+                                                    if ($id == $row['HotSpotID']) {
+                                                        echo "<option value='".$row['HotSpotID']."' selected>".$row['HotSpotID']."</option>";
+                                                    }else{
+                                                        echo "<option value='".$row['HotSpotID']."'>".$row['HotSpotID']."</option>";
+                                                    }
+                                                }
                                             }
-                                        }
+                                        }else{
+                                            echo "<option value='all' selected>All</option>";
+                                                for ($i=0; $i < $resultCheck; $i++) { 
+                                                    $row = mysqli_fetch_assoc($result);
+                                                    echo "<option value='".$row['HotSpotID']."'>".$row['HotSpotID']."</option>";
+                                                }
+                                        };
                                     ?>
-                                </tbody>
-                            </table>
+                                </select>
+                                <button class="btn btn-primary btn-sm d-flex align-items-center ms-2" data-bs-toggle="modal" data-bs-target="#AddModal">
+                                    Add Place<i class='material-icons ms-1' style='font-size:inherit'>add</i>
+                                </button>
+                                <button class="btn btn-sm ms-1 text-light d-flex align-items-center" onclick="location.href='hotSpot.php'" style="background-color:teal">
+                                    Refresh<i class='material-icons ms-1' style='font-size:inherit'>refresh</i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div>
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">ID</th>
+                                            <th class="text-center">Name</th>
+                                            <th class="text-center">Location</th>
+                                            <th class="text-center">Cover Image</th>
+                                            <th class="text-center">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="placeList">
+                                        <?php 
+                                            $sql = "SELECT * FROM hot_spot WHERE status='active'";
+                                            if (isset($_GET['ID'])){
+                                                $id = $_GET['ID'];
+                                                if ($id != 'all') {
+                                                    $sql = "SELECT * FROM hot_spot WHERE HotSpotID='$id' AND status='active'";
+                                                }
+                                            }
+                                            $result = mysqli_query($conn, $sql);
+                                            $resultCheck = mysqli_num_rows($result);
+                                        
+                                            if ($resultCheck > 0) {
+                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                    echo "<tr class='align-middle'>";
+                                                    echo "<td class='id text-center'>".$row['HotSpotID']."</td>";
+                                                    echo "<td class='name text-center'>".$row['Name']."</td>";
+                                                    echo "<td class='location text-center'>".$row['Location']."</td>";
+                                                    echo "<td class='text-center'><img src='../uploads/HotSpot/".$row['CoverImage']."' alt='".$row['Name']."' style='width: 250px; height: auto;' class='rounded'></td>";
+                                                    echo "<td class='text-center'>";
+                                                    echo "<div class='action-buttons'>";
+                                                    echo "<a href='viewHotSpot.php?id=".$row['HotSpotID']."' class='btn btn-info btn-sm'>View<i class='material-icons'>visibility</i></a>";
+                                                    echo "<button class='btn btn-warning btn-sm editBtn' data-bs-toggle='modal' data-bs-target='#EditModal'>Edit<i class='material-icons'>edit</i></button>";
+                                                    echo "<button class='btn btn-danger btn-sm delBtn'>Delete<i class='material-icons'>delete</i></button>";
+                                                    echo "</div>";
+                                                    echo "</td>";
+                                                    echo "</tr>";
+                                                }
+                                            }
+                                        ?>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -237,9 +216,9 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                 <div class="modal-body">
                     <div class="col-md-12">
                         <div class="">
-                            <div class="card-header">
+                            <!-- <div class="card-header">
                                 <h5>Add New Hot Spot</h5>
-                            </div>
+                            </div> -->
                             <div class="card-body">
                                 <form id="placeForm" method="POST" action="hotSpot.php" enctype="multipart/form-data">
                                     <div class="mb-3">
@@ -300,9 +279,9 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                 <div class="modal-body">
                     <div class="col-md-12">
                         <div class="">
-                            <div class="card-header">
+                            <!-- <div class="card-header">
                                 <h5>Edit Hot Spot</h5>
-                            </div>
+                            </div> -->
                             <div class="card-body">
                                 <form id="editPlaceForm" method="POST" action="hotSpot.php" enctype="multipart/form-data">
                                     <div class="mb-3">
@@ -329,23 +308,9 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
         </div>
     </div>
 
-    <div class="container">
-        <footer class="py-3 my-4">
-            <ul class="nav justify-content-center border-bottom pb-3 mb-3">
-                <li class="nav-item"><a href="../index.html" class="nav-link px-2 text-body-secondary">Home</a></li>
-                <li class="nav-item"><a href="modelAnchor.php" class="nav-link px-2 text-body-secondary">Model's Anchor</a></li>
-                <li class="nav-item"><a href="anchor.php" class="nav-link px-2 text-body-secondary">Anchor</a></li>
-                <li class="nav-item"><a href="model.php" class="nav-link px-2 text-body-secondary">Model</a></li>
-                <li class="nav-item"><a href="hotSpot.php" class="nav-link px-2 text-body-secondary">Hot Spot</a></li>
-                <li class="nav-item"><a href="user.php" class="nav-link px-2 text-body-secondary">User</a></li>
-                <li class="nav-item"><a href="userVisitingHistory.php" class="nav-link px-2 text-body-secondary">User Visit History</a></li>
-            </ul>
-            <p class="text-center text-body-secondary">© 2025 STSE FYP</p>
-        </footer>
-    </div>
+    <?php include 'components/footer.php'; ?>
 
-    <i id="darkModeToogle" class="material-icons"
-        style="position:fixed; bottom: 10px; right: 10px; cursor: pointer;">wb_sunny</i>
+    <i id="darkModeToogle" class="material-icons" style="position:fixed; bottom: 10px; right: 10px; cursor: pointer;">wb_sunny</i>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script>
@@ -381,6 +346,7 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                                                     Paragraph 4 (Practical Info): Include best time to visit, entry fees, and travel tips.
 
                                                     Paragraph 5 (Call to Action): End with a persuasive reason to visit and a memorable closing line."
+                                                    
                                                     no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, the max output token is 8K, write as long as possibe but dont exceed it (8K max token output)` }
                         ],
                         temperature: 0.7

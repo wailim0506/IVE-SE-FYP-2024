@@ -15,49 +15,9 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 
-const crypto = require('crypto');
-const ALGORITHM = 'aes-256-gcm';
-const IV_LENGTH = 12; // For GCM, 12 bytes is recommended
-const SALT_LENGTH = 16; // 16 bytes salt
-const ITERATIONS = 100000;
-const KEY_LENGTH = 32; // 32 bytes = 256 bits
-
-function decrypt(encryptedHex, password) {
-    try {
-        // Convert hex to buffer
-        const encryptedBuffer = Buffer.from(encryptedHex, 'hex');
-
-        // Extract components
-        const salt = encryptedBuffer.subarray(0, SALT_LENGTH);
-        const iv = encryptedBuffer.subarray(SALT_LENGTH, SALT_LENGTH + IV_LENGTH);
-        const tag = encryptedBuffer.subarray(SALT_LENGTH + IV_LENGTH, SALT_LENGTH + IV_LENGTH + 16);
-        const content = encryptedBuffer.subarray(SALT_LENGTH + IV_LENGTH + 16);
-
-        // Derive key using PBKDF2
-        const key = crypto.pbkdf2Sync(password, salt, ITERATIONS, KEY_LENGTH, 'sha512');
-
-        // Create decipher instance
-        const decipher = crypto.createDecipheriv(ALGORITHM, key, iv);
-        decipher.setAuthTag(tag);
-
-        // Decrypt the content
-        const decrypted = Buffer.concat([
-            decipher.update(content),
-            decipher.final()
-        ]);
-
-        return decrypted.toString('utf8');
-
-    } catch (error) {
-        console.error('Decryption error:', error);
-        throw new Error('Decryption failed - possible invalid key or corrupted data');
-    }
-}
-
-
 const openai = new OpenAI({
     baseURL: 'https://api.deepseek.com',
-    apiKey: decrypt("89d86a8d43f97b784ad5a1259721ba9ee6769309e4de977184dbb246552c15de2a8ceadcc083f24efbd030e470bf4792c483f8fd88619e6bc912aaf61b79320394b94ed7b70ad9fd6b21bbd54c9910", "api")
+    apiKey: 'sk-ccbb933fbf0e4d38830a52819ff9c761'
 });
 
 app.post('/api/chat', async (req, res) => {

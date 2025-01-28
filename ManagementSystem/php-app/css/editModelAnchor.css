@@ -1,0 +1,109 @@
+.main {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem 0;
+  min-height: 85vh;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.27);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card-header {
+  background: transparent;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+}
+
+.form-control,
+.form-select {
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 3px rgba(107, 115, 255, 0.25);
+  border-color: #6b73ff;
+}
+
+.btn {
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Update map container styles to match modelAnchor.php */
+#editMapContainer {
+  width: 80%;
+  height: 450px;
+  border-radius: 15px;
+  margin: 20px auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animated-fade {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.form-label {
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+gmp-map-3d {
+  height: 100%;
+  width: 100%;
+  border-radius: 15px;
+}
+
+.vAygCK-api-load-alpha-banner {
+  display: none;
+}
+
+#editModelAnchor_back {
+  display: inline-flex;
+  align-items: center;
+  color: #6b73ff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+#editModelAnchor_back:hover {
+  transform: translateX(-5px);
+}

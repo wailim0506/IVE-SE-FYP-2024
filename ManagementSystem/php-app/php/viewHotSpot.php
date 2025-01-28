@@ -61,7 +61,6 @@ if (isset($_GET['id'])) {
 
     if (isset($_POST['editDesc'])) {
         $desc = $_POST['editDesc'];
-        //remove all the quote sign in $desc first
         $desc = str_replace("'", "", $desc);
         $desc = str_replace('"', '', $desc);
         $desc = nl2br($desc);
@@ -82,7 +81,7 @@ if (isset($_GET['id'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AR Geospatial Management System</title>
+    <title>AR Geospatial Management System - View Hot Spot</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
@@ -90,84 +89,62 @@ if (isset($_GET['id'])) {
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <script src="../js/darkModeControl.js"></script>
     <script src="../js/viewHotSpot.js"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/shared-styles.css">
+    <link rel="stylesheet" href="../css/viewHotSpot.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 
 <body>
+    <?php include 'components/navbar.php'; ?>
 
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <div class="container">
-            <a class="navbar-brand" href="#">AR Geospatial Management System</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" href="../index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="modelAnchor.php">Model's Anchor</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="anchor.php">Anchor</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="model.php">Model</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="hotSpot.php">Hot Spot</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="user.php">User</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="userVisitingHistory.php">User Visit History</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    
-    <div class="container mt-4" style='min-height: 85vh;'>
-        <div class="row">
-            <div class="col-md-12">
-            <a href='hotSpot.php' id='viewHotSpot_back'><- Back to List</a>
-                <div class="card mt-2">
-                    <div class="card-header">
-                        <?php 
-                            echo "<h5>" . $place['Name'] . "</h5>";
-                        ?>
+    <div class="main">
+        <div class="container mt-4">
+            <div class="animated-fade">
+                <a href='hotSpot.php' id='viewHotSpot_back'>
+                    <i class="material-icons me-1">arrow_back</i>
+                    Back to List
+                </a>
+                
+                <div class="card mt-3">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><?php echo $place['Name']; ?></h5>
+                        <button class='btn btn-primary btn-sm' data-bs-toggle="modal" data-bs-target="#ImageModal">
+                            <i class='material-icons me-1' style='font-size:inherit'>manage_search</i>
+                            Manage Images
+                        </button>
                     </div>
+                    
                     <div class="card-body">
-                        <div class="text-end">
-                            <button class='btn btn-primary btn-sm' data-bs-toggle="modal" data-bs-target="#ImageModal">Manage Image(s)<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>manage_search</i></button>
-                        </div>
-                        <div class="text-center">
-                           
+                        <div class="image-gallery">
                             <?php
                                 $dir = "../uploads/HotSpot/";
                                 $files = scandir($dir);
                                 $files = array_diff($files, array('.', '..'));
                                 foreach ($files as $file) {
                                     if (strpos($file, $id) !== false) {
-                                        echo "<img src='" . $dir . $file . "' class='img-fluid mt-1 ms-1 me-1 rounded' style='height: 300px'>";
+                                        echo "<img src='" . $dir . $file . "' class='img-fluid' alt='Hot spot image'>";
                                     }
                                 }
                             ?>
                         </div>
-                        
-                        <?php
-                            echo "<h5 class='mt-3'>Hot Spot ID</h5>";
-                            echo "<p class='mt-3'>{$place['HotSpotID']}</p>";
-                            echo "<h5 class='mt-3'>Name</h5>";
-                            echo "<p class='mt-3'>{$place['Name']}</p>";
-                            echo "<h5 class='mt-3'>Location</h5>";
-                            echo "<p class='mt-3'>{$place['Location']}</p>";
-                            echo "<h5>Description<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px;cursor:pointer' data-bs-toggle=\"modal\" data-bs-target=\"#EditDescModal\">edit</i></h5>";
-                            echo "<p class='mt-3'>{$place['Description']}</p>";
-                        ?>
+
+                        <div class="detail-section">
+                            <h5>Hot Spot ID</h5>
+                            <p><?php echo $place['HotSpotID']; ?></p>
+                            
+                            <h5>Name</h5>
+                            <p><?php echo $place['Name']; ?></p>
+                            
+                            <h5>Location</h5>
+                            <p><?php echo $place['Location']; ?></p>
+                            
+                            <h5>
+                                Description
+                                <i class='material-icons ms-2' style='font-size:inherit;cursor:pointer' data-bs-toggle="modal" data-bs-target="#EditDescModal">edit</i>
+                            </h5>
+                            <p><?php echo $place['Description']; ?></p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -344,26 +321,27 @@ if (isset($_GET['id'])) {
         }
     </style>
 
-    <div class="container">
-        <footer class="py-3 my-4">
-            <ul class="nav justify-content-center border-bottom pb-3 mb-3">
-                <li class="nav-item"><a href="../index.html" class="nav-link px-2 text-body-secondary">Home</a></li>
-                <li class="nav-item"><a href="modelAnchor.php" class="nav-link px-2 text-body-secondary">Model's Anchor</a></li>
-                <li class="nav-item"><a href="anchor.php" class="nav-link px-2 text-body-secondary">Anchor</a></li>
-                <li class="nav-item"><a href="model.php" class="nav-link px-2 text-body-secondary">Model</a></li>
-                <li class="nav-item"><a href="hotSpot.php" class="nav-link px-2 text-body-secondary">Hot Spot</a></li>
-                <li class="nav-item"><a href="user.php" class="nav-link px-2 text-body-secondary">User</a></li>
-                <li class="nav-item"><a href="userVisitingHistory.php" class="nav-link px-2 text-body-secondary">User Visit History</a></li>
-            </ul>
-            <p class="text-center text-body-secondary">© 2025 STSE FYP</p>
-        </footer>
-    </div>
+    <?php include 'components/footer.php'; ?>
 
     <i id="darkModeToogle" class="material-icons"
         style="position:fixed; bottom: 10px; right: 10px; cursor: pointer;">wb_sunny</i>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        async function typewriterEffect(text, element) {
+            element.value = '';
+            const delay = 2; 
+            let buffer = '';
+            const chunkSize = 5; 
+            
+            for (let i = 0; i < text.length; i += chunkSize) {
+                buffer = text.slice(i, i + chunkSize);
+                element.value += buffer;
+                element.scrollTop = element.scrollHeight;
+                await new Promise(resolve => setTimeout(resolve, delay));
+            }
+        }
+
         document.getElementById('generateDescriptionBtn').onclick = async function() {
             const descriptionTextarea = document.getElementById('editDesc');
             const generateButton = document.getElementById('generateDescriptionBtn');
@@ -399,15 +377,17 @@ if (isset($_GET['id'])) {
                 if (!response.ok) throw new Error(await response.text());
                 
                 const data = await response.json();
-                descriptionTextarea.value = data.response;
+                loadingOverlay.classList.add('d-none');
+                descriptionTextarea.disabled = false;
+                await typewriterEffect(data.response, descriptionTextarea);
                 
             } catch (error) {
                 console.error('AI Generation error:', error);
                 alert('Failed to generate description. Please try again.');
+                loadingOverlay.classList.add('d-none');
+                descriptionTextarea.disabled = false;
             } finally {
                 generateButton.classList.remove('loading');
-                descriptionTextarea.disabled = false;
-                loadingOverlay.classList.add('d-none');
             }
         };
     </script>

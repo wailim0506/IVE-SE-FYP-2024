@@ -31,129 +31,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Model's Anchor</title>
+    <title>AR Geospatial Management System - Edit Model</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <link rel="stylesheet" href="../css/modelAnchor.css">
-    <script src="../js/viewOnMap.js"></script>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <script src="../js/darkModeControl.js"></script>
-    <script src="../js/modelAnchor.js"></script>
-    <style>
-        gmp-map-3d {
-            height: 400px;
-            width: 90%;
-            margin: 0 auto; /* Center the map horizontally */
-        }
-        .vAygCK-api-load-alpha-banner { display: none; }
-    </style>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/shared-styles.css">
+    <link rel="stylesheet" href="../css/editModelAnchor.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 
 <body>
+    <?php include 'components/navbar.php'; ?>
 
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="main">
         <div class="container">
-            <a class="navbar-brand" href="#">AR Geospatial Management System</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" href="../index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="modelAnchor.php">Model's Anchor</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="anchor.php">Anchor</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="model.php">Model</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="hotSpot.php">Hot Spot</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="user.php">User</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="userVisitingHistory.php">User Visit History</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+            <a href='modelAnchor.php' id='editModelAnchor_back'>
+                <i class="material-icons me-1">arrow_back</i>
+                Back to List
+            </a>
 
-    <div class="container mt-4">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-header">
-                        <h5>Edit Model's Anchor</h5>
-                    </div>
-                    <div class="card-body">
-                        <div id="editMapContainer" style="height: 400px; margin-bottom: 20px;"></div>
-                        <form id="editAnchorForm" method="POST" action="editModelAnchor.php">
-                            <div class="mb-3">
-                                <label for="editReocrdID" class="form-label">Model's Anchor ID</label>
-                                <input type="text" class="form-control" id="editRecordID" readonly
-                                       data-bs-toggle="tooltip" title="Read Only" name="editRecordID" value="<?php echo $row['ModelAnchorID']; ?>">
-                            </div>
-                            <div class="mb-3">
-                                <label for="editArContent" class="form-label">Select Model</label>
-                                <select class="form-select" id="editArContent" required name="editArContent">
-                                    <option value="">Select Model</option>
-                                    <?php 
-                                        $sql = "SELECT * FROM model";
-                                        $result = mysqli_query($conn, $sql);
-                                        while($modelRow = mysqli_fetch_assoc($result)){
-                                            $selected = $modelRow['ModelID'] == $row['ModelID'] ? 'selected' : '';
-                                            echo "<option value='{$modelRow['ModelID']}' {$selected}>{$modelRow['ModelID']} - {$modelRow['ModelName']}</option>";
-                                        }
-                                    ?>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <label for="editLatitude" class="form-label">Latitude</label>
-                                <input type="text" class="form-control" id="editLatitude" name="editLatitude" required value="<?php echo $row['Latitude']; ?>">
-                            </div>
-                            <div class="mb-3">
-                                <label for="editLongitude" class="form-label">Longitude</label>
-                                <input type="text" class="form-control" id="editLongitude" name="editLongitude" required value="<?php echo $row['Longitude']; ?>">
-                            </div>
-                            <div class="mb-3">
-                                <label for="editAltitude" class="form-label">Altitude</label>
-                                <input type="text" class="form-control" id="editAltitude" name="editAltitude" required value="<?php echo $row['Altitude']; ?>">
-                            </div>
-                            <div class="d-flex justify-content-end">
-                                <button type="submit" class="btn btn-primary">Save Changes</button>
-                            </div>
-                        </form>
-                    </div>
+            <div class="glass-card animate-in row animated-fade">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="section-title mb-0">Edit Model's Anchor</h4>
                 </div>
+
+                <div id="editMapContainer"></div>
+
+                <form id="editAnchorForm" method="POST" action="editModelAnchor.php">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="editReocrdID" class="form-label">Model's Anchor ID</label>
+                            <input type="text" class="form-control" id="editRecordID" readonly
+                                   data-bs-toggle="tooltip" title="Read Only" name="editRecordID" 
+                                   value="<?php echo $row['ModelAnchorID']; ?>">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="editArContent" class="form-label">Select Model</label>
+                            <select class="form-select" id="editArContent" required name="editArContent">
+                                <option value="">Select Model</option>
+                                <?php 
+                                    $sql = "SELECT * FROM model";
+                                    $result = mysqli_query($conn, $sql);
+                                    while($modelRow = mysqli_fetch_assoc($result)){
+                                        $selected = $modelRow['ModelID'] == $row['ModelID'] ? 'selected' : '';
+                                        echo "<option value='{$modelRow['ModelID']}' {$selected}>{$modelRow['ModelID']} - {$modelRow['ModelName']}</option>";
+                                    }
+                                ?>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="editLatitude" class="form-label">Latitude</label>
+                            <input type="text" class="form-control" id="editLatitude" name="editLatitude" 
+                                   required value="<?php echo $row['Latitude']; ?>">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="editLongitude" class="form-label">Longitude</label>
+                            <input type="text" class="form-control" id="editLongitude" name="editLongitude" 
+                                   required value="<?php echo $row['Longitude']; ?>">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="editAltitude" class="form-label">Altitude</label>
+                            <input type="text" class="form-control" id="editAltitude" name="editAltitude" 
+                                   required value="<?php echo $row['Altitude']; ?>">
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-outline-secondary" onclick="window.location.href='modelAnchor.php'">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
 
-    <div class="container">
-        <footer class="py-3 my-4">
-            <ul class="nav justify-content-center border-bottom pb-3 mb-3">
-                <li class="nav-item"><a href="../index.html" class="nav-link px-2 text-body-secondary">Home</a></li>
-                <li class="nav-item"><a href="modelAnchor.php" class="nav-link px-2 text-body-secondary">Model's Anchor</a></li>
-                <li class="nav-item"><a href="anchor.php" class="nav-link px-2 text-body-secondary">Anchor</a></li>
-                <li class="nav-item"><a href="model.php" class="nav-link px-2 text-body-secondary">Model</a></li>
-                <li class="nav-item"><a href="hotSpot.php" class="nav-link px-2 text-body-secondary">Hot Spot</a></li>
-                <li class="nav-item"><a href="user.php" class="nav-link px-2 text-body-secondary">User</a></li>
-                <li class="nav-item"><a href="userVisitingHistory.php" class="nav-link px-2 text-body-secondary">User Visit History</a></li>
-            </ul>
-            <p class="text-center text-body-secondary">© 2025 STSE FYP</p>
-        </footer>
-    </div>
-    <i id="darkModeToogle" class="material-icons"
-        style="position:fixed; bottom: 10px; right: 10px; cursor: pointer;">wb_sunny</i>
+    <?php include 'components/footer.php'; ?>
+
+    <i id="darkModeToogle" class="material-icons" style="position:fixed; bottom: 10px; right: 10px; cursor: pointer;">wb_sunny</i>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script>

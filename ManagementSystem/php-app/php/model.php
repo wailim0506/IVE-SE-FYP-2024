@@ -145,102 +145,74 @@ include 'databaseConnection.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AR Geospatial Anchor Manager - Anchor</title>
+    <title>AR Geospatial Management System - Model</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <link rel="stylesheet" href="anchor.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <script src="../js/darkModeControl.js"></script>
     <script src="../js/model.js"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/shared-styles.css">
+    <link rel="stylesheet" href="../css/model.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <?php include 'components/navbar.php'; ?>
+
+    <div class="main">
         <div class="container">
-            <a class="navbar-brand" href="#">AR Geospatial Management System</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" href="../index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="modelAnchor.php">Model's Anchor</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="anchor.php">Anchor</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="model.php">Model</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="hotSpot.php">Hot Spot</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="user.php">User</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="userVisitingHistory.php">User Visit History</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-
-    <div class="container mt-4 mb-3" style="min-height: 85vh">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-header d-flex justify-content-between">
-                        <h5>Model List</h5>
-                        <div class="d-flex">
-                            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#AddModal">Add
-                                Model<i class='material-icons'
-                                style='font-size:inherit;position:relative;top:3px'>add</i></button>
-                            <button class="btn btn-sm ms-1 text-light d-flex align-item-center"
-                                onclick="location.href='model.php'" style="background-color:teal">Refresh<i
-                                    class='material-icons ms-1'
-                                    style='font-size:inherit;position:relative;top:4px'>refresh</i></button>
+            <div class="row animated-fade">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Model List</h5>
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-primary btn-sm d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#AddModal">
+                                    <i class="material-icons">add</i>Add Model
+                                </button>
+                                <button class="btn btn-info btn-sm d-flex align-items-center" onclick="location.href='model.php'">
+                                    <i class="material-icons">refresh</i>Refresh
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                        <th class="text-center" style="width: 10%">Model ID</th>
-                                        <th class="text-center" style="width: 10%">Model Name</th>
-                                        <th class="text-center" style="width: 10%">Preview</th>
-                                        <th class="text-center" style="width: 30%">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="anchorList">
-                                    <?php
-                                        $sql = "SELECT * FROM model";
-                                        $result = mysqli_query($conn, $sql);
-                                        if (mysqli_num_rows($result) > 0) {
-                                            while ($row = mysqli_fetch_assoc($result)) {
-                                                echo "<tr>";
-                                                echo "<td class='id align-middle text-center'>" . $row['ModelID'] . "</td>";
-                                                echo "<td class='align-middle text-center name'>" . $row['ModelName'] . "</td>";
-                                                echo "<td class='preview text-center'><img style='height: 90px' src='../uploads/Model/Preview/" . $row['PreviewImgName'] . "'></td>";
-                                                echo "<td class='align-middle text-center'>";
-                                                echo "<button class='btn btn-warning btn-sm me-1 editBtn' data-bs-toggle='modal' data-bs-target='#EditModal'>Edit Model<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>edit</i></button>";
-                                                echo "<button class='btn btn-danger btn-sm delBtn'>Delete Model<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>delete</i></button>";
-                                                echo "</td>";
-                                                echo "</tr>";
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center" style="width: 15%">Model ID</th>
+                                            <th class="text-center" style="width: 20%">Model Name</th>
+                                            <th class="text-center" style="width: 25%">Preview</th>
+                                            <th class="text-center" style="width: 40%">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="modelList">
+                                        <?php
+                                            $sql = "SELECT * FROM model";
+                                            $result = mysqli_query($conn, $sql);
+                                            if (mysqli_num_rows($result) > 0) {
+                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                    echo "<tr>";
+                                                    echo "<td class='id align-middle text-center'>" . $row['ModelID'] . "</td>";
+                                                    echo "<td class='align-middle text-center name'>" . $row['ModelName'] . "</td>";
+                                                    echo "<td class='preview text-center'><img style='height: 90px' src='../uploads/Model/Preview/" . $row['PreviewImgName'] . "'></td>";
+                                                    echo "<td class='align-middle text-center'>";
+                                                    echo "<div class='action-buttons'>";
+                                                    echo "<button class='btn btn-warning btn-sm editBtn' data-bs-toggle='modal' data-bs-target='#EditModal'>Edit<i class='material-icons'>edit</i></button>";
+                                                    echo "<button class='btn btn-danger btn-sm delBtn'>Delete<i class='material-icons'>delete</i></button>";
+                                                    echo "</div>";
+                                                    echo "</td>";
+                                                    echo "</tr>";
+                                                }
+                                            } else {
+                                                echo "<tr><td colspan='4' class='text-center'>No models found</td></tr>";
                                             }
-                                        } else {
-                                            echo "<tr><td colspan='4' class='text-center'>No models found</td></tr>";
-                                        }
-                                    ?>
-                                </tbody>
-                            </table>
+                                        ?>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -262,9 +234,6 @@ include 'databaseConnection.php';
                 <div class="modal-body">
                     <div class="col-md-12">
                         <div class="">
-                            <div class="card-header">
-                                <h5>Add New Model</h5>
-                            </div>
                             <div class="card-body">
                                 <form id="addModelForm" enctype="multipart/form-data" method="post" action="model.php"> 
                                     <div class="mb-3">
@@ -308,9 +277,6 @@ include 'databaseConnection.php';
                 <div class="modal-body">
                     <div class="col-md-12">
                         <div class="">
-                            <div class="card-header">
-                                <h5>Edit Model</h5>
-                            </div>
                             <div class="card-body">
                                 <form id="editModelForm" enctype="multipart/form-data" method="post" action="model.php">
                                     <div class="mb-3">
@@ -347,20 +313,7 @@ include 'databaseConnection.php';
         </div>
     </div>
 
-    <div class="container">
-        <footer class="py-3 my-4">
-            <ul class="nav justify-content-center border-bottom pb-3 mb-3">
-                <li class="nav-item"><a href="../index.html" class="nav-link px-2 text-body-secondary">Home</a></li>
-                <li class="nav-item"><a href="modelAnchor.php" class="nav-link px-2 text-body-secondary">Model's Anchor</a></li>
-                <li class="nav-item"><a href="anchor.php" class="nav-link px-2 text-body-secondary">Anchor</a></li>
-                <li class="nav-item"><a href="model.php" class="nav-link px-2 text-body-secondary">Model</a></li>
-                <li class="nav-item"><a href="hotSpot.php" class="nav-link px-2 text-body-secondary">Hot Spot</a></li>
-                <li class="nav-item"><a href="user.php" class="nav-link px-2 text-body-secondary">User</a></li>
-                <li class="nav-item"><a href="userVisitingHistory.php" class="nav-link px-2 text-body-secondary">User Visit History</a></li>
-            </ul>
-            <p class="text-center text-body-secondary">© 2025 STSE FYP</p>
-        </footer>
-    </div>
+    <?php include 'components/footer.php'; ?>
 
     <i id="darkModeToogle" class="material-icons"
         style="position:fixed; bottom: 10px; right: 10px; cursor: pointer;">wb_sunny</i>
