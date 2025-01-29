@@ -41,59 +41,91 @@ include 'databaseConnection.php';
         } else {
             echo "<script>console.log('Failed to add tourist place!');</script>";
         }
-    }else if(isset($_POST['modelID']) && isset($_POST['editName']) && isset($_FILES['editModel']) && isset($_FILES['editPreview'])){
+    }else if(isset($_POST['modelID']) && isset($_POST['editName'])){
         $id = $_POST['modelID'];
         $name = mysqli_real_escape_string($conn, $_POST['editName']);
 
-        $uploads_dir = '../uploads/Model/Model';
-        $file_name = "";
-        $tmp_name = $_FILES['editModel']['tmp_name'];
-        $file_extension = pathinfo($_FILES['editModel']['name'], PATHINFO_EXTENSION);
-        $file_name = $id . "_" . $name . "." . $file_extension;
-        $target_path = "$uploads_dir/$file_name";
-        if (move_uploaded_file($tmp_name, $target_path)) {
-            echo "<script>console.log('File uploaded successfully!');</script>";
-        } else {
-            echo "<script>console.log('Failed to upload file!');</script>";
-        }
-
-        $uploads_dir = '../uploads/Model/Preview';
-        $preview_name = $id . "_" . $name . "." . pathinfo($_FILES['editPreview']['name'], PATHINFO_EXTENSION);
-        $target_path = "$uploads_dir/$preview_name";
-        if (move_uploaded_file($_FILES['editPreview']['tmp_name'], $target_path)) {
-            echo "<script>console.log('File uploaded successfully!');</script>";
-        } else {
-            echo "<script>console.log('Failed to upload file!');</script>";
-            echo "<script>console.log('Error: ".print_r($_FILES['editImage']['error'], true)."');</script>";
-        }
-
+        // Get current file info
         $sql = "SELECT ModelFileName, PreviewImgName FROM model WHERE ModelID = '$id'";
         $result = mysqli_query($conn, $sql);
         $row = mysqli_fetch_assoc($result);
-        $uploads_dir = '../uploads/Model/Model';
-        $file_path = "$uploads_dir/" . $row['ModelFileName'];
-        if (unlink($file_path)) {
-            echo "<script>console.log('File deleted successfully!');</script>";
-        } else {
-            echo "<script>console.log('Failed to delete file!');</script>";
+        $current_model = $row['ModelFileName'];
+        $current_preview = $row['PreviewImgName'];
+
+        $model_changed = false;
+        $preview_changed = false;
+        $file_name = $current_model;
+        $preview_name = $current_preview;
+
+        // Handle model file if uploaded
+        if (isset($_FILES['editModel']) && $_FILES['editModel']['size'] > 0) {
+            $model_changed = true;
+            $uploads_dir = '../uploads/Model/Model';
+            $tmp_name = $_FILES['editModel']['tmp_name'];
+            $file_extension = pathinfo($_FILES['editModel']['name'], PATHINFO_EXTENSION);
+            $file_name = $id . "_" . $name . "." . $file_extension;
+            $target_path = "$uploads_dir/$file_name";
+
+            // Delete old model file
+            $old_model_path = "$uploads_dir/$current_model";
+            if (file_exists($old_model_path)) {
+                unlink($old_model_path);
+            }
+
+            if (!move_uploaded_file($tmp_name, $target_path)) {
+                echo "<script>console.log('Failed to upload new model file!');</script>";
+                exit;
+            }
         }
 
-        $uploads_dir = '../uploads/Model/Preview';
-        $file_path = "$uploads_dir/" . $row['PreviewImgName'];
-        if (unlink($file_path)) {
-            echo "<script>console.log('File deleted successfully!');</script>";
-        } else {
-            echo "<script>console.log('Failed to delete file!');</script>";
+        // Handle preview image if uploaded
+        if (isset($_FILES['editPreview']) && $_FILES['editPreview']['size'] > 0) {
+            $preview_changed = true;
+            $uploads_dir = '../uploads/Model/Preview';
+            $preview_extension = pathinfo($_FILES['editPreview']['name'], PATHINFO_EXTENSION);
+            $preview_name = $id . "_" . $name . "." . $preview_extension;
+            $target_path = "$uploads_dir/$preview_name";
+
+            // Delete old preview file
+            $old_preview_path = "$uploads_dir/$current_preview";
+            if (file_exists($old_preview_path)) {
+                unlink($old_preview_path);
+            }
+
+            if (!move_uploaded_file($_FILES['editPreview']['tmp_name'], $target_path)) {
+                echo "<script>console.log('Failed to upload new preview image!');</script>";
+                exit;
+            }
         }
 
+        // If only the name changed but files remain the same, rename the existing files
+        if (!$model_changed) {
+            $old_model_path = "../uploads/Model/Model/$current_model";
+            $new_model_name = $id . "_" . $name . "." . pathinfo($current_model, PATHINFO_EXTENSION);
+            $new_model_path = "../uploads/Model/Model/$new_model_name";
+            if (file_exists($old_model_path)) {
+                rename($old_model_path, $new_model_path);
+                $file_name = $new_model_name;
+            }
+        }
+
+        if (!$preview_changed) {
+            $old_preview_path = "../uploads/Model/Preview/$current_preview";
+            $new_preview_name = $id . "_" . $name . "." . pathinfo($current_preview, PATHINFO_EXTENSION);
+            $new_preview_path = "../uploads/Model/Preview/$new_preview_name";
+            if (file_exists($old_preview_path)) {
+                rename($old_preview_path, $new_preview_path);
+                $preview_name = $new_preview_name;
+            }
+        }
+
+        // Update database
         $sql = "UPDATE model SET ModelName = '$name', ModelFileName = '$file_name', PreviewImgName = '$preview_name' WHERE ModelID = '$id'";
         if (mysqli_query($conn, $sql)) {
-            echo "<script>console.log('Model updated successfully!');</script>";
+            echo "<script>location.href='model.php?alert=editSuccess&id={$id}';</script>";
         } else {
             echo "<script>console.log('Failed to update model!');</script>";
         }
-        echo "<script>location.href='model.php?alert=editSuccess&id={$id}';</script>";
-
     }else if(isset($_GET['del'])){
         $id = $_GET['del'];
         $sql = "SELECT ModelFileName, PreviewImgName FROM model WHERE ModelID = '$id'";
@@ -296,15 +328,16 @@ include 'databaseConnection.php';
                                             required>
                                     </div>
                                     <div class="mb-3">
-                                        <label for="editModel" class="form-label">Model File (USDZ, GLTF, GLB, FBX, OBJ or DAE)</label>
-                                        <input type="file" class="form-control" id="editModel" name="editModel"
-                                            required accept=".usdz, .gltf, .glb, .fbx, .obj, .dae">
+                                        <label for="editModel" class="form-label">Model File (Optional - USDZ, GLTF, GLB, FBX, OBJ or DAE)</label>
+                                        <input type="file" class="form-control" id="editModel" name="editModel" accept=".usdz, .gltf, .glb, .fbx, .obj, .dae">
+                                        <small class="form-text text-muted">Leave empty to keep the existing model file</small>
                                     </div>
                                     <div id="editModelFileNames" class="mt-2"></div>
                                     <div class="mb-3">
-                                        <label for="editPreview" class="form-label">Preview Image (JPEG, JPG, PNG or SVG)</label>
-                                        <input type="file" class="form-control" id="editPreview" name="editPreview"
-                                            required accept=".jpeg,.jpg,.png,.svg">
+                                        <label for="editPreview" class="form-label">Preview Image (Optional - JPEG, JPG, PNG or SVG)</label>
+                                        <input type="file" class="form-control" id="editPreview" name="editPreview" accept=".jpeg,.jpg,.png,.svg">
+                                        <small class="form-text text-muted">Leave empty to keep the existing preview image</small>
+                                    </div>
                                     </div>
                                     <div id="editImageFileNames" class="mt-2"></div>
                                     <div class="d-flex justify-content-end">

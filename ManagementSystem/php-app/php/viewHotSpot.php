@@ -131,17 +131,43 @@ if (isset($_GET['id'])) {
                     </div>
                     
                     <div class="card-body">
-                        <div class="image-gallery">
-                            <?php
-                                $dir = "../uploads/HotSpot/";
-                                $files = scandir($dir);
-                                $files = array_diff($files, array('.', '..'));
-                                foreach ($files as $file) {
-                                    if (strpos($file, $id) !== false) {
-                                        echo "<img src='" . $dir . $file . "' class='img-fluid' alt='Hot spot image'>";
+                        <div class="carousel-container">
+                            <div id="imageCarousel" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-indicators">
+                                    <?php
+                                    $dir = "../uploads/HotSpot/";
+                                    $files = scandir($dir);
+                                    $files = array_diff($files, array('.', '..'));
+                                    $fileArray = array();
+                                    foreach ($files as $file) {
+                                        if (strpos($file, $id) !== false) {
+                                            $fileArray[] = $file;
+                                        }
                                     }
-                                }
-                            ?>
+                                    foreach ($fileArray as $index => $file) {
+                                        echo '<button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="'.$index.'" '.
+                                             ($index === 0 ? 'class="active"' : '').'></button>';
+                                    }
+                                    ?>
+                                </div>
+                                <div class="carousel-inner">
+                                    <?php
+                                    foreach ($fileArray as $index => $file) {
+                                        echo '<div class="carousel-item '.($index === 0 ? 'active' : '').'">';
+                                        echo '<img src="'.$dir.$file.'" class="d-block" alt="Hot spot image">';
+                                        echo '</div>';
+                                    }
+                                    ?>
+                                </div>
+                                <button class="carousel-control-prev" type="button" data-bs-target="#imageCarousel" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Previous</span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#imageCarousel" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Next</span>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="detail-section">
@@ -177,9 +203,17 @@ if (isset($_GET['id'])) {
                 </div>
                 <!-- Modal body -->
                 <div class="modal-body">
-                    <div class="text-end">
+                    <div class="text-end mb-2">
                         <button class='btn btn-primary btn-sm' onclick="$('#ImageModal').modal('hide'); setTimeout(function() { $('#AddImageModal').modal('show'); }, 10);">Add Image<i class='material-icons' style='font-size:inherit;position:relative;top:2px'>add</i></button>
                     </div>
+
+                    <div class="table-info mb-2">
+                        <small class="text-muted d-flex align-items-center">
+                            <span class="color-indicator"></span>
+                            Rows highlighted in light green indicate the current cover image
+                        </small>
+                    </div>
+
                     <table class="table table-striped table-rounded">
                         <thead>
                             <tr>
@@ -195,14 +229,21 @@ if (isset($_GET['id'])) {
                                 $files = array_diff($files, array('.', '..'));
                                 foreach ($files as $file) {
                                     if (strpos($file, $id) !== false) {
-                                        echo "<tr class='align-middle'>";
-                                        echo "<td>" . htmlspecialchars($file) . "</td>";
-                                        echo "<td class=''><img src='" . $dir . $file . "' class='img-thumbnail rounded' style='height:130px;'></td>"; 
+                                        $isCoverImage = ($file === $place['CoverImage']);
+                                        echo "<tr class='align-middle " . ($isCoverImage ? "cover-image-row" : "") . "'>";
+                                        echo "<td>" . htmlspecialchars($file) . ($isCoverImage ? " (Cover Image)" : "") . "</td>";
+                                        echo "<td class=''><img src='" . $dir . $file . "' class='img-thumbnail rounded' style='height:130px;'></td>";
                                         echo "<td>
-                                                <button class='btn btn-primary btn-sm' onclick=\"window.open('$dir/$file', '_blank')\">View<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>visibility</i></button>
-                                                <button class='btn btn-success btn-sm' onclick=\"setAsCoverImage('{$place['CoverImage']}','{$id}','{$file}');\">Set as Cover<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>change_circle</i></button>
-                                                <button class='btn btn-danger btn-sm' onclick=\"delImage('{$place['CoverImage']}','{$id}','{$file}');\">Delete<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>delete</i></button>
-                                              </td>";
+                                                <div class='action-buttons'>
+                                                    <button class='btn btn-primary btn-sm' onclick=\"window.open('$dir/$file', '_blank')\">View<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>visibility</i></button>";
+                                        if (!$isCoverImage) {
+                                            echo "<button class='btn btn-success btn-sm' onclick=\"setAsCoverImage('{$place['CoverImage']}','{$id}','{$file}');\">Set as Cover<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>change_circle</i></button>
+                                                  <button class='btn btn-danger btn-sm' onclick=\"delImage('{$place['CoverImage']}','{$id}','{$file}');\">Delete<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>delete</i></button>";
+                                        } else {
+                                            echo "<button class='btn btn-success btn-sm' disabled title='This is already the cover image'>Set as Cover<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>change_circle</i></button>
+                                                  <button class='btn btn-danger btn-sm' disabled title='Cannot delete cover image'>Delete<i class='material-icons ms-1' style='font-size:inherit;position:relative;top:2px'>delete</i></button>";
+                                        }
+                                        echo "</div></td>";
                                         echo "</tr>";
                                     }
                                 }

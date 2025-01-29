@@ -293,14 +293,6 @@
                   durationMillis: 3000,
                 });
             }
-        
-            // map.addEventListener('gmp-animationend', () => {
-            //   map.flyCameraAround({
-            //     camera: flyToCamera,
-            //     durationMillis: 60000,
-            //     rounds: 1
-            //   });
-            // }, {once: true});
 
             map.addEventListener('gmp-click', (event) => {
                 const coordDisplay = document.getElementById('coordinateDisplay');
