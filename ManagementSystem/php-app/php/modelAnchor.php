@@ -76,6 +76,8 @@
     <script src="../js/modelAnchor.js"></script>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script src="../js/tooltip.js"></script>
+
 </head>
 
 <body>
@@ -108,10 +110,21 @@
                     </div>
                 </div>
 
+                <div class="map-hint" id="mapHint">
+                    <div class="hint-content">
+                        <i class="material-icons">info</i>
+                        <span>Click anywhere on the map to get the coordinates (latitude, longitude, altitude)</span>
+                    </div>
+                    <i class="material-icons close-hint" onclick="document.getElementById('mapHint').style.display='none'">close</i>
+                </div>
                 <div id="map"></div>
+                <div class="coordinate-display" id="coordinateDisplay">
+                    <i class="material-icons">location_on</i>
+                    <span class="coordinate-text" id="coordinateText"></span>
+                </div>
 
                 <div class="table-container">
-                    <table class="table" id="anchorTable">
+                    <table class="table mt-2" id="anchorTable">
                         <thead>
                             <tr>
                                 <th class="text-center" onclick="sortTable(0, 'anchorTable')">ID <i class="material-icons sort-icon">arrow_upward</i></th>
@@ -288,6 +301,13 @@
             //     rounds: 1
             //   });
             // }, {once: true});
+
+            map.addEventListener('gmp-click', (event) => {
+                const coordDisplay = document.getElementById('coordinateDisplay');
+                const coordText = document.getElementById('coordinateText');
+                coordText.textContent = `Latitude: ${event.position.lat.toFixed(6)}, Longitude: ${event.position.lng.toFixed(6)}, Altitude: ${event.position.altitude.toFixed(1)}m`;
+                coordDisplay.classList.add('show');
+            });
 
         }
     

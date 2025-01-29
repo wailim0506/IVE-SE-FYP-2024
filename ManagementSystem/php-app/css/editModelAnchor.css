@@ -107,3 +107,99 @@ gmp-map-3d {
 #editModelAnchor_back:hover {
   transform: translateX(-5px);
 }
+
+/* Add custom tooltip styles */
+.map-hint {
+  width: 80%;
+  margin: 0 auto 10px;
+  padding: 10px 20px;
+  background: rgba(25, 118, 210, 0.1);
+  border-left: 4px solid #1976d2;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #1976d2;
+  justify-content: space-between;
+}
+
+.map-hint .hint-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-hint .close-hint {
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+  font-size: 18px;
+}
+
+.map-hint .close-hint:hover {
+  opacity: 1;
+}
+
+.map-hint i {
+  font-size: 20px;
+}
+
+.coordinate-display {
+  position: relative; /* Changed from absolute to relative */
+  width: 80%; /* Match map width */
+  margin: 10px auto; /* Center align like the map */
+  background: rgba(255, 255, 255, 0.9);
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  transition: opacity 0.3s ease;
+  display: none;
+}
+
+.coordinate-display.show {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+}
+
+.coordinate-display .coordinate-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coordinate-display i {
+  font-size: 16px;
+  vertical-align: middle;
+  margin-right: 8px;
+  color: #666;
+}
+
+.coordinate-text {
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.use-coordinates-btn {
+  padding: 4px 12px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: 15px;
+  white-space: nowrap;
+}
+
+.use-coordinates-btn:hover {
+  background-color: #1565c0;
+  transform: translateY(-1px);
+}

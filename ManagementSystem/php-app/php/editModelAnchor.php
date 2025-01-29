@@ -40,6 +40,8 @@
     <link rel="stylesheet" href="../css/shared-styles.css">
     <link rel="stylesheet" href="../css/editModelAnchor.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script src="../js/tooltip.js"></script>
+
 </head>
 
 <body>
@@ -58,6 +60,22 @@
                 </div>
 
                 <div id="editMapContainer"></div>
+                <div class="map-hint" id="mapHint">
+                    <div class="hint-content">
+                        <i class="material-icons">info</i>
+                        <span>Click anywhere on the map to get the coordinates (latitude, longitude, altitude)</span>
+                    </div>
+                    <i class="material-icons close-hint" onclick="document.getElementById('mapHint').style.display='none'">close</i>
+                </div>
+                <div class="coordinate-display" id="coordinateDisplay">
+                    <div class="coordinate-content">
+                        <i class="material-icons">location_on</i>
+                        <span class="coordinate-text" id="coordinateText"></span>
+                    </div>
+                    <button class="use-coordinates-btn" id="useCoordinatesBtn">
+                        Use These Coordinates
+                    </button>
+                </div>
 
                 <form id="editAnchorForm" method="POST" action="editModelAnchor.php">
                     <div class="row">
@@ -117,82 +135,60 @@
             language: "en"
         });
 
+        let currentMap;
+        let currentMarker;
+
         async function initEdit3DMap(lat, lng, alt) {
             const { Map3DElement, Marker3DElement } = await google.maps.importLibrary("maps3d");
             const { PinElement } = await google.maps.importLibrary("marker");
 
-            const map = new Map3DElement({
-                center: { lat: lat, lng: lng, altitude: alt },
-                tilt: 50.5,
-                range: 2000,
-                defaultLabelsDisabled: true,
-            });
+            // Only create new map if it doesn't exist
+            if (!currentMap) {
+                currentMap = new Map3DElement({
+                    center: { lat: lat, lng: lng, altitude: alt },
+                    tilt: 50.5,
+                    range: 3000,
+                    defaultLabelsDisabled: true,
+                });
 
-            const marker = new Marker3DElement({
-                position: { lat: lat, lng: lng },
-                // label: 'Edit Location',
-                // title: 'Edit Location'
-                //visible: true // Ensure the marker is always visible
-            });
-            map.append(marker);
+                currentMarker = new Marker3DElement({
+                    position: { lat: lat, lng: lng },
+                });
+                currentMap.append(currentMarker);
 
-            var mapDiv = document.getElementById('editMapContainer');
-            mapDiv.innerHTML = '';
-            mapDiv.append(map);
+                var mapDiv = document.getElementById('editMapContainer');
+                mapDiv.innerHTML = '';
+                mapDiv.append(currentMap);
 
-            const models = [
-              // A model with regular settings.
-              {
-                position: {lat: lat, lng: lng, altitude: alt},
-                orientation: {tilt: 270},
-              },
-              // Scaled down model.
-              {
-                position: {lat: lat, lng: lng, altitude: alt},
-                orientation: {tilt: 270},
-                scale: 0.8,
-              },
-              // Scaled up model.
-              {
-                position: {lat: lat, lng: lng, altitude: alt},
-                orientation: {tilt: 270},
-                scale: 1.2,
-              },
-              // A model with an additional transformation applied.
-              {
-                position: {lat: lat, lng: lng, altitude: alt},
-                orientation: {tilt: 270, roll: 90},
-              },
-              // Non-clamped to the ground model.
-              {
-                position: {lat: lat, lng: lng, altitude: alt},
-                altitudeMode: 'RELATIVE_TO_GROUND',
-                orientation: {tilt: 270},
-              },
-            ];
-        
-            for (const {position, altitudeMode, orientation, scale} of models) {
-              const model = new Model3DElement({
-                src: '/Users/wailim0506/Downloads/friedenskirche-jena-3d-model/scene.gltf',
-                position,
-                altitudeMode,
-                orientation,
-                scale,
-              });
-          
-              // Add error listeners
-              model.addEventListener('error', (event) => {
-                console.error('Model error:', event.detail);
-              });
-          
-              model.addEventListener('loading', (event) => {
-                console.log('Model loading:', event.detail);
-              });
-          
-              map.append(model);
-              
+                // Add click handler only once
+                currentMap.addEventListener('gmp-click', (event) => {
+                    const coordDisplay = document.getElementById('coordinateDisplay');
+                    const coordText = document.getElementById('coordinateText');
+                    const lat = event.position.lat.toFixed(6);
+                    const lng = event.position.lng.toFixed(6);
+                    const alt = event.position.altitude.toFixed(1);
+                    
+                    coordText.textContent = `Latitude: ${lat}, Longitude: ${lng}, Altitude: ${alt}m`;
+                    coordDisplay.classList.add('show');
+
+                    document.getElementById('useCoordinatesBtn').onclick = function() {
+                        updateMarkerPosition(parseFloat(lat), parseFloat(lng), parseFloat(alt));
+                        document.getElementById('editLatitude').value = lat;
+                        document.getElementById('editLongitude').value = lng;
+                        document.getElementById('editAltitude').value = alt;
+                    };
+                });
+            } else {
+                // Just update marker position and camera
+                updateMarkerPosition(lat, lng, alt);
             }
+        }
 
+        function updateMarkerPosition(lat, lng, alt) {
+            if (currentMarker && currentMap) {
+                currentMarker.position = { lat: lat, lng: lng };
+                currentMap.center = { lat: lat, lng: lng, altitude: alt };
+            }
         }
 
         document.addEventListener('DOMContentLoaded', function() {
@@ -202,11 +198,14 @@
             initEdit3DMap(latitude, longitude, altitude);
         });
 
-        $('#editLongitude, #editLatitude').on('input', function() {
+        $('#editLatitude, #editLongitude, #editAltitude').on('input', function() {
             var latitude = parseFloat($('#editLatitude').val());
             var longitude = parseFloat($('#editLongitude').val());
             var altitude = parseFloat($('#editAltitude').val());
-            initEdit3DMap(latitude, longitude, altitude);
+            
+            if (!isNaN(latitude) && !isNaN(longitude) && !isNaN(altitude)) {
+                updateMarkerPosition(latitude, longitude, altitude);
+            }
         });
     </script>
 </body>

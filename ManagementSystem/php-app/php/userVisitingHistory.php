@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="../css/userVisitingHistory.css">
     <link rel="stylesheet" href="../css/shared-styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script src="../js/tooltip.js"></script>
+
 </head>
 
 <body>

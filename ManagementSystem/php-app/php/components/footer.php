@@ -4,6 +4,7 @@
             <li class="nav-item"><a href="home.php" class="nav-link px-2 text-body-secondary">Home</a></li>
             <li class="nav-item"><a href="modelAnchor.php" class="nav-link px-2 text-body-secondary">Model's Anchor</a></li>
             <li class="nav-item"><a href="model.php" class="nav-link px-2 text-body-secondary">Model</a></li>
+            <li class="nav-item"><a href="audio.php" class="nav-link px-2 text-body-secondary">Audio</a></li>
             <li class="nav-item"><a href="hotSpot.php" class="nav-link px-2 text-body-secondary">Hot Spot</a></li>
             <li class="nav-item"><a href="user.php" class="nav-link px-2 text-body-secondary">User</a></li>
             <li class="nav-item"><a href="userVisitingHistory.php" class="nav-link px-2 text-body-secondary">User Visit History</a></li>
