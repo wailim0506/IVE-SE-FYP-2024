@@ -74,7 +74,13 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
         echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
         echo " Hot Spot {$id} added successfully!";
     }
-    echo  "<button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button></div>";
+    echo  "<button type='button' class='btn-close d-none' data-bs-dismiss='alert' aria-label='Close'></button></div>";
+    echo "<script>
+                setTimeout(function() {
+                    document.querySelector('.alert').classList.remove('show');
+                }, 1500);
+            </script>";
+    
 }
 ?>
 
@@ -91,7 +97,6 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
     <link rel="stylesheet" href="../css/modelAnchor.css">
     <script src="../js/viewOnMap.js"></script>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="../js/darkModeControl.js"></script>
     <script src="../js/hotSpot.js"></script>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/shared-styles.css">
@@ -234,7 +239,12 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                                             <label for="addDescription" class="form-label text-start">Description:</label>
                                             <!-- Add AI Generate Description Button -->
                                             <div class="mb-3 text-end">
-                                                <button type="button" class="btn btn-secondary btn-sm" id="generateAddDescriptionBtn">Generate Description with AI</button>
+                                                <button type="button" class="btn btn-secondary btn-sm" id="generateAddDescriptionBtn">
+                                                    <span class="button-text">Generate Description with AI</span>
+                                                    <div class="spinner-border spinner-border-sm d-none" role="status">
+                                                        <span class="visually-hidden">Loading...</span>
+                                                    </div>
+                                                </button>
                                             </div>
                                         </div>
                                         <div class="position-relative">
@@ -310,13 +320,28 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
 
     <?php include 'components/footer.php'; ?>
 
-    <i id="darkModeToogle" class="material-icons" style="position:fixed; bottom: 10px; right: 10px; cursor: pointer;">wb_sunny</i>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        async function typewriterEffect(text, element) {
+            element.value = '';
+            const delay = 2; 
+            let buffer = '';
+            const chunkSize = 5; 
+            
+            for (let i = 0; i < text.length; i += chunkSize) {
+                buffer = text.slice(i, i + chunkSize);
+                element.value += buffer;
+                element.scrollTop = element.scrollHeight;
+                await new Promise(resolve => setTimeout(resolve, delay));
+            }
+        }
+
         document.getElementById('generateAddDescriptionBtn').onclick = async function() {
             const descriptionTextarea = document.getElementById('addDescription');
             const generateButton = document.getElementById('generateAddDescriptionBtn');
+            const buttonText = generateButton.querySelector('.button-text');
+            const spinner = generateButton.querySelector('.spinner-border');
             const loadingOverlay = document.getElementById('addLoadingOverlay');
             const placeName = document.getElementById('addName').value;
 
@@ -325,46 +350,53 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                 return;
             }
             
-            generateButton.classList.add('loading');
+            // Update button state only during generation
+            generateButton.disabled = true;
+            buttonText.textContent = 'Generating...';
+            spinner.classList.remove('d-none');
             descriptionTextarea.disabled = true;
             loadingOverlay.classList.remove('d-none');
             
             try {
-                const response = await fetch('http://localhost:3000/api/chat', {
+                const response = await fetch('ai.php', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
                     body: JSON.stringify({
-                        messages: [
-                            { role: 'user', content: `You are a tour guide, write a 5-paragraph description for  ${placeName} in Hong Kong. Follow this structure:
+                            message: `You are a tour guide, write a 5-paragraph description for ${placeName} in Hong Kong. Follow this structure:
 
-                                                    Paragraph 1 (Introduction): Start with a vivid hook (e.g., historical significance, natural beauty). Mention its location and why it’s iconic.
+                                Paragraph 1 (Introduction): Start with a vivid hook (e.g., historical significance, natural beauty). Mention its location and why it's iconic.
 
-                                                    Paragraph 2 (Key Attractions): List 3 must-see spots (e.g., landmarks, museums, viewpoints).
+                                Paragraph 2 (Key Attractions): List 3 must-see spots (e.g., landmarks, museums, viewpoints).
 
-                                                    Paragraph 3 (Activities/Experiences): Describe activities (e.g., hiking, guided tours, cultural events).
+                                Paragraph 3 (Activities/Experiences): Describe activities (e.g., hiking, guided tours, cultural events).
 
-                                                    Paragraph 4 (Practical Info): Include best time to visit, entry fees, and travel tips.
+                                Paragraph 4 (Practical Info): Include best time to visit, entry fees, and travel tips.
 
-                                                    Paragraph 5 (Call to Action): End with a persuasive reason to visit and a memorable closing line."
-                                                    
-                                                    no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, the max output token is 8K, write as long as possibe but dont exceed it (8K max token output)` }
-                        ],
-                        temperature: 0.7
-                    })
+                                Paragraph 5 (Call to Action): End with a persuasive reason to visit and a memorable closing line.
+
+                                no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, the max output token is 8K, write as long as possible but dont exceed it (8K max token output)`
+                        })
                 });
 
                 if (!response.ok) throw new Error(await response.text());
                 
                 const data = await response.json();
-                descriptionTextarea.value = data.response;
+                loadingOverlay.classList.add('d-none');
+                descriptionTextarea.disabled = false;
+                await typewriterEffect(data.response, descriptionTextarea);
                 
             } catch (error) {
                 console.error('AI Generation error:', error);
                 alert('Failed to generate description. Please try again.');
             } finally {
-                generateButton.classList.remove('loading');
-                descriptionTextarea.disabled = false;
+                // Reset all states after completion
+                generateButton.disabled = false;
+                buttonText.textContent = 'Generate Description with AI';
+                spinner.classList.add('d-none');
                 loadingOverlay.classList.add('d-none');
+                descriptionTextarea.disabled = false;
             }
         };
     </script>

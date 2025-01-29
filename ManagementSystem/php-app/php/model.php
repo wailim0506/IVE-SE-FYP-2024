@@ -135,7 +135,12 @@ include 'databaseConnection.php';
             echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
             echo "Model {$id} added successfully!";
         }
-        echo  "<button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button></div>";
+        echo  "<button type='button' class='btn-close d-none' data-bs-dismiss='alert' aria-label='Close'></button></div>";
+        echo "<script>
+                setTimeout(function() {
+                    document.querySelector('.alert').classList.remove('show');
+                }, 1500);
+            </script>";
     }
 ?>
 
@@ -150,7 +155,6 @@ include 'databaseConnection.php';
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="../js/darkModeControl.js"></script>
     <script src="../js/model.js"></script>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/shared-styles.css">
@@ -315,8 +319,6 @@ include 'databaseConnection.php';
 
     <?php include 'components/footer.php'; ?>
 
-    <i id="darkModeToogle" class="material-icons"
-        style="position:fixed; bottom: 10px; right: 10px; cursor: pointer;">wb_sunny</i>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>

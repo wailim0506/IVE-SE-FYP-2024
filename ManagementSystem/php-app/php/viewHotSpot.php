@@ -66,7 +66,21 @@ if (isset($_GET['id'])) {
         $desc = nl2br($desc);
         $sql = "UPDATE hot_spot SET Description = '$desc' WHERE HotSpotId = '$id'";
         if (mysqli_query($conn, $sql)) {
-            echo "<script>location.href='viewHotSpot.php?id=$id';</script>";
+            echo "<script>location.href='viewHotSpot.php?id=$id&alert=desc';</script>";
+        }
+    }
+
+    if (isset($_GET['alert'])) {
+        $alert = $_GET['alert'];
+        if ($alert == 'desc') {
+            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo " Description updated successfully!";
+            echo "</div>";
+            echo "<script>
+                setTimeout(function() {
+                    document.querySelector('.alert').classList.remove('show');
+                }, 2000);
+            </script>";
         }
     }
 } else {
@@ -87,7 +101,6 @@ if (isset($_GET['id'])) {
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <link rel="stylesheet" href="../css/modelAnchor.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="../js/darkModeControl.js"></script>
     <script src="../js/viewHotSpot.js"></script>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/shared-styles.css">
@@ -258,7 +271,12 @@ if (isset($_GET['id'])) {
                                 <label for="editDesc" class="form-label text-start">Description:</label>
                                 <!-- Add AI Generate Description Button -->
                                 <div class="mb-3 text-end">
-                                    <button type="button" class="btn btn-secondary btn-sm" id="generateDescriptionBtn">Generate Description with AI</button>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="generateDescriptionBtn">
+                                        <span class="button-text">Generate Description with AI</span>
+                                        <div class="spinner-border spinner-border-sm d-none" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                    </button>
                                 </div>
                             </div>
                             <div class="position-relative">
@@ -323,8 +341,6 @@ if (isset($_GET['id'])) {
 
     <?php include 'components/footer.php'; ?>
 
-    <i id="darkModeToogle" class="material-icons"
-        style="position:fixed; bottom: 10px; right: 10px; cursor: pointer;">wb_sunny</i>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script>
@@ -345,19 +361,28 @@ if (isset($_GET['id'])) {
         document.getElementById('generateDescriptionBtn').onclick = async function() {
             const descriptionTextarea = document.getElementById('editDesc');
             const generateButton = document.getElementById('generateDescriptionBtn');
+            const buttonText = generateButton.querySelector('.button-text');
+            const spinner = generateButton.querySelector('.spinner-border');
             const loadingOverlay = document.getElementById('loadingOverlay');
             
-            generateButton.classList.add('loading');
+            // Update button state during generation
+            generateButton.disabled = true;
+            buttonText.textContent = 'Generating...';
+            spinner.classList.remove('d-none');
             descriptionTextarea.disabled = true;
             loadingOverlay.classList.remove('d-none');
             
             try {
-                const response = await fetch('http://localhost:3000/api/chat', {
+                // Get the place name
+                const placeName = "<?php echo htmlspecialchars($place['Name']); ?>";
+                
+                const response = await fetch('ai.php', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        messages: [
-                            { role: 'user', content: `You are a tour guide, write a 5-paragraph description for <?php echo htmlspecialchars($place['Name']); ?> in Hong Kong. Follow this structure:
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ 
+                        message: `You are a tour guide, write a 5-paragraph description for ${placeName} in Hong Kong. Follow this structure:
 
                                                     Paragraph 1 (Introduction): Start with a vivid hook (e.g., historical significance, natural beauty). Mention its location and why it’s iconic.
 
@@ -368,26 +393,25 @@ if (isset($_GET['id'])) {
                                                     Paragraph 4 (Practical Info): Include best time to visit, entry fees, and travel tips.
 
                                                     Paragraph 5 (Call to Action): End with a persuasive reason to visit and a memorable closing line."
-                                                    no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, the max output token is 8K, write as long as possibe but dont exceed it (8K max token output)` }
-                        ],
-                        temperature: 0.7
+                                                    no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, the max output token is 8K, write as long as possibe but dont exceed it (8K max token output)`
                     })
                 });
 
                 if (!response.ok) throw new Error(await response.text());
                 
                 const data = await response.json();
-                loadingOverlay.classList.add('d-none');
-                descriptionTextarea.disabled = false;
                 await typewriterEffect(data.response, descriptionTextarea);
                 
             } catch (error) {
                 console.error('AI Generation error:', error);
                 alert('Failed to generate description. Please try again.');
+            } finally {
+                // Reset all states after completion
+                generateButton.disabled = false;
+                buttonText.textContent = 'Generate Description with AI';
+                spinner.classList.add('d-none');
                 loadingOverlay.classList.add('d-none');
                 descriptionTextarea.disabled = false;
-            } finally {
-                generateButton.classList.remove('loading');
             }
         };
     </script>

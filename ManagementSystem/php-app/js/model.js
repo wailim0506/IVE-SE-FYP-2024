@@ -1,6 +1,7 @@
 function openEditModal() {
-    var name = $(this).parent().siblings('.name').text();
-    var id = $(this).parent().siblings('.id').text();
+    var row = $(this).closest('tr');
+    var name = row.find('.name').text();
+    var id = row.find('.id').text();
     $('#editName').val(name);
     $('#modelID').val(id);
 }
