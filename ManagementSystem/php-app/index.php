@@ -29,19 +29,29 @@ if (isset($_POST['username_email']) && isset($_POST['password'])) {
         if ($decrypted_pw === $pw) {
             header("Location: ./php/home.php");
         } else {
-            header("Location: index.php?alert=error");
+            header("Location: index.php?alert=error&type=pw");
         }
     } else {
-        header("Location: index.php?alert=error");
+        header("Location: index.php?alert=error&type=user");
     }
 }
 
-if (isset($_GET['alert'])) {
+if (isset($_GET['alert']) && isset($_GET['type'])) {
     $alert = $_GET['alert'];
+    $type = $_GET['type'];
     if ($alert == 'error') {
         echo "<div class='alert alert-danger alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
-        echo "Invalid username or password!";
-        echo "<button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button></div>";
+        if ($type == 'user') {
+            echo "Invalid username!";
+        }else{
+            echo "Invalid password!";
+        }
+        echo "<button type='button' class='btn-close d-none' data-bs-dismiss='alert' aria-label='Close'></button></div>"; 
+        echo "<script>
+                setTimeout(function() {
+                    document.querySelector('.alert').classList.remove('show');
+                }, 1500);
+            </script>";
     }
 }
 ?>

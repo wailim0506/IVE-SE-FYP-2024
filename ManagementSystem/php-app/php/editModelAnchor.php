@@ -148,7 +148,7 @@
                     center: { lat: lat, lng: lng, altitude: alt },
                     tilt: 50.5,
                     range: 3000,
-                    defaultLabelsDisabled: true,
+                    defaultLabelsDisabled: false,
                 });
 
                 currentMarker = new Marker3DElement({

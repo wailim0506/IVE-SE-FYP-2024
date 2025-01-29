@@ -276,7 +276,7 @@
                 while($row = mysqli_fetch_assoc($result)){
                     echo "const marker_{$row['ModelAnchorID']} = new Marker3DElement({
                         position: { lat: {$row['Latitude']}, lng: {$row['Longitude']},},
-                        label: '{$row['ModelName']}',
+                        label: '{$row['ModelAnchorID']}',
                         title: '{$row['ModelAnchorID']}',
                         collisionBehavior: google.maps.CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY
                       });
