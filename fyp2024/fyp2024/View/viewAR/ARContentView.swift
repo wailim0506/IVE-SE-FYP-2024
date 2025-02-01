@@ -19,6 +19,10 @@ struct ARContentView: UIViewControllerRepresentable {
     func capScreen(){
         arViewController.capScreen()
     }
+    
+    func setSize(size: Double){
+        arViewController.updateObjectSize(size: size)
+    }
 
     func updateUIViewController(_ uiViewController: ARViewController, context: Context) {
             // No updates needed for now

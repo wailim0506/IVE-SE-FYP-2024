@@ -11,6 +11,7 @@ struct viewAR: View {
     @Environment(\.presentationMode) var presentationMode
     @State private var arViewController = ARContentView()
     @State private var rotationAngle: Double = 0
+    @State private var sliderValue: Double = 0.01
     
     var body: some View {
          
@@ -23,20 +24,30 @@ struct viewAR: View {
                 VStack {
                     HStack {
                         Button(action: {
-                                        self.presentationMode.wrappedValue.dismiss()
-                                    }) {
-                                        Image(systemName: "chevron.backward")
-                                            .resizable()
-                                            .scaledToFit()
-                                            .frame(width: 20, height: 20)
-                                            .foregroundColor(.indigo)
-                                    }
-                                    .padding()
+                            self.presentationMode.wrappedValue.dismiss()
+                        }) {
+                            Image(systemName: "chevron.backward")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 20, height: 20)
+                                .foregroundColor(.indigo)
+                            }
+                            .padding()
                         
                         Spacer()
                     }
                     
                     Spacer()
+                    
+                    VStack{
+                        Slider(value: $sliderValue, in: 0.01...0.05, step: 0.01)
+                                    .onChange(of: sliderValue) { newValue in
+                                                sliderValueChanged(newValue)
+                                        }
+                                    .frame(width: 300, height: 0)
+                                    .padding()
+                                    .accentColor(.indigo)
+                    }
                     
                     HStack{
                         Color.clear
@@ -45,7 +56,7 @@ struct viewAR: View {
                             .padding(.leading, 20)
                         
                         Button(action: {
-                            //         arViewController.capScreen()
+                            arViewController.capScreen()
                         }) {
                             Image(systemName: "camera.circle.fill")
                                 .resizable()
@@ -77,7 +88,11 @@ struct viewAR: View {
                     rotationAngle = 0 //Reset
                 }
             }
-        
+    }
+    
+    //If value chagne call the method and update data
+    func sliderValueChanged(_ value: Double) {
+        arViewController.setSize(size: value)
     }
 }
 

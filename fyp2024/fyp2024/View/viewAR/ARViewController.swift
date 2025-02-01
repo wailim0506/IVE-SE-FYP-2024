@@ -11,6 +11,7 @@ import ARKit
 class ARViewController: UIViewController, ARSCNViewDelegate {
     var sceneView: ARSCNView!
     var ObjNo: Int = 1;
+    var ObjectSize = 0.01;
     
     // Store a reference to the last added object
     var lastAddedObject: SCNNode?
@@ -83,7 +84,7 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
         // Set the position of the object node
         objectNode.position = position
         
-        objectNode.scale = SCNVector3(0.01, 0.01, 0.01)
+        objectNode.scale = SCNVector3(ObjectSize, ObjectSize, ObjectSize)
         
         // Add the object to the scene
         sceneView.scene.rootNode.addChildNode(objectNode)
@@ -93,6 +94,10 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
         
     }
     
+    //Method to change object size
+    func updateObjectSize(size: Double) {
+        self.ObjectSize = size
+    }
     
     //Capture and save the img
     func capScreen(){
@@ -109,18 +114,18 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
             self.view.addSubview(flashView)
 
             UIView.animate(withDuration: 0.1,
-                        animations: {
-                               flashView.alpha = 1
-                        },
-                        completion: { _ in
-                               UIView.animate(withDuration: 0.1,
-                                    animations: {
-                                        flashView.alpha = 0
-                                    },
-                                    completion: { _ in
-                                        flashView.removeFromSuperview()
-                                    })
-                        })
+                    animations: {
+                        flashView.alpha = 1
+                    },
+                    completion: { _ in
+                        UIView.animate(withDuration: 0.1,
+                            animations: {
+                                flashView.alpha = 0
+                            },
+                            completion: { _ in
+                                flashView.removeFromSuperview()
+                            })
+                    })
     }
     
     override func viewWillDisappear(_ animated: Bool) {
