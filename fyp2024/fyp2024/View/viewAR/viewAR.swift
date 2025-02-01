@@ -13,8 +13,14 @@ struct viewAR: View {
     @State private var rotationAngle: Double = 0
     @State private var sliderValue: Double = 0.01
     
+    var ObjectName: String
+    
+    init(ObjectName: String) {
+            self.ObjectName = ObjectName
+        setObject() // Call the hello method upon initialization
+    }
+    
     var body: some View {
-         
             ZStack {
                 Color.clear
                 //ARvirew
@@ -43,7 +49,7 @@ struct viewAR: View {
                         Slider(value: $sliderValue, in: 0.01...0.05, step: 0.01)
                                     .onChange(of: sliderValue) { newValue in
                                                 sliderValueChanged(newValue)
-                                        }
+                                    }
                                     .frame(width: 300, height: 0)
                                     .padding()
                                     .accentColor(.indigo)
@@ -94,9 +100,14 @@ struct viewAR: View {
     func sliderValueChanged(_ value: Double) {
         arViewController.setSize(size: value)
     }
+    
+    //Set the ObjectModel
+    func setObject(){
+        arViewController.setObject(name:self.ObjectName)
+    }
 }
 
 #Preview {
-    viewAR()
+    viewAR(ObjectName: "Null")
 }
 

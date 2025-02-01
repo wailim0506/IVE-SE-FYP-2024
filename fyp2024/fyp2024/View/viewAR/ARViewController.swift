@@ -10,8 +10,9 @@ import ARKit
 
 class ARViewController: UIViewController, ARSCNViewDelegate {
     var sceneView: ARSCNView!
-    var ObjNo: Int = 1;
-    var ObjectSize = 0.01;
+    var objNo: Int = 1;
+    var objectSize = 0.01;
+    var objectName = "";
     
     // Store a reference to the last added object
     var lastAddedObject: SCNNode?
@@ -74,9 +75,9 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
     
     func createObject(at position: SCNVector3) {
         // Load your 3D model from the .scn file
-        guard let objectScene = SCNScene(named: "art.scnassets/buildingE" + String(ObjNo) + ".scn") else { return }
+        guard let objectScene = SCNScene(named: "art.scnassets/buildingE1.scn") else { return }
         
-        ObjNo = (ObjNo < 3) ? (ObjNo + 1) : 1;
+        objNo = (objNo < 3) ? (objNo + 1) : 1;
         
         // Assuming your model has a root node that you want to use directly
         let objectNode = objectScene.rootNode.clone()
@@ -84,7 +85,7 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
         // Set the position of the object node
         objectNode.position = position
         
-        objectNode.scale = SCNVector3(ObjectSize, ObjectSize, ObjectSize)
+        objectNode.scale = SCNVector3(objectSize, objectSize, objectSize)
         
         // Add the object to the scene
         sceneView.scene.rootNode.addChildNode(objectNode)
@@ -94,9 +95,14 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
         
     }
     
+    //Set the model name
+    func setObjectName(objectName: String){
+        self.objectName = objectName
+    }
+    
     //Method to change object size
-    func updateObjectSize(size: Double) {
-        self.ObjectSize = size
+    func updateObjectSize(objectSize: Double) {
+        self.objectSize = objectSize
     }
     
     //Capture and save the img

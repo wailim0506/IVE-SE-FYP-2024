@@ -74,7 +74,7 @@ struct viewHome: View {
                                 isARViewPresented = true
                             }
                             .fullScreenCover(isPresented: $isARViewPresented) {
-                                viewAR()
+                                viewAR(ObjectName: "Null")
                             }
                             
                     Spacer()
