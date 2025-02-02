@@ -10,6 +10,7 @@ import SwiftUI
 struct viewLogin: View {
     var body: some View {
         VStack (alignment: .leading) {
+            Spacer()
             VStack{
            
                 ViewTextField(width: 350, hintText:  "Username")

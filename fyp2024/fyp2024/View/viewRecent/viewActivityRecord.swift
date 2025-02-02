@@ -59,10 +59,22 @@ struct viewActivityRecord: View {
                                     RoundedRectangle(cornerRadius: 35)
                                         .foregroundStyle(Color.colorDarkLofiPink)
                                         .opacity(0.4)
-                                        .frame(width: 150, height: 80)
+                                        .frame(width: 150, height: 100)
                                         .overlay(
                                             VStack{
-                                                buttonSetView(image : "video.circle", size :50, description: "Replay")
+                                                VStack(alignment: .center, spacing: 1) {
+                                                    Image(systemName: "video.circle")
+                                                        .foregroundStyle(Color.white)
+                                                        .font(Font.system(size: 50))
+                                                        .frame(alignment: .center)
+                                                        
+                                                    
+                                                    Text("Replay")
+                                                        .font(.body)
+                                                        .foregroundColor(.secondary)
+                                                        .multilineTextAlignment(.center)
+                                                        .padding(.top, 6.0)
+                                                }
                                                     .padding(5)
                                             }
                                         )
@@ -74,10 +86,22 @@ struct viewActivityRecord: View {
                                     RoundedRectangle(cornerRadius: 35)
                                         .foregroundStyle(Color.colorDarkLofiPink)
                                         .opacity(0.4)
-                                        .frame(width: 150, height: 80)
+                                        .frame(width: 150, height: 100)
                                         .overlay(
                                             VStack{
-                                                buttonSetView(image : "location.circle.fill", size :50, description: "Find Location")
+                                                VStack(alignment: .center, spacing: 1) {
+                                                    Image(systemName: "location.circle.fill")
+                                                        .foregroundStyle(Color.white)
+                                                        .font(Font.system(size: 50))
+                                                        .frame(alignment: .center)
+                                                        
+                                                    
+                                                    Text("Find Location")
+                                                        .font(.body)
+                                                        .foregroundColor(.secondary)
+                                                        .multilineTextAlignment(.center)
+                                                        .padding(.top, 6.0)
+                                                }
                                                     .padding(5)
                                             }
                                         )
