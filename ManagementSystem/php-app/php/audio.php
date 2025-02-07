@@ -297,7 +297,7 @@ $result = mysqli_query($conn, $sql);
                     <form id="editAudioForm" method="POST" action="audio.php" enctype="multipart/form-data">
                         <div class="mb-3">
                             <label for="editAudioID" class="form-label">Audio ID</label>
-                            <input type="text" class="form-control" id="editAudioID" name="editAudioID" readonly data-bs-toggle="tooltip" title="Read Only">
+                            <input style='background-color:#f0f0f0' type="text" class="form-control" id="editAudioID" name="editAudioID" readonly data-bs-toggle="tooltip" title="Read Only">
                         </div>
                         <div class="mb-3">
                             <label for="editAudioTitle" class="form-label">Audio Title</label>

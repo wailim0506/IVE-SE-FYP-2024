@@ -1,5 +1,6 @@
 <?php
-    include 'databaseConnection.php';
+global $conn;
+include 'databaseConnection.php';
 
     if(isset($_POST['editRecordID']) && isset($_POST['editArContent']) && isset($_POST['editLatitude']) && isset($_POST['editLongitude']) && isset($_POST['editAltitude'])){
         $recordID = $_POST['editRecordID'];
@@ -7,7 +8,8 @@
         $latitude = $_POST['editLatitude'];
         $longitude = $_POST['editLongitude'];
         $altitude = $_POST['editAltitude'];
-        $sql = "UPDATE model_anchor SET ModelID = '$modelID', Latitude = '$latitude', Longitude = '$longitude', Altitude = '$altitude' WHERE ModelAnchorID = '$recordID'";
+        $audioID = $_POST['editAudio'];
+        $sql = "UPDATE model_anchor SET ModelID = '$modelID', Latitude = '$latitude', Longitude = '$longitude', Altitude = '$altitude', AudioID = '$audioID' WHERE ModelAnchorID = '$recordID'";
         if(mysqli_query($conn, $sql)){
             echo "<script>window.location.href='modelAnchor.php?alert=editSuccess&id={$recordID}';</script>";
         }else{
@@ -79,13 +81,13 @@
 
                 <form id="editAnchorForm" method="POST" action="editModelAnchor.php">
                     <div class="row">
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-4 mb-3">
                             <label for="editReocrdID" class="form-label">Model's Anchor ID</label>
-                            <input type="text" class="form-control" id="editRecordID" readonly
+                            <input type="text" class="form-control" id="editRecordID" readonly style='background-color:#f0f0f0'
                                    data-bs-toggle="tooltip" title="Read Only" name="editRecordID" 
                                    value="<?php echo $row['ModelAnchorID']; ?>">
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-4 mb-3">
                             <label for="editArContent" class="form-label">Select Model</label>
                             <select class="form-select" id="editArContent" required name="editArContent">
                                 <option value="">Select Model</option>
@@ -99,6 +101,23 @@
                                 ?>
                             </select>
                         </div>
+<!--                        -->
+                        <div class="col-md-4 mb-3">
+                            <label for="editAudio" class="form-label">Select Model</label>
+                            <select class="form-select" id="editAudio" required name="editAudio">
+                                <option value="">Select Audio</option>
+                                <?php
+                                $sql = "SELECT * FROM audio";
+                                $result = mysqli_query($conn, $sql);
+                                while($modelRow = mysqli_fetch_assoc($result)){
+                                    $selected = $modelRow['AudioID'] == $row['AudioID'] ? 'selected' : '';
+                                    echo "<option value='{$modelRow['AudioID']}' {$selected}>{$modelRow['AudioID']} - {$modelRow['Title']}</option>";
+                                }
+                                ?>
+                            </select>
+                        </div>
+<!--                        -->
+
                         <div class="col-md-4 mb-3">
                             <label for="editLatitude" class="form-label">Latitude</label>
                             <input type="text" class="form-control" id="editLatitude" name="editLatitude" 

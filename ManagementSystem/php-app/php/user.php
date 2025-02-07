@@ -97,7 +97,7 @@
                 <div class="col-md-12">
                     <div class="card">
                         <div class="card-header d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0">User Management</h5>
+                            <h5 class="mb-0 ms-1">User Management</h5>
                             <div class="d-flex align-items-center gap-2">
                                 <select class="form-select form-select-sm" id="userStatusFilter" style="width: 96px;">
                                     <?php 
@@ -241,7 +241,7 @@
                         <div class="mb-3">
                             <label for="editUserID" class="form-label">User ID</label>
                             <input type="text" class="form-control" id="editUserID" readonly
-                                   data-bs-toggle="tooltip" title="Read Only" name="editUserID">
+                                style='background-color:#f0f0f0' data-bs-toggle="tooltip" title="Read Only" name="editUserID">
                         </div>
                         <div class="mb-3">
                             <label for="editUserName" class="form-label">User Name</label>

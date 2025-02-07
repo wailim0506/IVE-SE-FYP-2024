@@ -1,4 +1,5 @@
 <?php
+global $conn;
 include 'databaseConnection.php';
 ?>
 
@@ -123,7 +124,7 @@ if (isset($_GET['id'])) {
                 
                 <div class="card mt-3">
                     <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0"><?php echo $place['Name']; ?></h5>
+                        <h5 class="mb-0 ms-1"><?php echo $place['Name']; ?></h5>
                         <button class='btn btn-primary btn-sm' data-bs-toggle="modal" data-bs-target="#ImageModal">
                             <i class='material-icons me-1' style='font-size:inherit'>manage_search</i>
                             Manage Images

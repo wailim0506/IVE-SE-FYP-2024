@@ -298,7 +298,7 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                                 <form id="editPlaceForm" method="POST" action="hotSpot.php" enctype="multipart/form-data">
                                     <div class="mb-3">
                                         <label for="editID" class="form-label">Place ID</label>
-                                        <input type="text" class="form-control" id="editID" name="editID" readonly data-bs-toggle="tooltip" title="Read Only">
+                                        <input style='background-color:#f0f0f0' type="text" class="form-control" id="editID" name="editID" readonly data-bs-toggle="tooltip" title="Read Only">
                                     </div>
                                     <div class="mb-3">
                                         <label for="editName" class="form-label">Hot Spot Name</label>

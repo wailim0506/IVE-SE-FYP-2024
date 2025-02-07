@@ -320,7 +320,7 @@ include 'databaseConnection.php';
                                     <div class="mb-3">
                                         <label for="modelID" class="form-label">Model ID</label>
                                         <input type="text" class="form-control" id="modelID" readonly
-                                            data-bs-toggle="tooltip" title="Read Only" name="modelID">
+                                            data-bs-toggle="tooltip" title="Read Only" name="modelID" style='background-color:#f0f0f0'>
                                     </div>
                                     <div class="mb-3">
                                         <label for="editName" class="form-label">Model Name</label>
