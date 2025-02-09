@@ -1,45 +1,23 @@
 <?php
 global $conn;
-include 'databaseConnection.php';
-if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POST['addLongitude']) && isset($_POST['addAltitude']) && isset($_POST['addAudio'])) {
-    $sql = "SELECT COUNT(ModelAnchorID) AS total FROM model_anchor";
-    $result = mysqli_query($conn, $sql);
-    $row = mysqli_fetch_assoc($result);
-    $newRecordID = $row['total'] + 1;
-    $newRecordID = "MA" . str_pad($newRecordID, 5, "0", STR_PAD_LEFT);
 
+use controllers\modelAnchorController;
+
+include 'databaseConnection.php';
+include 'controllers/modelAnchorController.php';
+$modelAnchorController = new modelAnchorController($conn);
+?>
+<?php
+if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POST['addLongitude']) && isset($_POST['addAltitude']) && isset($_POST['addAudio'])) {
     $modelID = $_POST['addArContent'];
     $latitude = $_POST['addLatitude'];
     $longitude = $_POST['addLongitude'];
     $altitude = $_POST['addAltitude'];
     $audioID = $_POST['addAudio'];
-    $sql = "INSERT INTO model_anchor (ModelAnchorID, ModelID, Latitude, Longitude, Altitude, AudioID) VALUES ('$newRecordID', '$modelID', '$latitude', '$longitude', '$altitude', '$audioID')";
-    if (mysqli_query($conn, $sql)) {
-        echo "<script>window.location.href='modelAnchor.php?alert=addSuccess&id={$newRecordID}';</script>";
-    } else {
-        echo "<script>window.location.href='modelAnchor.php';</script>";
-    }
-} elseif (isset($_POST['editRecordID']) && isset($_POST['editArContent']) && isset($_POST['editLatitude']) && isset($_POST['editLongitude']) && isset($_POST['editAltitude'])) {
-    $recordID = $_POST['editRecordID'];
-    $modelID = $_POST['editArContent'];
-    $latitude = $_POST['editLatitude'];
-    $longitude = $_POST['editLongitude'];
-    $altitude = $_POST['editAltitude'];
-    $sql = "UPDATE model_anchor SET ModelID = '$modelID', Latitude = '$latitude', Longitude = '$longitude', Altitude = '$altitude' WHERE ModelAnchorID = '$recordID'";
-    if (mysqli_query($conn, $sql)) {
-        echo "<script>window.location.href='modelAnchor.php?alert=editSuccess&id={$recordID}';</script>";
-    } else {
-        echo "<script>window.location.href='modelAnchor.php';</script>";
-    }
+    $modelAnchorController->addModelAnchor($modelID, $latitude, $longitude, $altitude, $audioID);
 } elseif (isset($_GET['del'])) {
     $recordID = $_GET['del'];
-    $sql = "UPDATE model_anchor SET Status = 'deleted' WHERE ModelAnchorID = '$recordID'";
-    if (mysqli_query($conn, $sql)) {
-        echo "<script>window.location.href='modelAnchor.php?alert=delSuccess&id={$recordID}';</script>";
-    } else {
-        echo '<script>alert("Failed to delete record");</script>';
-        echo "<script>window.location.href='modelAnchor.php';</script>";
-    }
+    $modelAnchorController->delModelAnchor($recordID);
 } else if (isset($_GET['alert'])) {
     $alert = $_GET['alert'];
     $id = $_GET['id'];
@@ -91,14 +69,14 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h4 class="mb-0">Model's Anchor List</h4>
                 <div class="d-flex gap-2">
-                    <select class="form-select" id="modelSelect" style="width: 200px;">
+                    <select class="form-select d-none" id="modelSelect" style="width: 200px;">
                         <option value="all">All Models</option>
                         <?php
-                        $sql = "SELECT * FROM model";
-                        $result = mysqli_query($conn, $sql);
-                        while ($row = mysqli_fetch_assoc($result)) {
-                            echo "<option value='{$row['ModelID']}'>{$row['ModelID']} - {$row['ModelName']}</option>";
-                        }
+//                        $sql = "SELECT * FROM model";
+//                        $result = mysqli_query($conn, $sql);
+//                        while ($row = mysqli_fetch_assoc($result)) {
+//                            echo "<option value='{$row['ModelID']}'>{$row['ModelID']} - {$row['ModelName']}</option>";
+//                        }
                         ?>
                     </select>
                     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#AddModal">
@@ -142,31 +120,7 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
                     </thead>
                     <tbody id="anchorList">
                     <?php
-                    $sql = "SELECT * FROM model_anchor WHERE Status = 'active'";
-                    $result = mysqli_query($conn, $sql);
-                    while ($row = mysqli_fetch_assoc($result)) {
-                        echo "<tr>";
-                        echo "<td class='id text-center'>{$row['ModelAnchorID']}</td>";
-                        $modelSql = "SELECT ModelName FROM model WHERE ModelID = '{$row['ModelID']}'";
-                        $modelResult = mysqli_query($conn, $modelSql);
-                        $modelRow = mysqli_fetch_assoc($modelResult);
-                        echo "<td class='text-center mId' data-modelId='{$row['ModelID']}'>{$modelRow['ModelName']}</td>";
-                        $audioSql = "SELECT Title FROM audio WHERE AudioID = '{$row['AudioID']}'";
-                        $audioResult = mysqli_query($conn, $audioSql);
-                        $audioRow = mysqli_fetch_assoc($audioResult);
-                        echo "<td class='text-center mId' data-audioId='{$row['AudioID']}'>{$audioRow['Title']}</td>";
-                        // Add data attributes for latitude and longitude
-                        echo "<td class='latlong text-center' data-lat='{$row['Latitude']}' data-lng='{$row['Longitude']}' data-alt='{$row['Altitude']}'>";
-                        echo "{$row['Latitude']}, {$row['Longitude']}, {$row['Altitude']}</td>";
-                        echo "<td class='text-center'>";
-                        echo "<div class='action-buttons'>";
-                        echo "<button class='btn btn-primary btn-sm me-1 viewBtn'>View<i class='material-icons'>visibility</i></button>";
-                        echo "<button class='btn btn-warning btn-sm me-1 editBtn' onclick=\"location.href='editModelAnchor.php?id={$row['ModelAnchorID']}'\">Edit<i class='material-icons'>edit</i></button>";
-                        echo "<button class='btn btn-danger btn-sm delBtn'>Delete<i class='material-icons'>delete</i></button>";
-                        echo "</div>";
-                        echo "</td>";
-                        echo "</tr>";
-                    }
+                    $modelAnchorController->displayAllModelAnchor();
                     ?>
                     </tbody>
                 </table>
@@ -193,11 +147,7 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
                                     <select class="form-select" id="addArContent" required name="addArContent">
                                         <option value="">Select Model</option>
                                         <?php
-                                        $sql = "SELECT * FROM model";
-                                        $result = mysqli_query($conn, $sql);
-                                        while ($row = mysqli_fetch_assoc($result)) {
-                                            echo "<option value='{$row['ModelID']}'>{$row['ModelID']} - {$row['ModelName']}</option>";
-                                        }
+                                        $modelAnchorController->populatedModalModelSelect();
                                         ?>
                                     </select>
                                 </div>
@@ -207,11 +157,7 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
                                     <select class="form-select" id="addAudio" required name="addAudio">
                                         <option value="">Select Audio</option>
                                         <?php
-                                        $sql = "SELECT * FROM audio";
-                                        $result = mysqli_query($conn, $sql);
-                                        while ($row = mysqli_fetch_assoc($result)) {
-                                            echo "<option value='{$row['AudioID']}'>{$row['AudioID']} - {$row['Title']}</option>";
-                                        }
+                                        $modelAnchorController->populatedModalAudioSelect();
                                         ?>
                                     </select>
                                 </div>
@@ -237,20 +183,6 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" id="EditModal">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title">Edit Model's Anchor</h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <!-- ...existing modal body content... -->
             </div>
         </div>
     </div>
@@ -312,12 +244,7 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
         window.map3d = map3d;
 
         <?php
-        $sql = "SELECT ma.*, m.ModelName 
-                       FROM model_anchor ma 
-                       JOIN model m ON ma.ModelID = m.ModelID 
-                       WHERE ma.Status = 'active'";
-        $result = mysqli_query($conn, $sql);
-        while ($row = mysqli_fetch_assoc($result)) {
+        foreach ($modelAnchorController->displayAnchorOnMap() as $row) {
             echo "const marker_{$row['ModelAnchorID']} = new Marker3DElement({
                         position: { lat: {$row['Latitude']}, lng: {$row['Longitude']},},
                         label: '{$row['ModelAnchorID']}',

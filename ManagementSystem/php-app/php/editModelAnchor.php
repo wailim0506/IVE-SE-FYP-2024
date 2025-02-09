@@ -1,7 +1,10 @@
 <?php
 global $conn;
 include 'databaseConnection.php';
-
+include "controllers/editModelAnchorController.php";
+$editModelAnchorController = new controllers\editModelAnchorController($conn);
+?>
+<?php
     if(isset($_POST['editRecordID']) && isset($_POST['editArContent']) && isset($_POST['editLatitude']) && isset($_POST['editLongitude']) && isset($_POST['editAltitude'])){
         $recordID = $_POST['editRecordID'];
         $modelID = $_POST['editArContent'];
@@ -9,19 +12,12 @@ include 'databaseConnection.php';
         $longitude = $_POST['editLongitude'];
         $altitude = $_POST['editAltitude'];
         $audioID = $_POST['editAudio'];
-        $sql = "UPDATE model_anchor SET ModelID = '$modelID', Latitude = '$latitude', Longitude = '$longitude', Altitude = '$altitude', AudioID = '$audioID' WHERE ModelAnchorID = '$recordID'";
-        if(mysqli_query($conn, $sql)){
-            echo "<script>window.location.href='modelAnchor.php?alert=editSuccess&id={$recordID}';</script>";
-        }else{
-            echo "<script>window.location.href='modelAnchor.php';</script>";
-        }
+        $editModelAnchorController->editModelAnchor($recordID, $modelID, $latitude, $longitude, $altitude, $audioID);
     }
 
     if(isset($_GET['id'])){
         $recordID = $_GET['id'];
-        $sql = "SELECT * FROM model_anchor WHERE ModelAnchorID = '$recordID'";
-        $result = mysqli_query($conn, $sql);
-        $row = mysqli_fetch_assoc($result);
+        $row = $editModelAnchorController->getAnchorByID($recordID);
     } else {
         echo "<script>window.location.href='modelAnchor.php';</script>";
     }
@@ -92,12 +88,7 @@ include 'databaseConnection.php';
                             <select class="form-select" id="editArContent" required name="editArContent">
                                 <option value="">Select Model</option>
                                 <?php 
-                                    $sql = "SELECT * FROM model";
-                                    $result = mysqli_query($conn, $sql);
-                                    while($modelRow = mysqli_fetch_assoc($result)){
-                                        $selected = $modelRow['ModelID'] == $row['ModelID'] ? 'selected' : '';
-                                        echo "<option value='{$modelRow['ModelID']}' {$selected}>{$modelRow['ModelID']} - {$modelRow['ModelName']}</option>";
-                                    }
+                                $editModelAnchorController->populateModelMenu($row['ModelID']);
                                 ?>
                             </select>
                         </div>
@@ -107,12 +98,7 @@ include 'databaseConnection.php';
                             <select class="form-select" id="editAudio" required name="editAudio">
                                 <option value="">Select Audio</option>
                                 <?php
-                                $sql = "SELECT * FROM audio";
-                                $result = mysqli_query($conn, $sql);
-                                while($modelRow = mysqli_fetch_assoc($result)){
-                                    $selected = $modelRow['AudioID'] == $row['AudioID'] ? 'selected' : '';
-                                    echo "<option value='{$modelRow['AudioID']}' {$selected}>{$modelRow['AudioID']} - {$modelRow['Title']}</option>";
-                                }
+                                $editModelAnchorController->populateAudioMenu($row['AudioID']);
                                 ?>
                             </select>
                         </div>
