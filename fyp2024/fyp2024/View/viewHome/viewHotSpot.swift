@@ -15,11 +15,7 @@ struct viewHotSpot: View {
                 .frame(width: 30, height: 30)
                 .padding(.top, 18)
                 .padding(.leading, -24.0)
-//            Image(systemName: "flame.fill")
-//                .resizable()
-//                .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .top, endPoint: .bottom))
-//                .frame(width: 30, height: 30)
-            
+
             Text("HOT SPOT")
                 .font(.title)
                 .padding(.trailing, 140.0)
@@ -32,29 +28,29 @@ struct viewHotSpot: View {
                     } label: {
                         buttonLanscapeRectangle(image : "imageTaiKwun")
                     }
-                    NavigationLink {
-                        viewHelp()
-                    } label: {
-                        buttonLanscapeRectangle(image : "imageJumboFloatingRestaurant")
-                    }
-                    
-                    NavigationLink {
-                        viewHelp()
-                    } label: {
-                        buttonLanscapeRectangle(image : "imageNeonLight")
-                    }
-                    
-                    NavigationLink {
-                        viewHelp()
-                    } label: {
-                        buttonLanscapeRectangle(image : "imageBuddha")
-                    }
-
-                    NavigationLink {
-                        viewHelp()
-                    } label: {
-                        buttonLanscapeRectangle(image : "imageStarFerry")
-                    }
+//                    NavigationLink {
+//                        viewIntroNObjPage(name :"Victoria Habour", image : "imageVictoriaHabour")
+//                    } label: {
+//                        buttonLanscapeRectangle(image : "imageJumboFloatingRestaurant")
+//                    }
+//                    
+//                    NavigationLink {
+//                        viewIntroNObjPage(name :"Victoria Habour", image : "imageVictoriaHabour")
+//                    } label: {
+//                        buttonLanscapeRectangle(image : "imageNeonLight")
+//                    }
+//                    
+//                    NavigationLink {
+//                        viewIntroNObjPage(name :"Victoria Habour", image : "imageVictoriaHabour")
+//                    } label: {
+//                        buttonLanscapeRectangle(image : "imageBuddha")
+//                    }
+//
+//                    NavigationLink {
+//                        viewIntroNObjPage(name :"Victoria Habour", image : "imageVictoriaHabour")
+//                    } label: {
+//                        buttonLanscapeRectangle(image : "imageStarFerry")
+//                    }
                     
                 }
             }

@@ -10,6 +10,7 @@ import MapKit
 
 struct viewDiscover: View {
     @State private var name = ""
+    @State private var text = ""
     var buttonBorderShape: some View {
             Circle()
             .fill(Color.white)
@@ -23,7 +24,7 @@ struct viewDiscover: View {
             
             Map(initialPosition: .region(region))
             VStack{
-                ViewTextField(width: 350, hintText:  "Enter to Search")
+                ViewTextField(width: 350, hintText:  "Enter to Search" , text: $text)
                     .padding(.horizontal)
                     .padding(.top, 8)
                 Spacer()

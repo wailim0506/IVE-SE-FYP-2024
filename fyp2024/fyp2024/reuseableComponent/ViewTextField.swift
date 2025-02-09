@@ -10,20 +10,20 @@ import SwiftUI
 struct ViewTextField: View {
     var width: CGFloat
     var hintText: String
-    @State private var inputText = ""
+    @Binding var text: String
 
     var textFieldBorder: some View {
-            RoundedRectangle(cornerRadius: 20)
+        RoundedRectangle(cornerRadius: 20)
             .fill(Color.white)
             .stroke(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top), lineWidth: 3.5)
             .opacity(0.95)
-                .frame(width: width, height: 50)
-        }
-    
+            .frame(width: width, height: 50)
+    }
+
     var body: some View {
         textFieldBorder
             .overlay {
-                TextField(hintText , text: $inputText)
+                TextField(hintText, text: $text)
                     .padding()
             }
             .padding(.horizontal)
@@ -31,6 +31,3 @@ struct ViewTextField: View {
     }
 }
 
-#Preview {
-    ViewTextField(width: 350, hintText:  "Input your name")
-}
