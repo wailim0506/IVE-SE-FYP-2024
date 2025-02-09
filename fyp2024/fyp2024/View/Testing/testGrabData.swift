@@ -11,7 +11,6 @@ import SwiftUI
 
 struct testGrabData: View {
     @State private var data: [HotSpot] = []
-    @State private var models: [Model] = []
     @State private var error: Error?
 
     var body: some View {
@@ -19,43 +18,35 @@ struct testGrabData: View {
             if let error = error {
                 Text("Error: \(error.localizedDescription)")
             } else {
-//                List(models) { item in
-//                    VStack(alignment: .leading) {
-//                        Text(item.modelName)
-//                            .font(.headline)
-//                        Text(item.description)
-//                            .font(.subheadline)
-//                            .lineLimit(3)
-//                        if let url = URL(string: "http://localhost:8000/uploads/HotSpot/\(item.coverImage)") {
-//                            AsyncImage(url: url) { image in
-//                                image.resizable()
-//                            } placeholder: {
-//                                ProgressView()
-//                            }
-//                            .frame(width: 100, height: 100)
-//                        }
-//                    }
-//                    .padding(.vertical, 8)
-//                }
+                List(data) { item in
+                    VStack(alignment: .leading) {
+                        Text(item.name)
+                            .font(.headline)
+                        Text(item.description)
+                            .font(.subheadline)
+                            .lineLimit(3)
+                        if let url = URL(string: "http://localhost:8000/uploads/HotSpot/\(item.coverImage)") {
+                            AsyncImage(url: url) { image in
+                                image.resizable()
+                            } placeholder: {
+                                ProgressView()
+                            }
+                            .frame(width: 100, height: 100)
+                        }
+                    }
+                    .padding(.vertical, 8)
+                }
             }
         }
         .onAppear {
-            controllerGetModelInfo.fetchModelInfo(hotspotID: "H00007") { result in
+            controllerGetHotspot.fetchData { result in
                 switch result {
-                case .success(let models):
-                    self.models = models
+                case .success(let data):
+                    self.data = data
                 case .failure(let error):
                     self.error = error
                 }
             }
-//            controllerGetHotspot.fetchData { result in
-//                switch result {
-//                case .success(let data):
-//                    self.data = data
-//                case .failure(let error):
-//                    self.error = error
-//                }
-//            }
         }
     }
 }

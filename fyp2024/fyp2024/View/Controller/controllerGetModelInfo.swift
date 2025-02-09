@@ -7,21 +7,7 @@
 
 import Foundation
 
-struct Model: Identifiable, Codable {
-    var id: String
-    var modelName: String
-    var modelFileName: String
-    var previewImgName: String
-    var description: String
 
-    enum CodingKeys: String, CodingKey {
-        case id = "ModelID"
-        case modelName = "ModelName"
-        case modelFileName = "ModelFileName"
-        case previewImgName = "PreviewImgName"
-        case description = "description"
-    }
-}
 
 struct ModelResponse: Codable {
     var status: String

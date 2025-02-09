@@ -50,6 +50,7 @@ struct viewLogin: View {
                     
                     Button {
                         // Handle register action
+                        downloadFile(from: "http://localhost:8000/uploads/Model/Model/jumbo_ship_day.glb")
                     } label: {
                         Text("Register")
                             .foregroundStyle(Color.purple)
@@ -67,7 +68,7 @@ struct viewLogin: View {
             Spacer()
         }
         .fullScreenCover(isPresented: $loginSuccess) {
-            viewHome()
+            ContentView()
         }
     }
 }

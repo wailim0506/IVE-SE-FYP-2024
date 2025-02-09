@@ -35,21 +35,30 @@ struct viewDownload3dObj: View {
                 Text(description)
                     .foregroundStyle(.secondary)
                     .font(.headline)
-                RoundedRectangle(cornerRadius: 10)
-                    .foregroundStyle(Color.colorDarkLofiPink)
-                    .opacity(0.9)
-                    .frame(width: 120, height: 30)
-                    .overlay{
-                        HStack {
-                            Text("Download")
-                                .foregroundStyle(Color.white)
-                                .font(.subheadline)
-                            Image(systemName: "arrow.down.circle")
-                                .resizable()
-                                .foregroundStyle(Color.white)
-                                .frame(width: 20, height: 20)
+                
+                        Button(action: {
+                            downloadFile(from: "http://localhost:8000/uploads/Model/Model\(downloadLink)")
+                        }) {
+                            HStack {
+                                Text("Download")
+                                    .foregroundStyle(Color.black)
+                                    .font(.subheadline)
+                                
+                                Image(systemName: "arrow.down.circle")
+                                    .resizable()
+                                    .foregroundStyle(Color.black)
+                                    .frame(width: 20, height: 20)
+                            }
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 10)
+                                    .foregroundStyle(Color.colorDarkLofiPink)
+                                    .opacity(0.6)
+                                    .frame(width: 120, height: 30)
+                            }
+                            
+                            
                         }
-                    }
+
             }
             .padding(2)
         }
@@ -58,5 +67,5 @@ struct viewDownload3dObj: View {
 }
 
 #Preview {
-    viewDownload3dObj(name:"123", image:"JumboFloatingRestaurant.jpg", description:"123", downloadLink: "123")
+    viewDownload3dObj(name:"123", image:"JumboFloatingRestaurant.jpg", description:"123", downloadLink: "jumbo_ship_day.glb")
 }
