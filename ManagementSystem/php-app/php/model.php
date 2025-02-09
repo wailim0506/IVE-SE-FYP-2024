@@ -1,56 +1,27 @@
 <?php
+global $conn;
+
+use controllers\modelController;
+
 include 'databaseConnection.php';
+include 'controllers/modelController.php';
+$modelController = new modelController($conn);
 ?>
 
 <?php 
     if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['addPreview'])) {
-        $sql = "SELECT COUNT(ModelID) AS total FROM model";
-        $result = mysqli_query($conn, $sql);
-        $row = mysqli_fetch_assoc($result);
-        $newID = $row['total'] + 1;
-        $newID = "M" . str_pad($newID, 5, "0", STR_PAD_LEFT);
-
-        $uploads_dir = '../uploads/Model/Model';
-        $file_name = "";
-        $tmp_name = $_FILES['addModel']['tmp_name'][0];
-        $file_extension = pathinfo($_FILES['addModel']['name'][0], PATHINFO_EXTENSION);
-        $file_name = $newID . "_" . $_POST['addName'] . "." . $file_extension;
-        $target_path = "$uploads_dir/$file_name";
-        if (move_uploaded_file($tmp_name, $target_path)) {
-            echo "<script>console.log('File uploaded successfully!');</script>";
-        } else {
-            echo "<script>console.log('Failed to upload file!');</script>";
-        }
-
-        $uploads_dir = '../uploads/Model/Preview';
-        $preview_name = $newID . "_" . $_POST['addName'] . "." . pathinfo($_FILES['addPreview']['name'], PATHINFO_EXTENSION);
-        $target_path = "$uploads_dir/$preview_name";
-        if (move_uploaded_file($_FILES['addPreview']['tmp_name'], $target_path)) {
-            echo "<script>console.log('File uploaded successfully!');</script>";
-        } else {
-            echo "<script>console.log('Failed to upload file!');</script>";
-            echo "<script>console.log('Error: ".print_r($_FILES['addImage']['error'], true)."');</script>";
-        }
-
-        $name = mysqli_real_escape_string($conn, $_POST['addName']);
-        
-        $sql = "INSERT INTO model (ModelID, ModelName, ModelFileName, PreviewImgName) VALUES ('$newID', '$name', '$file_name', '$preview_name')";
-        if (mysqli_query($conn, $sql)) {
-            echo "<script>console.log('Hot Spot added successfully!');</script>";
-            echo "<script>location.href='model.php?alert=addSuccess&id={$newID}';</script>";
-        } else {
-            echo "<script>console.log('Failed to add tourist place!');</script>";
-        }
+        $modelController->addModel(
+            $_POST['addName'],
+            $_FILES['addModel']['tmp_name'][0],
+            $_FILES['addModel']['name'][0],
+            $_FILES['addPreview']['tmp_name'],
+            $_FILES['addPreview']['name']
+        );
     }else if(isset($_POST['modelID']) && isset($_POST['editName'])){
         $id = $_POST['modelID'];
-        $name = mysqli_real_escape_string($conn, $_POST['editName']);
-
-        // Get current file info
-        $sql = "SELECT ModelFileName, PreviewImgName FROM model WHERE ModelID = '$id'";
-        $result = mysqli_query($conn, $sql);
-        $row = mysqli_fetch_assoc($result);
-        $current_model = $row['ModelFileName'];
-        $current_preview = $row['PreviewImgName'];
+        $name = $_POST['editName'];
+        $current_model = $modelController->getModelFileNameById($id);
+        $current_preview = $modelController->getPreviewImgNameById($id);
 
         $model_changed = false;
         $preview_changed = false;
@@ -119,41 +90,10 @@ include 'databaseConnection.php';
             }
         }
 
-        // Update database
-        $sql = "UPDATE model SET ModelName = '$name', ModelFileName = '$file_name', PreviewImgName = '$preview_name' WHERE ModelID = '$id'";
-        if (mysqli_query($conn, $sql)) {
-            echo "<script>location.href='model.php?alert=editSuccess&id={$id}';</script>";
-        } else {
-            echo "<script>console.log('Failed to update model!');</script>";
-        }
+        $modelController->updateModel($name, $file_name, $preview_name, $id);
     }else if(isset($_GET['del'])){
         $id = $_GET['del'];
-        $sql = "SELECT ModelFileName, PreviewImgName FROM model WHERE ModelID = '$id'";
-        $result = mysqli_query($conn, $sql);
-        $row = mysqli_fetch_assoc($result);
-        $uploads_dir = '../uploads/Model/Model';
-        $file_path = "$uploads_dir/" . $row['ModelFileName'];
-        if (unlink($file_path)) {
-            echo "<script>console.log('File deleted successfully!');</script>";
-        } else {
-            echo "<script>console.log('Failed to delete file!');</script>";
-        }
-
-        $uploads_dir = '../uploads/Model/Preview';
-        $file_path = "$uploads_dir/" . $row['PreviewImgName'];
-        if (unlink($file_path)) {
-            echo "<script>console.log('File deleted successfully!');</script>";
-        } else {
-            echo "<script>console.log('Failed to delete file!');</script>";
-        }
-
-        $sql = "DELETE FROM model WHERE ModelID = '$id'";
-        if (mysqli_query($conn, $sql)) {
-            echo "<script>console.log('Model deleted successfully!');</script>";
-        } else {
-            echo "<script>console.log('Failed to delete model!');</script>";
-        }
-        echo "<script>location.href='model.php?alert=delSuccess&id={$id}';</script>";
+        $modelController->delModel($id);
     }else if(isset($_GET['alert'])){
         $alert = $_GET['alert'];
         $id = $_GET['id'];
@@ -228,25 +168,7 @@ include 'databaseConnection.php';
                                     </thead>
                                     <tbody id="modelList">
                                         <?php
-                                            $sql = "SELECT * FROM model";
-                                            $result = mysqli_query($conn, $sql);
-                                            if (mysqli_num_rows($result) > 0) {
-                                                while ($row = mysqli_fetch_assoc($result)) {
-                                                    echo "<tr>";
-                                                    echo "<td class='id align-middle text-center'>" . $row['ModelID'] . "</td>";
-                                                    echo "<td class='align-middle text-center name'>" . $row['ModelName'] . "</td>";
-                                                    echo "<td class='preview text-center'><img style='height: 90px' src='../uploads/Model/Preview/" . $row['PreviewImgName'] . "'></td>";
-                                                    echo "<td class='align-middle text-center'>";
-                                                    echo "<div class='action-buttons'>";
-                                                    echo "<button class='btn btn-warning btn-sm editBtn' data-bs-toggle='modal' data-bs-target='#EditModal'>Edit<i class='material-icons'>edit</i></button>";
-                                                    echo "<button class='btn btn-danger btn-sm delBtn'>Delete<i class='material-icons'>delete</i></button>";
-                                                    echo "</div>";
-                                                    echo "</td>";
-                                                    echo "</tr>";
-                                                }
-                                            } else {
-                                                echo "<tr><td colspan='4' class='text-center'>No models found</td></tr>";
-                                            }
+                                        $modelController->getAllModel();
                                         ?>
                                     </tbody>
                                 </table>
@@ -320,7 +242,7 @@ include 'databaseConnection.php';
                                     <div class="mb-3">
                                         <label for="modelID" class="form-label">Model ID</label>
                                         <input type="text" class="form-control" id="modelID" readonly
-                                            data-bs-toggle="tooltip" title="Read Only" name="modelID">
+                                            data-bs-toggle="tooltip" title="Read Only" name="modelID" style='background-color:#f0f0f0'>
                                     </div>
                                     <div class="mb-3">
                                         <label for="editName" class="form-label">Model Name</label>
