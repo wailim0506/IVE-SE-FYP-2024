@@ -13,8 +13,6 @@ struct viewAR: View {
     @State private var rotationAngle: Double = 0
     @State private var sliderValue: Double = 0.01
     
-    private var db = databaseController()
-    
     var ObjectName: String
     
     init(ObjectName: String) {
@@ -101,18 +99,6 @@ struct viewAR: View {
     //If value chagne call the method and update data
     func sliderValueChanged(_ value: Double) {
         arViewController.setSize(size: value)
-        db.processData(sqlStr: "SELECT * FROM `anchor`")
-            .whenComplete { result in
-                switch result {
-                case .success(let rows):
-                    print("Query succeeded. Rows: \(rows)")
-                    for row in rows {
-                        print(row)
-                    }
-                case .failure(let error):
-                    print("Query failed with error: \(error)")
-                }
-            }
     }
     
     //Set the ObjectModel
