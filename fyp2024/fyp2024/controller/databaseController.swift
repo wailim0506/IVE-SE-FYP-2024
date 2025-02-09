@@ -8,14 +8,14 @@
 import MySQLKit
 import NIOCore
 
-final class DatabaseController {
+final class databaseController {
     private let connectionPool: EventLoopGroupConnectionPool<MySQLConnectionSource>
     private let eventLoopGroup: EventLoopGroup
-    private let hostname: String = ""
-    private let port: Int = 0000
+    private let hostname: String = "db"
+    private let port: Int = 3306
     private let username: String = "root"
-    private let password: String = "yourpassword"
-    private let database: String = "yourdatabase"
+    private let password: String = "fyp2024"
+    private let database: String = "fyp2024"
     
     //Initializer
     init()
