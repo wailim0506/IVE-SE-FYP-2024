@@ -6,20 +6,26 @@
 //
 
 import SwiftUI
+import Foundation
 
 struct buttonLanscapeRectangle: View {
     var image: String
-//    var destination : String
+    
     var body: some View {
-            Image(image)
-                .resizable()
-                .aspectRatio(contentMode: .fill)
-                .frame(width: 150, height: 200)
-                .cornerRadius(15)
+        if let url = URL(string: "http://localhost:8000/uploads/HotSpot/\(image)") {
+                    AsyncImage(url: url) { image in
+                        image.resizable()
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: 150, height: 200)
+                            .cornerRadius(15)
+                    } placeholder: {
+                        ProgressView()
+                    }
+                }
 
     }
 }
 
 #Preview {
-    buttonLanscapeRectangle(image : "imageTaiKwun")
+    buttonLanscapeRectangle(image : "H00001_2.jpg")
 }

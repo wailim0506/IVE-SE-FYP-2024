@@ -10,24 +10,33 @@ import SwiftUI
 struct viewIntroNObjPage: View {
     var name: String
     var image: String
+    var description: String
     
     var body: some View {
         ScrollView{
             VStack{
-                Text(name)
-                    .font(.title)
-                    .foregroundStyle(.primary)
-                    .multilineTextAlignment(.leading)
-                    .padding(.vertical, 8.0)
-                    .padding(.trailing, 180.0)
-                    .padding(.leading, 10.0)
-
-                Image(image)
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(width: 410, height: 240)
+                HStack {
+                    Text(name)
+                        .font(.title)
+                        .foregroundStyle(.primary)
+                        .multilineTextAlignment(.leading)
+                        .padding(.vertical, 8.0)
+                        .padding(.leading, 16.0)
+                    
+                    Spacer()
+                }
                 
-                Text("This is template paragraph introducing the object. sdjkfhasdjkdfhkasdjhf i ashf hate sajgklasjglasjg coding jsadhfjksdahfdjkshfkjsdhfkjsdhfkjsdhfjkasdhkjfhsdjkfh wefsaf")
+                if let url = URL(string: "http://localhost:8000/uploads/HotSpot/\(image)") {
+                            AsyncImage(url: url) { image in
+                                image.resizable()
+                                    .aspectRatio(contentMode: .fill)
+                                    .frame(width: 410, height: 240)
+                            } placeholder: {
+                                ProgressView()
+                            }
+                        }
+                
+                Text(description)
                     .font(.subheadline)
                     .foregroundStyle(Color.gray)
                     .multilineTextAlignment(.leading)
@@ -51,5 +60,5 @@ struct viewIntroNObjPage: View {
 
 
 #Preview {
-    viewIntroNObjPage(name :"Victoria Habour", image : "imageVictoriaHabour")
+    viewIntroNObjPage(name :"Hong Kong Disnyland", image : "H00001_2.jpg", description: "testing 123")
 }
