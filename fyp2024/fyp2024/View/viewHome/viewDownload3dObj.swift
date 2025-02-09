@@ -11,15 +11,23 @@ struct viewDownload3dObj: View {
     var name: String
     var image: String
     var description: String
+    var downloadLink: String
     
     var body: some View {
         HStack {
-            Image(image)
-                .resizable()
-                .frame(width: 85, height: 85)
-                .clipShape(Rectangle())
-                .cornerRadius(CGFloat(8))
+            if let url = URL(string: "http://localhost:8000/uploads/Model/Preview/\(image)") {
+                AsyncImage(url: url) { image in
+                    image.resizable()
+                        .frame(width: 85, height: 85)
+                        .clipShape(Rectangle())
+                        .cornerRadius(CGFloat(8))
+                } placeholder: {
+                    ProgressView()
+                }
+            }
+            
             Spacer()
+            
             VStack(alignment: .trailing, spacing: 3) {
                 Text(name)
                     .foregroundStyle(.primary)
@@ -28,8 +36,8 @@ struct viewDownload3dObj: View {
                     .foregroundStyle(.secondary)
                     .font(.headline)
                 RoundedRectangle(cornerRadius: 10)
-                .foregroundStyle(Color.colorDarkLofiPink)
-                .opacity(0.9)
+                    .foregroundStyle(Color.colorDarkLofiPink)
+                    .opacity(0.9)
                     .frame(width: 120, height: 30)
                     .overlay{
                         HStack {
@@ -50,5 +58,5 @@ struct viewDownload3dObj: View {
 }
 
 #Preview {
-    viewDownload3dObj(name:"123", image:"imageVictoriaHabour", description:"123")
+    viewDownload3dObj(name:"123", image:"JumboFloatingRestaurant.jpg", description:"123", downloadLink: "123")
 }

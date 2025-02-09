@@ -11,10 +11,14 @@ struct viewIntroNObjPage: View {
     var name: String
     var image: String
     var description: String
+    var hotspotId: String
+    
+    @State private var models: [Model] = []
+    @State private var error: Error?
     
     var body: some View {
-        ScrollView{
-            VStack{
+        ScrollView {
+            VStack {
                 HStack {
                     Text(name)
                         .font(.title)
@@ -27,38 +31,46 @@ struct viewIntroNObjPage: View {
                 }
                 
                 if let url = URL(string: "http://localhost:8000/uploads/HotSpot/\(image)") {
-                            AsyncImage(url: url) { image in
-                                image.resizable()
-                                    .aspectRatio(contentMode: .fill)
-                                    .frame(width: 410, height: 240)
-                            } placeholder: {
-                                ProgressView()
-                            }
-                        }
+                    AsyncImage(url: url) { image in
+                        image.resizable()
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: 410, height: 240)
+                    } placeholder: {
+                        ProgressView()
+                    }
+                }
                 
                 Text(description)
                     .font(.subheadline)
                     .foregroundStyle(Color.gray)
                     .multilineTextAlignment(.leading)
                     .frame(alignment: .bottom)
-                List{
-                    viewDownload3dObj(name: "Fing Long Long", image: "imageVictoriaHabour", description: "panda economy")
-                    viewDownload3dObj(name: "Fing Long Long", image: "imageVictoriaHabour", description: "panda economy")
-                    viewDownload3dObj(name: "Fing Long Long", image: "imageVictoriaHabour", description: "panda economy")
-                    
+                
+                if let error = error {
+                    Text("Error: \(error.localizedDescription)")
+                } else {
+                    List(models) { model in
+                        viewDownload3dObj(name: model.modelName, image: model.previewImgName, description: model.description, downloadLink: model.modelFileName)
+                    }
+                    .frame(height: 400) // Adjust the height as needed
                 }
-                .padding(1)
-                .frame(width: 400, height: 800)
-                .foregroundStyle(Color.black)
                 
                 Spacer()
             }
+            .onAppear {
+                controllerGetModelInfo.fetchModelInfo(hotspotID: hotspotId) { result in
+                    switch result {
+                    case .success(let models):
+                        self.models = models
+                    case .failure(let error):
+                        self.error = error
+                    }
+                }
+            }
         }
-
     }
 }
 
-
 #Preview {
-    viewIntroNObjPage(name :"Hong Kong Disnyland", image : "H00001_2.jpg", description: "testing 123")
+    viewIntroNObjPage(name: "Hong Kong Disneyland", image: "H00001_2.jpg", description: "testing 123", hotspotId: "H00006")
 }
