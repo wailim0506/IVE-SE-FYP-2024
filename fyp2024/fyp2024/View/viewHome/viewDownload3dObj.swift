@@ -14,55 +14,63 @@ struct viewDownload3dObj: View {
     var downloadLink: String
     
     var body: some View {
-        HStack {
-            if let url = URL(string: "http://localhost:8000/uploads/Model/Preview/\(image)") {
-                AsyncImage(url: url) { image in
-                    image.resizable()
-                        .frame(width: 85, height: 85)
-                        .clipShape(Rectangle())
-                        .cornerRadius(CGFloat(8))
-                } placeholder: {
-                    ProgressView()
-                }
-            }
-            
-            Spacer()
-            
-            VStack(alignment: .trailing, spacing: 3) {
-                Text(name)
-                    .foregroundStyle(.primary)
-                    .font(.title2)
-                Text(description)
-                    .foregroundStyle(.secondary)
-                    .font(.headline)
+        if let url = URL(string: "http://localhost:8000/uploads/Model/Preview/\(image)") {
+            AsyncImage(url: url) { image in
                 
-                        Button(action: {
-                            downloadFile(from: "http://localhost:8000/uploads/Model/Model\(downloadLink)")
-                        }) {
-                            HStack {
-                                Text("Download")
-                                    .foregroundStyle(Color.black)
-                                    .font(.subheadline)
+                RoundedRectangle(cornerRadius: 10)
+                    .foregroundStyle(Color.gray.opacity(0.2))
+                    .opacity(0.9)
+                    .frame(width: 380, height: 100)
+                    .padding()
+                    .overlay{
+                        
+                        HStack {
+                            image.resizable()
+                                .frame(width: 85, height: 85)
+                                .clipShape(Rectangle())
+                                .cornerRadius(CGFloat(8))
+                            
+                            Spacer()
+                            
+                            VStack(alignment: .trailing, spacing: 3) {
+                                Text(name)
+                                    .foregroundStyle(.primary)
+                                    .font(.title2)
+                                Text(description)
+                                    .foregroundStyle(.secondary)
+                                    .font(.headline)
                                 
-                                Image(systemName: "arrow.down.circle")
-                                    .resizable()
-                                    .foregroundStyle(Color.black)
-                                    .frame(width: 20, height: 20)
+                                Button(action: {
+                                    downloadFile(from: "http://localhost:8000/uploads/Model/Model\(downloadLink)")
+                                }) {
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .foregroundStyle(Color.colorDarkLofiPink)
+                                        .opacity(0.9)
+                                        .frame(width: 120, height: 30)
+                                        .overlay {
+                                            HStack {
+                                                Text("Download")
+                                                    .foregroundStyle(Color.white)
+                                                    .font(.subheadline)
+                                                
+                                                Image(systemName: "arrow.down.circle")
+                                                    .resizable()
+                                                    .foregroundStyle(Color.white)
+                                                    .frame(width: 20, height: 20)
+                                            }
+                                        }
+                                    
+                                }
+                                
                             }
-                            .overlay {
-                                RoundedRectangle(cornerRadius: 10)
-                                    .foregroundStyle(Color.colorDarkLofiPink)
-                                    .opacity(0.6)
-                                    .frame(width: 120, height: 30)
-                            }
-                            
-                            
                         }
+                        .padding(16)
 
+                    }
+            } placeholder: {
+                ProgressView()
             }
-            .padding(2)
         }
-        .padding(4)
     }
 }
 

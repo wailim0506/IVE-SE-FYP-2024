@@ -49,11 +49,14 @@ struct viewIntroNObjPage: View {
                 if let error = error {
                     Text("Error: \(error.localizedDescription)")
                 } else {
-                    List(models) { model in
+                    
+                    ForEach(models) { model in
                         viewDownload3dObj(name: model.modelName, image: model.previewImgName, description: model.description, downloadLink: model.modelFileName)
+                            .padding(24)
                     }
-                    .frame(height: 400) // Adjust the height as needed
+
                 }
+//                viewDownload3dObj(name: "tset", image: "testing", description: "testing", downloadLink: "jumbo_ship_day.glb")
                 
                 Spacer()
             }
