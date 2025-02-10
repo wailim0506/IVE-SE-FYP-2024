@@ -1,5 +1,5 @@
 {
-  "originHash" : "f0995e1ea97a2bc5ad16845f437d6b9ff32506284ec052bc0014bf9b6d1dcf25",
+  "originHash" : "27fcdb9ac6fbd6a03e8a9c5cd7ddb9b78c81b755e42d1783af724641fa26429e",
   "pins" : [
     {
       "identity" : "async-kit",
@@ -8,6 +8,33 @@
       "state" : {
         "revision" : "e048c8ee94967e8d8a1c2ec0e1156d6f7fa34d31",
         "version" : "1.20.0"
+      }
+    },
+    {
+      "identity" : "ios-maps-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googlemaps/ios-maps-sdk",
+      "state" : {
+        "revision" : "9fa352d6eca4a731949efcdb27ed851f1fcd4447",
+        "version" : "9.3.0"
+      }
+    },
+    {
+      "identity" : "ios-navigation-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googlemaps/ios-navigation-sdk",
+      "state" : {
+        "revision" : "4e3bbae0cfe2afdbc6dc5fb74b16ddcc59bcb034",
+        "version" : "9.3.0"
+      }
+    },
+    {
+      "identity" : "ios-places-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/googlemaps/ios-places-sdk",
+      "state" : {
+        "revision" : "d4f4b9b3b6c45452f94cee45d64cf60f2fa174dc",
+        "version" : "9.3.0"
       }
     },
     {

@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		53CA93842D5A7F3400280978 /* GooglePlaces in Frameworks */ = {isa = PBXBuildFile; productRef = 53CA93832D5A7F3400280978 /* GooglePlaces */; };
+		53CA93862D5A7F3400280978 /* GooglePlacesSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 53CA93852D5A7F3400280978 /* GooglePlacesSwift */; };
+		53CA93892D5A7F5200280978 /* GoogleMaps in Frameworks */ = {isa = PBXBuildFile; productRef = 53CA93882D5A7F5200280978 /* GoogleMaps */; };
+		53CA938C2D5A7F6B00280978 /* GoogleNavigation in Frameworks */ = {isa = PBXBuildFile; productRef = 53CA938B2D5A7F6B00280978 /* GoogleNavigation */; };
 		D93998C32D528C9D002748C0 /* MySQLKit in Frameworks */ = {isa = PBXBuildFile; productRef = D93998C22D528C9D002748C0 /* MySQLKit */; };
 /* End PBXBuildFile section */
 
@@ -69,7 +73,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				53CA938C2D5A7F6B00280978 /* GoogleNavigation in Frameworks */,
+				53CA93892D5A7F5200280978 /* GoogleMaps in Frameworks */,
 				D93998C32D528C9D002748C0 /* MySQLKit in Frameworks */,
+				53CA93842D5A7F3400280978 /* GooglePlaces in Frameworks */,
+				53CA93862D5A7F3400280978 /* GooglePlacesSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -131,6 +139,10 @@
 			name = fyp2024;
 			packageProductDependencies = (
 				D93998C22D528C9D002748C0 /* MySQLKit */,
+				53CA93832D5A7F3400280978 /* GooglePlaces */,
+				53CA93852D5A7F3400280978 /* GooglePlacesSwift */,
+				53CA93882D5A7F5200280978 /* GoogleMaps */,
+				53CA938B2D5A7F6B00280978 /* GoogleNavigation */,
 			);
 			productName = fyp2024;
 			productReference = 537D9A2F2D0F2A4D00DADE0E /* fyp2024.app */;
@@ -216,6 +228,9 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				D93998C12D528C9D002748C0 /* XCRemoteSwiftPackageReference "mysql" */,
+				53CA93822D5A7F3400280978 /* XCRemoteSwiftPackageReference "ios-places-sdk" */,
+				53CA93872D5A7F5200280978 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */,
+				53CA938A2D5A7F6B00280978 /* XCRemoteSwiftPackageReference "ios-navigation-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 537D9A302D0F2A4D00DADE0E /* Products */;
@@ -425,7 +440,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "";
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_NSCameraUsageDescription = "This App requires Camera for AR interaction";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This App store the screen shot to your photo app";
+				INFOPLIST_KEY_NSLocationUsageDescription = "This App store the screen shot to your photo app";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -436,7 +452,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = fyp2024.fyp2024.2;
+				PRODUCT_BUNDLE_IDENTIFIER = stse.fyp2425;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -459,7 +475,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "";
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_NSCameraUsageDescription = "This App requires Camera for AR interaction";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This App store the screen shot to your photo app";
+				INFOPLIST_KEY_NSLocationUsageDescription = "This App store the screen shot to your photo app";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -470,7 +487,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = fyp2024.fyp2024.2;
+				PRODUCT_BUNDLE_IDENTIFIER = stse.fyp2425;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -588,6 +605,30 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		53CA93822D5A7F3400280978 /* XCRemoteSwiftPackageReference "ios-places-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-places-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.3.0;
+			};
+		};
+		53CA93872D5A7F5200280978 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-maps-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.3.0;
+			};
+		};
+		53CA938A2D5A7F6B00280978 /* XCRemoteSwiftPackageReference "ios-navigation-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-navigation-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.3.0;
+			};
+		};
 		D93998C12D528C9D002748C0 /* XCRemoteSwiftPackageReference "mysql" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/vapor/mysql.git";
@@ -599,6 +640,26 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		53CA93832D5A7F3400280978 /* GooglePlaces */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53CA93822D5A7F3400280978 /* XCRemoteSwiftPackageReference "ios-places-sdk" */;
+			productName = GooglePlaces;
+		};
+		53CA93852D5A7F3400280978 /* GooglePlacesSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53CA93822D5A7F3400280978 /* XCRemoteSwiftPackageReference "ios-places-sdk" */;
+			productName = GooglePlacesSwift;
+		};
+		53CA93882D5A7F5200280978 /* GoogleMaps */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53CA93872D5A7F5200280978 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */;
+			productName = GoogleMaps;
+		};
+		53CA938B2D5A7F6B00280978 /* GoogleNavigation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53CA938A2D5A7F6B00280978 /* XCRemoteSwiftPackageReference "ios-navigation-sdk" */;
+			productName = GoogleNavigation;
+		};
 		D93998C22D528C9D002748C0 /* MySQLKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = D93998C12D528C9D002748C0 /* XCRemoteSwiftPackageReference "mysql" */;

@@ -13,7 +13,7 @@ struct viewUser: View {
     @ObservedObject var userModel = UserModel()
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack (){
                 NavigationLink {
                     viewLogin()

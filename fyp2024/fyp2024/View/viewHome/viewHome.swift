@@ -9,9 +9,9 @@ import SwiftUI
 
 struct viewHome: View {
     @State private var isARViewPresented = false
-    
+    @State private var navigationViewPresented = false
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack{
                 Image("imageVictoriaHabour")
                     .resizable()
@@ -98,6 +98,12 @@ struct viewHome: View {
                                                 }
                                             }
                             .padding(.trailing, 15)
+                        }
+                        .onTapGesture{
+                            navigationViewPresented = true
+                        }
+                        .fullScreenCover(isPresented: $navigationViewPresented){
+                            NavigationView(destinationLat: 22.24743755439182, destinationLong: 114.15261041210759)
                         }
                 }
                 .padding(.top, 3)
