@@ -17,11 +17,9 @@ struct viewDownload3dObj: View {
         if let url = URL(string: "http://localhost:8000/uploads/Model/Preview/\(image)") {
             AsyncImage(url: url) { image in
                 
-                RoundedRectangle(cornerRadius: 10)
+                RoundedRectangle(cornerRadius: 20)
                     .foregroundStyle(Color.gray.opacity(0.2))
-                    .opacity(0.9)
-                    .frame(width: 380, height: 100)
-                    .padding()
+                    .frame(width: 380, height: 120)
                     .overlay{
                         
                         HStack {
@@ -64,7 +62,8 @@ struct viewDownload3dObj: View {
                                 
                             }
                         }
-                        .padding(16)
+                        .padding(.vertical, 24)
+                        .padding(.horizontal, 12)
 
                     }
             } placeholder: {

@@ -30,14 +30,7 @@ struct viewHotSpot: View {
                 if let error = error {
                     Text("Error: \(error.localizedDescription)")
                 } else {
-                    HStack{
-                        //for bug fixing 
-                        NavigationLink {
-                            viewIntroNObjPage(name : "Test", image : "H00006_2.jpg", description : "item.description", hotspotId: "H00007" )
-                        } label: {
-                            buttonLanscapeRectangle(image : "H00006_2.jpg")
-                        }
-                        
+                    HStack{                        
                         ForEach(data) { item in
                             NavigationLink {
                                 viewIntroNObjPage(name : item.name, image : item.coverImage, description : item.description, hotspotId: item.id )

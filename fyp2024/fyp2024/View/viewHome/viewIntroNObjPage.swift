@@ -52,7 +52,6 @@ struct viewIntroNObjPage: View {
                     
                     ForEach(models) { model in
                         viewDownload3dObj(name: model.modelName, image: model.previewImgName, description: model.description, downloadLink: model.modelFileName)
-                            .padding(24)
                     }
 
                 }
