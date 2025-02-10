@@ -1,0 +1,36 @@
+//
+//  ARContentView.swift
+//  3DSCN
+//
+//  Created by HwH on 1/17/25.
+//
+
+import SwiftUI
+import ARKit
+
+struct ARContentView: UIViewControllerRepresentable {
+    @State private var arViewController = ARViewController()
+    
+    func makeUIViewController(context: Context) -> ARViewController {
+            return arViewController
+    }
+    
+    //Capture the img
+    func capScreen(){
+        arViewController.capScreen()
+    }
+    
+    //Set the Object size
+    func setSize(size: Double){
+        arViewController.updateObjectSize(objectSize: size)
+    }
+    
+    //Set the model name
+    func setObject(name: String){
+        arViewController.setObjectName(objectName: name)
+    }
+
+    func updateUIViewController(_ uiViewController: ARViewController, context: Context) {
+            // No updates needed for now
+    }
+}
