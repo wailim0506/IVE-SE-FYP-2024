@@ -21,7 +21,7 @@ struct User {
 
 struct controllerLogin {
     static func login(username: String, password: String, completion: @escaping (Result<User, Error>) -> Void) {
-        guard let url = URL(string: "http://localhost:8000/api/login.php") else { return }
+        guard let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/api/login.php") else { return }
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"

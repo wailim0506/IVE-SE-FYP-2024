@@ -15,7 +15,7 @@ struct HotSpotResponse: Codable {
 
 class controllerGetHotspot {
     static func fetchData(completion: @escaping (Result<[HotSpot], Error>) -> Void) {
-        guard let url = URL(string: "http://localhost:8000/api/hotspot.php") else { return }
+        guard let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/api/hotspot.php") else { return }
 
         let task = URLSession.shared.dataTask(with: url) { data, response, error in
             if let error = error {

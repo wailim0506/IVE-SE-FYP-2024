@@ -30,30 +30,25 @@ struct viewHotSpot: View {
                 if let error = error {
                     Text("Error: \(error.localizedDescription)")
                 } else {
-                    HStack{                        
+                    HStack {
                         ForEach(data) { item in
                             NavigationLink {
-                                viewIntroNObjPage(name : item.name, image : item.coverImage, description : item.description, hotspotId: item.id )
+                                viewIntroNObjPage(name: item.name, image: item.coverImage, description: item.description)
                             } label: {
-                                buttonLanscapeRectangle(image : item.coverImage)
+                                buttonLanscapeRectangle(image: item.coverImage)
                             }
-                            .padding(.vertical, 8)
                         }
-
                     }
-                   
-                    
                 }
             }
-            
-        }
-        .task {
-            controllerGetHotspot.fetchData { result in
-                switch result {
-                case .success(let data):
-                    self.data = data
-                case .failure(let error):
-                    self.error = error
+            .task {
+                controllerGetHotspot.fetchData { result in
+                    switch result {
+                    case .success(let data):
+                        self.data = data
+                    case .failure(let error):
+                        self.error = error
+                    }
                 }
             }
         }

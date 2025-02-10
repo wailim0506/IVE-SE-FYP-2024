@@ -12,7 +12,7 @@ struct buttonLanscapeRectangle: View {
     var image: String
     
     var body: some View {
-        if let url = URL(string: "http://localhost:8000/uploads/HotSpot/\(image)") {
+        if let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/uploads/HotSpot/\(image)") {
                     AsyncImage(url: url) { image in
                         image.resizable()
                             .aspectRatio(contentMode: .fill)

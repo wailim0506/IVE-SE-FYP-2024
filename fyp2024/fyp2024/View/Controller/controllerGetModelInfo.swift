@@ -8,7 +8,6 @@
 import Foundation
 
 
-
 struct ModelResponse: Codable {
     var status: String
     var models: [Model]
@@ -16,7 +15,7 @@ struct ModelResponse: Codable {
 
 class controllerGetModelInfo {
     static func fetchModelInfo(hotspotID: String, completion: @escaping (Result<[Model], Error>) -> Void) {
-        guard let url = URL(string: "http://localhost:8000/api/modelInfo.php") else { return }
+        guard let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/api/modelInfo.php") else { return }
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"

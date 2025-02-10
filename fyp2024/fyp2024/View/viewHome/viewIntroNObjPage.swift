@@ -11,7 +11,6 @@ struct viewIntroNObjPage: View {
     var name: String
     var image: String
     var description: String
-    var hotspotId: String
     
     @State private var models: [Model] = []
     @State private var error: Error?
@@ -30,7 +29,7 @@ struct viewIntroNObjPage: View {
                     Spacer()
                 }
                 
-                if let url = URL(string: "http://localhost:8000/uploads/HotSpot/\(image)") {
+                if let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/uploads/HotSpot/\(image)") {
                     AsyncImage(url: url) { image in
                         image.resizable()
                             .aspectRatio(contentMode: .fill)
@@ -49,18 +48,15 @@ struct viewIntroNObjPage: View {
                 if let error = error {
                     Text("Error: \(error.localizedDescription)")
                 } else {
-                    
                     ForEach(models) { model in
                         viewDownload3dObj(name: model.modelName, image: model.previewImgName, description: model.description, downloadLink: model.modelFileName)
                     }
-
                 }
-//                viewDownload3dObj(name: "tset", image: "testing", description: "testing", downloadLink: "jumbo_ship_day.glb")
                 
                 Spacer()
             }
             .onAppear {
-                controllerGetModelInfo.fetchModelInfo(hotspotID: hotspotId) { result in
+                controllerGetModelInfo.fetchModelInfo(hotspotID: "H00007") { result in
                     switch result {
                     case .success(let models):
                         self.models = models
@@ -74,5 +70,5 @@ struct viewIntroNObjPage: View {
 }
 
 #Preview {
-    viewIntroNObjPage(name: "Hong Kong Disneyland", image: "H00001_2.jpg", description: "testing 123", hotspotId: "H00006")
+    viewIntroNObjPage(name: "Hong Kong Disneyland", image: "H00001_2.jpg", description: "testing 123")
 }

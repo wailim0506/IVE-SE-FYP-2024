@@ -25,7 +25,7 @@ struct testGrabData: View {
                         Text(item.description)
                             .font(.subheadline)
                             .lineLimit(3)
-                        if let url = URL(string: "http://localhost:8000/uploads/HotSpot/\(item.coverImage)") {
+                        if let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/uploads/HotSpot/\(item.coverImage)") {
                             AsyncImage(url: url) { image in
                                 image.resizable()
                             } placeholder: {

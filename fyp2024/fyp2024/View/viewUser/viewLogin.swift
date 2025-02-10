@@ -11,6 +11,10 @@ struct viewLogin: View {
     @State private var password: String = ""
     @State private var loginError: LoginError?
     @State private var loginSuccess: Bool = false
+    @State private var showAlert: Bool = false
+    @State private var alertMessage: String = ""
+    @State private var alertTitle: String = ""
+    @EnvironmentObject var userModel: UserModel
     
     var body: some View {
         VStack(alignment: .leading) {
@@ -23,13 +27,21 @@ struct viewLogin: View {
                     Button(action: {
                         controllerLogin.login(username: username, password: password) { result in
                             switch result {
-                            case .success(let user):// Handle successful login, e.g., navigate to another screen
+                            case .success(let user):
+                                // Handle successful login, e.g., navigate to another screen
                                 print("Login successful: \(user)")
                                 loginSuccess = true
+                                alertTitle = "Login Successful"
+                                alertMessage = "Welcome, \(username)!"
+                                showAlert = true
+                                userModel.login(username: username)
 
-                            case .failure(let error):// Handle login failure, e.g., show an error message
+                            case .failure(let error):
+                                // Handle login failure, e.g., show an error message
                                 loginError = LoginError(message: error.localizedDescription)
-                                print("Login failed: \(error.localizedDescription)")
+                                alertTitle = "Login Error"
+                                alertMessage = error.localizedDescription
+                                showAlert = true
                             }
                         }
                     }) {
@@ -44,13 +56,22 @@ struct viewLogin: View {
                                     .opacity(0.8)
                             }
                     }
-                    .alert(item: $loginError) { error in
-                        Alert(title: Text("Login Error"), message: Text(error.message), dismissButton: .default(Text("OK")))
+                    .alert(isPresented: $showAlert) {
+                        Alert(title: Text(alertTitle), message: Text(alertMessage), dismissButton: .default(Text("OK")) {
+                            if loginSuccess {
+                                // Navigate to ContentView
+                                if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
+                                    if let window = windowScene.windows.first {
+                                        window.rootViewController = UIHostingController(rootView: ContentView().environmentObject(userModel))
+                                        window.makeKeyAndVisible()
+                                    }
+                                }
+                            }
+                        })
                     }
                     
                     Button {
                         // Handle register action
-                        downloadFile(from: "http://localhost:8000/uploads/Model/Model/jumbo_ship_day.glb")
                     } label: {
                         Text("Register")
                             .foregroundStyle(Color.purple)
@@ -68,16 +89,11 @@ struct viewLogin: View {
             Spacer()
         }
         .fullScreenCover(isPresented: $loginSuccess) {
-            ContentView()
+            ContentView().environmentObject(userModel)
         }
     }
 }
 
-struct LoginError: Identifiable {
-    let id = UUID()
-    let message: String
-}
-
 #Preview {
-    viewLogin()
+    viewLogin().environmentObject(UserModel())
 }

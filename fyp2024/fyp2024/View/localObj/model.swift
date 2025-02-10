@@ -5,7 +5,7 @@
 //  Created by Delta Lamda on 10/2/2025.
 //
 
-struct Model: Identifiable, Codable {
+struct Model: Identifiable, Codable { // 3d model info, for download 3d model list
     var id: String
     var modelName: String
     var modelFileName: String
