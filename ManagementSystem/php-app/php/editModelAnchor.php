@@ -1,25 +1,23 @@
 <?php
-    include 'databaseConnection.php';
-
+global $conn;
+include 'databaseConnection.php';
+include "controllers/editModelAnchorController.php";
+$editModelAnchorController = new controllers\editModelAnchorController($conn);
+?>
+<?php
     if(isset($_POST['editRecordID']) && isset($_POST['editArContent']) && isset($_POST['editLatitude']) && isset($_POST['editLongitude']) && isset($_POST['editAltitude'])){
         $recordID = $_POST['editRecordID'];
         $modelID = $_POST['editArContent'];
         $latitude = $_POST['editLatitude'];
         $longitude = $_POST['editLongitude'];
         $altitude = $_POST['editAltitude'];
-        $sql = "UPDATE model_anchor SET ModelID = '$modelID', Latitude = '$latitude', Longitude = '$longitude', Altitude = '$altitude' WHERE ModelAnchorID = '$recordID'";
-        if(mysqli_query($conn, $sql)){
-            echo "<script>window.location.href='modelAnchor.php?alert=editSuccess&id={$recordID}';</script>";
-        }else{
-            echo "<script>window.location.href='modelAnchor.php';</script>";
-        }
+        $audioID = $_POST['editAudio'];
+        $editModelAnchorController->editModelAnchor($recordID, $modelID, $latitude, $longitude, $altitude, $audioID);
     }
 
     if(isset($_GET['id'])){
         $recordID = $_GET['id'];
-        $sql = "SELECT * FROM model_anchor WHERE ModelAnchorID = '$recordID'";
-        $result = mysqli_query($conn, $sql);
-        $row = mysqli_fetch_assoc($result);
+        $row = $editModelAnchorController->getAnchorByID($recordID);
     } else {
         echo "<script>window.location.href='modelAnchor.php';</script>";
     }
@@ -79,26 +77,33 @@
 
                 <form id="editAnchorForm" method="POST" action="editModelAnchor.php">
                     <div class="row">
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-4 mb-3">
                             <label for="editReocrdID" class="form-label">Model's Anchor ID</label>
-                            <input type="text" class="form-control" id="editRecordID" readonly
+                            <input type="text" class="form-control" id="editRecordID" readonly style='background-color:#f0f0f0'
                                    data-bs-toggle="tooltip" title="Read Only" name="editRecordID" 
                                    value="<?php echo $row['ModelAnchorID']; ?>">
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-4 mb-3">
                             <label for="editArContent" class="form-label">Select Model</label>
                             <select class="form-select" id="editArContent" required name="editArContent">
                                 <option value="">Select Model</option>
                                 <?php 
-                                    $sql = "SELECT * FROM model";
-                                    $result = mysqli_query($conn, $sql);
-                                    while($modelRow = mysqli_fetch_assoc($result)){
-                                        $selected = $modelRow['ModelID'] == $row['ModelID'] ? 'selected' : '';
-                                        echo "<option value='{$modelRow['ModelID']}' {$selected}>{$modelRow['ModelID']} - {$modelRow['ModelName']}</option>";
-                                    }
+                                $editModelAnchorController->populateModelMenu($row['ModelID']);
                                 ?>
                             </select>
                         </div>
+<!--                        -->
+                        <div class="col-md-4 mb-3">
+                            <label for="editAudio" class="form-label">Select Model</label>
+                            <select class="form-select" id="editAudio" required name="editAudio">
+                                <option value="">Select Audio</option>
+                                <?php
+                                $editModelAnchorController->populateAudioMenu($row['AudioID']);
+                                ?>
+                            </select>
+                        </div>
+<!--                        -->
+
                         <div class="col-md-4 mb-3">
                             <label for="editLatitude" class="form-label">Latitude</label>
                             <input type="text" class="form-control" id="editLatitude" name="editLatitude" 
