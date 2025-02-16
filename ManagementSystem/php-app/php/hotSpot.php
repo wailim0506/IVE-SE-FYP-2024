@@ -108,7 +108,7 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                                 <tr>
                                     <th class="text-center">ID</th>
                                     <th class="text-center">Name</th>
-                                    <th class="text-center">Location</th>
+                                    <!-- <th class="text-center">Location</th> -->
                                     <th class="text-center">Cover Image</th>
                                     <th class="text-center">Actions</th>
                                 </tr>

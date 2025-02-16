@@ -57,7 +57,6 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <script src="../js/tooltip.js"></script>
-
 </head>
 
 <body>

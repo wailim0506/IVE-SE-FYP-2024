@@ -31,7 +31,7 @@ class modelAnchorModel
 
     public function getAllModelAnchor()
     {
-        $sql = "SELECT * FROM model_anchor WHERE Status = 'active'";
+        $sql = "SELECT * FROM model_anchor x, hot_spot y WHERE x.Status = 'active' AND x.HotSpotID = y.HotSpotID";
         $result = mysqli_query($this->conn, $sql);
         $models = [];
         if (mysqli_num_rows($result) > 0) {
@@ -70,10 +70,11 @@ class modelAnchorModel
 
     public function displayAnchorOnMap()
     {
-        $sql = "SELECT ma.*, m.ModelName 
-                       FROM model_anchor ma 
-                       JOIN model m ON ma.ModelID = m.ModelID 
-                       WHERE ma.Status = 'active'";
+//        $sql = "SELECT ma.*, m.ModelName
+//                       FROM model_anchor ma
+//                       JOIN model m ON ma.ModelID = m.ModelID
+//                       WHERE ma.Status = 'active'";
+        $sql = "SELECT * FROM model_anchor x, hot_spot y WHERE x.Status = 'active' AND x.HotSpotID = y.HotSpotID";
         $result = mysqli_query($this->conn, $sql);
         $models = [];
         if (mysqli_num_rows($result) > 0) {

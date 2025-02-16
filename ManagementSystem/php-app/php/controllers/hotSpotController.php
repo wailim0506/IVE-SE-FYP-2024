@@ -99,7 +99,7 @@ class hotSpotController
                 echo "<tr class='align-middle'>";
                 echo "<td class='id text-center'>" . $row['HotSpotID'] . "</td>";
                 echo "<td class='name text-center'>" . $row['Name'] . "</td>";
-                echo "<td class='location text-center'>" . $row['Location'] . "</td>";
+                // echo "<td class='location text-center'>" . $row['Location'] . "</td>";
                 echo "<td class='text-center'><img src='../uploads/HotSpot/" . $row['CoverImage'] . "' alt='" . $row['Name'] . "' style='width: 250px; height: auto;' class='rounded'></td>";
                 echo "<td class='text-center'>";
                 echo "<div class='action-buttons'>";

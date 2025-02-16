@@ -176,8 +176,8 @@ if (isset($_GET['id'])) {
                         <h5>Name</h5>
                         <p><?php echo $place['Name']; ?></p>
 
-                        <h5>Location</h5>
-                        <p><?php echo $place['Location']; ?></p>
+                        <!-- <h5>Location</h5> -->
+                        <!-- <p><?php //echo $place['Location']; ?></p> -->
 
                         <h5>
                             Description
