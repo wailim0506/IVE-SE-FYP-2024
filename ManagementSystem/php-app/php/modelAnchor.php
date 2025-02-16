@@ -8,13 +8,14 @@ include 'controllers/modelAnchorController.php';
 $modelAnchorController = new modelAnchorController($conn);
 ?>
 <?php
-if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POST['addLongitude']) && isset($_POST['addAltitude']) && isset($_POST['addAudio'])) {
+if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POST['addLongitude']) && isset($_POST['addAltitude']) && isset($_POST['addAudio']) && isset($_POST['addHotSpot'])) {
     $modelID = $_POST['addArContent'];
     $latitude = $_POST['addLatitude'];
     $longitude = $_POST['addLongitude'];
     $altitude = $_POST['addAltitude'];
     $audioID = $_POST['addAudio'];
-    $modelAnchorController->addModelAnchor($modelID, $latitude, $longitude, $altitude, $audioID);
+    $hotSpotID = $_POST['addHotSpot'];
+    $modelAnchorController->addModelAnchor($modelID, $latitude, $longitude, $altitude, $audioID, $hotSpotID);
 } elseif (isset($_GET['del'])) {
     $recordID = $_GET['del'];
     $modelAnchorController->delModelAnchor($recordID);
@@ -108,12 +109,14 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
                     <tr>
                         <th class="text-center" onclick="sortTable(0, 'anchorTable')">ID <i
                                     class="material-icons sort-icon">arrow_upward</i></th>
-                        <th class="text-center" onclick="sortTable(1, 'anchorTable')">Model Name <i
+                        <th class="text-center" onclick="sortTable(1, 'anchorTable')">Model<i
                                     class="material-icons sort-icon">arrow_upward</i></th>
-                        <th class="text-center" onclick="sortTable(2, 'anchorTable')">Audio Name <i
+                        <th class="text-center" onclick="sortTable(2, 'anchorTable')">Hot Spot<i
                                     class="material-icons sort-icon">arrow_upward</i></th>
-                        <th class="text-center" onclick="sortTable(3, 'anchorTable')">Location (Latitude, Longitude,
-                            Altitude) <i class="material-icons sort-icon">arrow_upward</i></th>
+                        <th class="text-center" onclick="sortTable(3, 'anchorTable')">Audio<i
+                                    class="material-icons sort-icon">arrow_upward</i></th>
+                        <th class="text-center" onclick="sortTable(4, 'anchorTable')">Latitude, Longitude,
+                            Altitude<i class="material-icons sort-icon">arrow_upward</i></th>
                         <th class="text-center">Actions</th>
                     </tr>
                     </thead>
@@ -147,6 +150,16 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
                                         <option value="">Select Model</option>
                                         <?php
                                         $modelAnchorController->populatedModalModelSelect();
+                                        ?>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="addHotSpot" class="form-label">Select Hot Spot for this
+                                        anchor</label>
+                                    <select class="form-select" id="addHotSpot" required name="addHotSpot">
+                                        <option value="">Select Hot Spot</option>
+                                        <?php
+                                        $modelAnchorController->populatedModalHotSpotSelect();
                                         ?>
                                     </select>
                                 </div>
@@ -236,7 +249,8 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
             center: {lat: 22.308942172939737, lng: 114.17449857421508, altitude: 0},
             tilt: 50.5,
             range: 29000,
-            defaultLabelsDisabled: true,
+            defaultLabelsDisabled: false,
+            defaultUIDisabled: true
         });
 
         // Make map3d globally accessible
@@ -246,7 +260,7 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
         foreach ($modelAnchorController->displayAnchorOnMap() as $row) {
             echo "const marker_{$row['ModelAnchorID']} = new Marker3DElement({
                         position: { lat: {$row['Latitude']}, lng: {$row['Longitude']},},
-                        label: '{$row['ModelAnchorID']}',
+                        label: '{$row['ModelName']}',
                         title: '{$row['ModelAnchorID']}',
                         collisionBehavior: google.maps.CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY
                       });
