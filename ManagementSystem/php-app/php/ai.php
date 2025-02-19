@@ -16,11 +16,11 @@ try {
 }
 
 
-
 // Update the response handling in makeEdenAIRequest()
-function makeEdenAIRequest($apiKey, $userMessage) {
+function makeEdenAIRequest($apiKey, $userMessage)
+{
     $url = 'https://api.edenai.run/v2/multimodal/chat';
-    
+
     $payload = [
         'providers' => ['openai/gpt-4'],
         'messages' => [
@@ -47,15 +47,15 @@ function makeEdenAIRequest($apiKey, $userMessage) {
 
     $response = curl_exec($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    
+
     if (curl_errno($ch)) {
         throw new Exception('Curl error: ' . curl_error($ch));
     }
-    
+
     curl_close($ch);
 
     $result = json_decode($response, true);
-    
+
     if ($httpCode !== 200) {
         throw new Exception('API error: ' . ($result['error']['message'] ?? 'Unknown error'));
     }

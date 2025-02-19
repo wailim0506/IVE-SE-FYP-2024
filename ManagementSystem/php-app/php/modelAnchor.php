@@ -72,11 +72,11 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
                     <select class="form-select d-none" id="modelSelect" style="width: 200px;">
                         <option value="all">All Models</option>
                         <?php
-//                        $sql = "SELECT * FROM model";
-//                        $result = mysqli_query($conn, $sql);
-//                        while ($row = mysqli_fetch_assoc($result)) {
-//                            echo "<option value='{$row['ModelID']}'>{$row['ModelID']} - {$row['ModelName']}</option>";
-//                        }
+                        //                        $sql = "SELECT * FROM model";
+                        //                        $result = mysqli_query($conn, $sql);
+                        //                        while ($row = mysqli_fetch_assoc($result)) {
+                        //                            echo "<option value='{$row['ModelID']}'>{$row['ModelID']} - {$row['ModelName']}</option>";
+                        //                        }
                         ?>
                     </select>
                     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#AddModal">
@@ -234,7 +234,7 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
         var zoom = isZoom;
         var flyLat = parseFloat(flyLat);
         var flyLng = parseFloat(flyLng);
-        const {Map3DElement, Marker3DElement} = await google.maps.importLibrary("maps3d");
+        const {Map3DElement, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
         const {PinElement} = await google.maps.importLibrary("marker");
 
 
@@ -277,6 +277,23 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
                 durationMillis: 3000,
             });
         }
+
+        <?php
+        $i = 0;
+        foreach ($modelAnchorController->displayModelOnMap() as $row) {
+            echo "const model_{$row['ModelID']}_{$i} = new Model3DElement({
+                src: '../uploads/Model/Model/{$row['ModelFileName']}',
+                position: {lat: {$row['Latitude']}, lng: {$row['Longitude']}, altitude: {$row['Altitude']},
+                },
+                altitudeMode: 'ABSOLUTE',
+                orientation: {tilt: {$row['Tilt']}, roll: {$row['Roll']},
+                },
+                scale: {$row['Scale']},
+            });
+            map3d.append(model_{$row['ModelID']}_{$i});";
+            $i++;
+        }
+        ?>
 
         map.addEventListener('gmp-click', (event) => {
             const coordDisplay = document.getElementById('coordinateDisplay');

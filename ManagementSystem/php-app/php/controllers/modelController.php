@@ -57,7 +57,7 @@ class modelController
     public function addModel($name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName, $description)
     {
         $newID = $this->getNewID();
-        if ($this->modelModel->addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName,$description)) {
+        if ($this->modelModel->addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName, $description)) {
             echo "<script>console.log('Model added successfully!');</script>";
             echo "<script>location.href='model.php?alert=addSuccess&id={$newID}';</script>";
         } else {
@@ -70,14 +70,16 @@ class modelController
         return $this->modelModel->getModelFileNameById($id);
     }
 
-    public function getPreviewImgNameById($id){
+    public function getPreviewImgNameById($id)
+    {
         return $this->modelModel->getPreviewImgNameById($id);
     }
 
-    public function updateModel($name,$file_name,$preview_name,$id,$description){
-        if ($this->modelModel->updateModel($name,$file_name,$preview_name,$id,$description)){
+    public function updateModel($name, $file_name, $preview_name, $id, $description)
+    {
+        if ($this->modelModel->updateModel($name, $file_name, $preview_name, $id, $description)) {
             echo "<script>location.href='model.php?alert=editSuccess&id={$id}';</script>";
-        }else{
+        } else {
             echo "<script>alert('Error updating model')</script>";
         }
     }

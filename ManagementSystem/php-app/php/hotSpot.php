@@ -119,10 +119,10 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                                     $id = $_GET['ID'];
                                     if ($id != 'all') {
                                         $hotSpotController->displayHotSpot($id);
-                                    }else{
+                                    } else {
                                         $hotSpotController->displayHotSpot("");
                                     }
-                                }else{
+                                } else {
                                     $hotSpotController->displayHotSpot("");
                                 }
                                 ?>

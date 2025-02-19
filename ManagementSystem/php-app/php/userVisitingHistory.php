@@ -1,5 +1,5 @@
 <?php
-    include 'databaseConnection.php';
+include 'databaseConnection.php';
 ?>
 
 <!DOCTYPE html>
@@ -23,85 +23,91 @@
 </head>
 
 <body>
-    <?php include 'components/navbar.php'; ?>
+<?php include 'components/navbar.php'; ?>
 
-    <div class="main">
-        <div class="container">
-            <div class="row animated-fade">
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0">User Visit History</h5>
-                            <div class="d-flex align-items-center gap-2">
-                                <select class="form-select form-select-sm" id="modelAnchorSelect" style="width: 180px;">
-                                    <option value="all">All Model Anchors</option>
-                                    <?php
-                                        $anchorSql = "SELECT DISTINCT ModelAnchorID FROM model_anchor";
-                                        $anchorResult = mysqli_query($conn, $anchorSql);
-                                        if (mysqli_num_rows($anchorResult) > 0) {
-                                            while ($anchorRow = mysqli_fetch_assoc($anchorResult)) {
-                                                if (isset($_GET['id']) && $_GET['id'] == $anchorRow['ModelAnchorID'])
-                                                    echo "<option value='" . $anchorRow['ModelAnchorID'] . "' selected>" . $anchorRow['ModelAnchorID'] . "</option>";
-                                                else{
-                                                    if (!isset($_GET['id']) && $anchorRow['ModelAnchorID'] == 'all')
-                                                        echo "<option value='" . $anchorRow['ModelAnchorID'] . "' selected>" . $anchorRow['ModelAnchorID'] . "</option>";
-                                                    else 
-                                                        echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>" . $anchorRow['ModelAnchorID'] . "</option>";
-                                                }
-                                            }
+<div class="main">
+    <div class="container">
+        <div class="row animated-fade">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">User Visit History</h5>
+                        <div class="d-flex align-items-center gap-2">
+                            <select class="form-select form-select-sm" id="modelAnchorSelect" style="width: 180px;">
+                                <option value="all">All Model Anchors</option>
+                                <?php
+                                $anchorSql = "SELECT DISTINCT ModelAnchorID FROM model_anchor";
+                                $anchorResult = mysqli_query($conn, $anchorSql);
+                                if (mysqli_num_rows($anchorResult) > 0) {
+                                    while ($anchorRow = mysqli_fetch_assoc($anchorResult)) {
+                                        if (isset($_GET['id']) && $_GET['id'] == $anchorRow['ModelAnchorID'])
+                                            echo "<option value='" . $anchorRow['ModelAnchorID'] . "' selected>" . $anchorRow['ModelAnchorID'] . "</option>";
+                                        else {
+                                            if (!isset($_GET['id']) && $anchorRow['ModelAnchorID'] == 'all')
+                                                echo "<option value='" . $anchorRow['ModelAnchorID'] . "' selected>" . $anchorRow['ModelAnchorID'] . "</option>";
+                                            else
+                                                echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>" . $anchorRow['ModelAnchorID'] . "</option>";
                                         }
-                                    ?>
-                                </select>
-                                <button class="btn btn-info btn-sm d-flex align-items-center" onclick="location.href='userVisitingHistory.php'">
-                                    <i class='material-icons me-1' style='font-size:inherit'>refresh</i>Refresh
-                                </button>
-                            </div>
+                                    }
+                                }
+                                ?>
+                            </select>
+                            <button class="btn btn-info btn-sm d-flex align-items-center"
+                                    onclick="location.href='userVisitingHistory.php'">
+                                <i class='material-icons me-1' style='font-size:inherit'>refresh</i>Refresh
+                            </button>
                         </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table" id="visitingHistoryTable">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center" onclick="sortTable(0, 'visitingHistoryTable')">Record ID <i class="material-icons sort-icon">arrow_upward</i></th>
-                                            <th class="text-center" onclick="sortTable(1, 'visitingHistoryTable')">User ID <i class="material-icons sort-icon">arrow_upward</i></th>
-                                            <th class="text-center" onclick="sortTable(2, 'visitingHistoryTable')">Model Anchor <i class="material-icons sort-icon">arrow_upward</i></th>
-                                            <th class="text-center" onclick="sortTable(3, 'visitingHistoryTable')">Visit Date <i class="material-icons sort-icon">arrow_upward</i></th>
-                                            <th class="text-center" onclick="sortTable(4, 'visitingHistoryTable')">Visit Time <i class="material-icons sort-icon">arrow_upward</i></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="visitingHistoryList">
-                                        <?php
-                                            $sql = "SELECT * FROM user_visit_history";
-                                            if (isset($_GET['id'])){
-                                                if ($_GET['id'] != 'all')
-                                                    $sql = $sql . " WHERE ModelAnchorID = '" . $_GET['id'] . "'";
-                                            }
-                                            $result = mysqli_query($conn, $sql);
-                                            if (mysqli_num_rows($result) > 0) {
-                                                while ($row = mysqli_fetch_assoc($result)) {
-                                                    echo "<tr>";
-                                                    echo "<td class='id align-middle text-center'>" . $row['RecordID'] . "</td>";
-                                                    echo "<td class='align-middle text-center name'>" . $row['UserID'] . "</td>";
-                                                    echo "<td class='align-middle text-center anchor'>" . $row['ModelAnchorID'] . "</td>";
-                                                    echo "<td class='align-middle text-center date'>" . $row['VisitDate'] . "</td>";
-                                                    echo "<td class='align-middle text-center time'>" . $row['VisitTime'] . "</td>";
-                                                    echo "</tr>";
-                                                }
-                                            }
-                                        ?>
-                                    </tbody>
-                                </table>
-                            </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table" id="visitingHistoryTable">
+                                <thead>
+                                <tr>
+                                    <th class="text-center" onclick="sortTable(0, 'visitingHistoryTable')">Record ID <i
+                                                class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="text-center" onclick="sortTable(1, 'visitingHistoryTable')">User ID <i
+                                                class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="text-center" onclick="sortTable(2, 'visitingHistoryTable')">Model Anchor
+                                        <i class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="text-center" onclick="sortTable(3, 'visitingHistoryTable')">Visit Date <i
+                                                class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="text-center" onclick="sortTable(4, 'visitingHistoryTable')">Visit Time <i
+                                                class="material-icons sort-icon">arrow_upward</i></th>
+                                </tr>
+                                </thead>
+                                <tbody id="visitingHistoryList">
+                                <?php
+                                $sql = "SELECT * FROM user_visit_history";
+                                if (isset($_GET['id'])) {
+                                    if ($_GET['id'] != 'all')
+                                        $sql = $sql . " WHERE ModelAnchorID = '" . $_GET['id'] . "'";
+                                }
+                                $result = mysqli_query($conn, $sql);
+                                if (mysqli_num_rows($result) > 0) {
+                                    while ($row = mysqli_fetch_assoc($result)) {
+                                        echo "<tr>";
+                                        echo "<td class='id align-middle text-center'>" . $row['RecordID'] . "</td>";
+                                        echo "<td class='align-middle text-center name'>" . $row['UserID'] . "</td>";
+                                        echo "<td class='align-middle text-center anchor'>" . $row['ModelAnchorID'] . "</td>";
+                                        echo "<td class='align-middle text-center date'>" . $row['VisitDate'] . "</td>";
+                                        echo "<td class='align-middle text-center time'>" . $row['VisitTime'] . "</td>";
+                                        echo "</tr>";
+                                    }
+                                }
+                                ?>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <?php include 'components/footer.php'; ?>
+<?php include 'components/footer.php'; ?>
 
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

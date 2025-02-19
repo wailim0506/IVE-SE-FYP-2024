@@ -62,7 +62,7 @@ $(document).ready(function () {
         $.ajax({
             url: '../php/getFilteredAnchors.php',
             method: 'GET',
-            data: { modelId: selectedModelId },
+            data: {modelId: selectedModelId},
             success: function (response) {
                 // Clear existing table rows
                 $('#anchorList').empty();

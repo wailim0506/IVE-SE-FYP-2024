@@ -8,114 +8,114 @@ include 'controllers/modelController.php';
 $modelController = new modelController($conn);
 ?>
 
-<?php 
-    if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['addPreview']) && isset($_POST['addDescription'])) {
-        $modelController->addModel(
-            $_POST['addName'],
-            $_FILES['addModel']['tmp_name'][0],
-            $_FILES['addModel']['name'][0],
-            $_FILES['addPreview']['tmp_name'],
-            $_FILES['addPreview']['name'],
-            $_POST['addDescription']
-        );
-    }else if(isset($_POST['modelID']) && isset($_POST['editName']) && isset($_POST['editDescription'])){
-        $id = $_POST['modelID'];
-        $name = $_POST['editName'];
-        $description = $_POST['editDescription'];
-        $current_model = $modelController->getModelFileNameById($id);
-        $current_preview = $modelController->getPreviewImgNameById($id);
+<?php
+if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['addPreview']) && isset($_POST['addDescription'])) {
+    $modelController->addModel(
+        $_POST['addName'],
+        $_FILES['addModel']['tmp_name'][0],
+        $_FILES['addModel']['name'][0],
+        $_FILES['addPreview']['tmp_name'],
+        $_FILES['addPreview']['name'],
+        $_POST['addDescription']
+    );
+} else if (isset($_POST['modelID']) && isset($_POST['editName']) && isset($_POST['editDescription'])) {
+    $id = $_POST['modelID'];
+    $name = $_POST['editName'];
+    $description = $_POST['editDescription'];
+    $current_model = $modelController->getModelFileNameById($id);
+    $current_preview = $modelController->getPreviewImgNameById($id);
 
-        $model_changed = false;
-        $preview_changed = false;
-        $file_name = $current_model;
-        $preview_name = $current_preview;
+    $model_changed = false;
+    $preview_changed = false;
+    $file_name = $current_model;
+    $preview_name = $current_preview;
 
-        // Handle model file if uploaded
-        if (isset($_FILES['editModel']) && $_FILES['editModel']['size'] > 0) {
-            $model_changed = true;
-            $uploads_dir = '../uploads/Model/Model';
-            $tmp_name = $_FILES['editModel']['tmp_name'];
-            $file_extension = pathinfo($_FILES['editModel']['name'], PATHINFO_EXTENSION);
-            $file_name = $id . "_" . $name . "." . $file_extension;
-            $target_path = "$uploads_dir/$file_name";
+    // Handle model file if uploaded
+    if (isset($_FILES['editModel']) && $_FILES['editModel']['size'] > 0) {
+        $model_changed = true;
+        $uploads_dir = '../uploads/Model/Model';
+        $tmp_name = $_FILES['editModel']['tmp_name'];
+        $file_extension = pathinfo($_FILES['editModel']['name'], PATHINFO_EXTENSION);
+        $file_name = $id . "_" . $name . "." . $file_extension;
+        $target_path = "$uploads_dir/$file_name";
 
-            // Delete old model file
-            $old_model_path = "$uploads_dir/$current_model";
-            if (file_exists($old_model_path)) {
-                unlink($old_model_path);
-            }
-
-            if (!move_uploaded_file($tmp_name, $target_path)) {
-                echo "<script>console.log('Failed to upload new model file!');</script>";
-                exit;
-            }
+        // Delete old model file
+        $old_model_path = "$uploads_dir/$current_model";
+        if (file_exists($old_model_path)) {
+            unlink($old_model_path);
         }
 
-        // Handle preview image if uploaded
-        if (isset($_FILES['editPreview']) && $_FILES['editPreview']['size'] > 0) {
-            $preview_changed = true;
-            $uploads_dir = '../uploads/Model/Preview';
-            $preview_extension = pathinfo($_FILES['editPreview']['name'], PATHINFO_EXTENSION);
-            $preview_name = $id . "_" . $name . "." . $preview_extension;
-            $target_path = "$uploads_dir/$preview_name";
+        if (!move_uploaded_file($tmp_name, $target_path)) {
+            echo "<script>console.log('Failed to upload new model file!');</script>";
+            exit;
+        }
+    }
 
-            // Delete old preview file
-            $old_preview_path = "$uploads_dir/$current_preview";
-            if (file_exists($old_preview_path)) {
-                unlink($old_preview_path);
-            }
+    // Handle preview image if uploaded
+    if (isset($_FILES['editPreview']) && $_FILES['editPreview']['size'] > 0) {
+        $preview_changed = true;
+        $uploads_dir = '../uploads/Model/Preview';
+        $preview_extension = pathinfo($_FILES['editPreview']['name'], PATHINFO_EXTENSION);
+        $preview_name = $id . "_" . $name . "." . $preview_extension;
+        $target_path = "$uploads_dir/$preview_name";
 
-            if (!move_uploaded_file($_FILES['editPreview']['tmp_name'], $target_path)) {
-                echo "<script>console.log('Failed to upload new preview image!');</script>";
-                exit;
-            }
+        // Delete old preview file
+        $old_preview_path = "$uploads_dir/$current_preview";
+        if (file_exists($old_preview_path)) {
+            unlink($old_preview_path);
         }
 
-        // If only the name changed but files remain the same, rename the existing files
-        if (!$model_changed) {
-            $old_model_path = "../uploads/Model/Model/$current_model";
-            $new_model_name = $id . "_" . $name . "." . pathinfo($current_model, PATHINFO_EXTENSION);
-            $new_model_path = "../uploads/Model/Model/$new_model_name";
-            if (file_exists($old_model_path)) {
-                rename($old_model_path, $new_model_path);
-                $file_name = $new_model_name;
-            }
+        if (!move_uploaded_file($_FILES['editPreview']['tmp_name'], $target_path)) {
+            echo "<script>console.log('Failed to upload new preview image!');</script>";
+            exit;
         }
+    }
 
-        if (!$preview_changed) {
-            $old_preview_path = "../uploads/Model/Preview/$current_preview";
-            $new_preview_name = $id . "_" . $name . "." . pathinfo($current_preview, PATHINFO_EXTENSION);
-            $new_preview_path = "../uploads/Model/Preview/$new_preview_name";
-            if (file_exists($old_preview_path)) {
-                rename($old_preview_path, $new_preview_path);
-                $preview_name = $new_preview_name;
-            }
+    // If only the name changed but files remain the same, rename the existing files
+    if (!$model_changed) {
+        $old_model_path = "../uploads/Model/Model/$current_model";
+        $new_model_name = $id . "_" . $name . "." . pathinfo($current_model, PATHINFO_EXTENSION);
+        $new_model_path = "../uploads/Model/Model/$new_model_name";
+        if (file_exists($old_model_path)) {
+            rename($old_model_path, $new_model_path);
+            $file_name = $new_model_name;
         }
+    }
 
-        $modelController->updateModel($name, $file_name, $preview_name, $id, $description);
-    }else if(isset($_GET['del'])){
-        $id = $_GET['del'];
-        $modelController->delModel($id);
-    }else if(isset($_GET['alert'])){
-        $alert = $_GET['alert'];
-        $id = $_GET['id'];
-        if ($alert == 'editSuccess') {
-            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
-            echo "Model {$id} updated successfully!";
-        }else if($alert == 'delSuccess'){
-            echo "<div class='alert alert-danger alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
-            echo "Model {$id} deleted successfully!";
-        }else if($alert == 'addSuccess'){
-            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
-            echo "Model {$id} added successfully!";
+    if (!$preview_changed) {
+        $old_preview_path = "../uploads/Model/Preview/$current_preview";
+        $new_preview_name = $id . "_" . $name . "." . pathinfo($current_preview, PATHINFO_EXTENSION);
+        $new_preview_path = "../uploads/Model/Preview/$new_preview_name";
+        if (file_exists($old_preview_path)) {
+            rename($old_preview_path, $new_preview_path);
+            $preview_name = $new_preview_name;
         }
-        echo  "<button type='button' class='btn-close d-none' data-bs-dismiss='alert' aria-label='Close'></button></div>";
-        echo "<script>
+    }
+
+    $modelController->updateModel($name, $file_name, $preview_name, $id, $description);
+} else if (isset($_GET['del'])) {
+    $id = $_GET['del'];
+    $modelController->delModel($id);
+} else if (isset($_GET['alert'])) {
+    $alert = $_GET['alert'];
+    $id = $_GET['id'];
+    if ($alert == 'editSuccess') {
+        echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+        echo "Model {$id} updated successfully!";
+    } else if ($alert == 'delSuccess') {
+        echo "<div class='alert alert-danger alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+        echo "Model {$id} deleted successfully!";
+    } else if ($alert == 'addSuccess') {
+        echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+        echo "Model {$id} added successfully!";
+    }
+    echo "<button type='button' class='btn-close d-none' data-bs-dismiss='alert' aria-label='Close'></button></div>";
+    echo "<script>
                 setTimeout(function() {
                     document.querySelector('.alert').classList.remove('show');
                 }, 1500);
             </script>";
-    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -139,192 +139,208 @@ $modelController = new modelController($conn);
 </head>
 
 <body>
-    <?php include 'components/navbar.php'; ?>
+<?php include 'components/navbar.php'; ?>
 
-    <div class="main">
-        <div class="container">
-            <div class="row animated-fade">
+<div class="main">
+    <div class="container">
+        <div class="row animated-fade">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Model List</h5>
+                        <div class="d-flex align-items-center gap-2">
+                            <button class="btn btn-primary btn-sm d-flex align-items-center" data-bs-toggle="modal"
+                                    data-bs-target="#AddModal">
+                                <i class="material-icons">add</i>Add Model
+                            </button>
+                            <button class="btn btn-info btn-sm d-flex align-items-center"
+                                    onclick="location.href='model.php'">
+                                <i class="material-icons">refresh</i>Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                <tr>
+                                    <th class="text-center" style="width: 10%">Model ID</th>
+                                    <th class="text-center" style="width: 20%">Model Name</th>
+                                    <th class="text-center" style="width: 20%">Preview</th>
+                                    <th class="text-center" style="width: 20%">Description</th>
+                                    <th class="text-center" style="width: 30%">Actions</th>
+                                </tr>
+                                </thead>
+                                <tbody id="modelList">
+                                <?php
+                                $modelController->getAllModel();
+                                ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="AddModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Add Model</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
                 <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0">Model List</h5>
-                            <div class="d-flex align-items-center gap-2">
-                                <button class="btn btn-primary btn-sm d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#AddModal">
-                                    <i class="material-icons">add</i>Add Model
-                                </button>
-                                <button class="btn btn-info btn-sm d-flex align-items-center" onclick="location.href='model.php'">
-                                    <i class="material-icons">refresh</i>Refresh
-                                </button>
-                            </div>
-                        </div>
+                    <div class="">
                         <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center" style="width: 10%">Model ID</th>
-                                            <th class="text-center" style="width: 20%">Model Name</th>
-                                            <th class="text-center" style="width: 20%">Preview</th>
-                                            <th class="text-center" style="width: 20%">Description</th>
-                                            <th class="text-center" style="width: 30%">Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="modelList">
-                                        <?php
-                                        $modelController->getAllModel();
-                                        ?>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="AddModal">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-
-                <!-- Modal Header -->
-                <div class="modal-header">
-                    <h4 class="modal-title">Add Model</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-
-                <!-- Modal body -->
-                <div class="modal-body">
-                    <div class="col-md-12">
-                        <div class="">
-                            <div class="card-body">
-                                <form id="addModelForm" enctype="multipart/form-data" method="post" action="model.php"> 
-                                    <div class="mb-3">
-                                        <label for="addName" class="form-label">Model Name</label>
-                                        <input type="text" step="any" class="form-control" id="addName" name="addName"
-                                            required>
-                                    </div>
-                                    <div class="mb-3">
-                                        <div class="w-100 d-flex justify-content-between">
-                                            <label for="addDescription" class="form-label text-start">Description:</label>
-                                            <div class="mb-3 text-end">
-                                                <button type="button" class="btn btn-secondary btn-sm" id="generateAddDescriptionBtn">
-                                                    <span class="button-text">Generate Description with AI</span>
-                                                    <div class="spinner-border spinner-border-sm d-none" role="status">
-                                                        <span class="visually-hidden">Loading...</span>
-                                                    </div>
-                                                </button>
-                                            </div>
-                                        </div>
-                                        <div class="position-relative">
-                                            <input class="form-control" id="addDescription" name="addDescription" rows="1" required></input>
-                                            <div id="addLoadingOverlay" class="position-absolute w-100 h-100 d-none" 
-                                                 style="top: 0; left: 0; background: rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center;">
-                                                <div class="spinner-border text-primary" role="status">
+                            <form id="addModelForm" enctype="multipart/form-data" method="post" action="model.php">
+                                <div class="mb-3">
+                                    <label for="addName" class="form-label">Model Name</label>
+                                    <input type="text" step="any" class="form-control" id="addName" name="addName"
+                                           required>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="w-100 d-flex justify-content-between">
+                                        <label for="addDescription" class="form-label text-start">Description:</label>
+                                        <div class="mb-3 text-end">
+                                            <button type="button" class="btn btn-secondary btn-sm"
+                                                    id="generateAddDescriptionBtn">
+                                                <span class="button-text">Generate Description with AI</span>
+                                                <div class="spinner-border spinner-border-sm d-none" role="status">
                                                     <span class="visually-hidden">Loading...</span>
                                                 </div>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="position-relative">
+                                        <input class="form-control" id="addDescription" name="addDescription" rows="1"
+                                               required></input>
+                                        <div id="addLoadingOverlay" class="position-absolute w-100 h-100 d-none"
+                                             style="top: 0; left: 0; background: rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center;">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="visually-hidden">Loading...</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="mb-3">
-                                        <label for="addModel" class="form-label">Model File (USDZ, GLTF, GLB, FBX, OBJ or DAE)</label>
-                                        <input type="file" class="form-control" id="addModel" name="addModel[]" required accept=".usdz, .gltf, .glb, .fbx, .obj, .dae">
-                                    </div>
-                                    <div id="addModelFileNames" class="mt-2"></div>
-                                    <div class="mb-3">
-                                        <label for="addPreview" class="form-label">Preview Image (JPEG, JPG, PNG or SVG)</label>
-                                        <input type="file" class="form-control" id="addPreview" name="addPreview"
-                                            required accept=".jpeg,.jpg,.png,.svg">
-                                    </div>
-                                    <div id="addImageFileNames" class="mt-2"></div>
-                                    <div class="d-flex justify-content-end">
-                                        <button type="submit" class="btn btn-primary">Add Model</button>
-                                    </div>
-                                </form>
-                            </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="addModel" class="form-label">Model File (USDZ, GLTF, GLB, FBX, OBJ or
+                                        DAE)</label>
+                                    <input type="file" class="form-control" id="addModel" name="addModel[]" required
+                                           accept=".usdz, .gltf, .glb, .fbx, .obj, .dae">
+                                </div>
+                                <div id="addModelFileNames" class="mt-2"></div>
+                                <div class="mb-3">
+                                    <label for="addPreview" class="form-label">Preview Image (JPEG, JPG, PNG or
+                                        SVG)</label>
+                                    <input type="file" class="form-control" id="addPreview" name="addPreview"
+                                           required accept=".jpeg,.jpg,.png,.svg">
+                                </div>
+                                <div id="addImageFileNames" class="mt-2"></div>
+                                <div class="d-flex justify-content-end">
+                                    <button type="submit" class="btn btn-primary">Add Model</button>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="modal fade" id="EditModal">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
+</div>
+<div class="modal fade" id="EditModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
 
-                <!-- Modal Header -->
-                <div class="modal-header">
-                    <h4 class="modal-title">Edit Model</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Model</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
 
-                <!-- Modal body -->
-                <div class="modal-body">
-                    <div class="col-md-12">
-                        <div class="">
-                            <div class="card-body">
-                                <form id="editModelForm" enctype="multipart/form-data" method="post" action="model.php">
-                                    <div class="mb-3">
-                                        <label for="modelID" class="form-label">Model ID</label>
-                                        <input type="text" class="form-control" id="modelID" readonly
-                                            data-bs-toggle="tooltip" title="Read Only" name="modelID" style='background-color:#f0f0f0'>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="editName" class="form-label">Model Name</label>
-                                        <input type="text" step="any" class="form-control" id="editName" name="editName"
-                                            required>
-                                    </div>
-                                    <div class="mb-3">
-                                        <div class="w-100 d-flex justify-content-between">
-                                            <label for="editDescription" class="form-label text-start">Description:</label>
-                                            <div class="mb-3 text-end">
-                                                <button type="button" class="btn btn-secondary btn-sm" id="generateEditDescriptionBtn">
-                                                    <span class="button-text">Generate Description with AI</span>
-                                                    <div class="spinner-border spinner-border-sm d-none" role="status">
-                                                        <span class="visually-hidden">Loading...</span>
-                                                    </div>
-                                                </button>
-                                            </div>
-                                        </div>
-                                        <div class="position-relative">
-                                            <input class="form-control" id="editDescription" name="editDescription" rows="1" required></input>
-                                            <div id="editLoadingOverlay" class="position-absolute w-100 h-100 d-none" 
-                                                 style="top: 0; left: 0; background: rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center;">
-                                                <div class="spinner-border text-primary" role="status">
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="col-md-12">
+                    <div class="">
+                        <div class="card-body">
+                            <form id="editModelForm" enctype="multipart/form-data" method="post" action="model.php">
+                                <div class="mb-3">
+                                    <label for="modelID" class="form-label">Model ID</label>
+                                    <input type="text" class="form-control" id="modelID" readonly
+                                           data-bs-toggle="tooltip" title="Read Only" name="modelID"
+                                           style='background-color:#f0f0f0'>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="editName" class="form-label">Model Name</label>
+                                    <input type="text" step="any" class="form-control" id="editName" name="editName"
+                                           required>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="w-100 d-flex justify-content-between">
+                                        <label for="editDescription" class="form-label text-start">Description:</label>
+                                        <div class="mb-3 text-end">
+                                            <button type="button" class="btn btn-secondary btn-sm"
+                                                    id="generateEditDescriptionBtn">
+                                                <span class="button-text">Generate Description with AI</span>
+                                                <div class="spinner-border spinner-border-sm d-none" role="status">
                                                     <span class="visually-hidden">Loading...</span>
                                                 </div>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="position-relative">
+                                        <input class="form-control" id="editDescription" name="editDescription" rows="1"
+                                               required></input>
+                                        <div id="editLoadingOverlay" class="position-absolute w-100 h-100 d-none"
+                                             style="top: 0; left: 0; background: rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center;">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="visually-hidden">Loading...</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="mb-3">
-                                        <label for="editModel" class="form-label">Model File (Optional - USDZ, GLTF, GLB, FBX, OBJ or DAE)</label>
-                                        <input type="file" class="form-control" id="editModel" name="editModel" accept=".usdz, .gltf, .glb, .fbx, .obj, .dae">
-                                        <small class="form-text text-muted">Leave empty to keep the existing model file</small>
-                                    </div>
-                                    <div id="editModelFileNames" class="mt-2"></div>
-                                    <div class="mb-3">
-                                        <label for="editPreview" class="form-label">Preview Image (Optional - JPEG, JPG, PNG or SVG)</label>
-                                        <input type="file" class="form-control" id="editPreview" name="editPreview" accept=".jpeg,.jpg,.png,.svg">
-                                        <small class="form-text text-muted">Leave empty to keep the existing preview image</small>
-                                    </div>
-                                    </div>
-                                    <div id="editImageFileNames" class="mt-2"></div>
-                                    <div class="d-flex justify-content-end">
-                                        <button type="submit" class="btn btn-primary">Save Changes</button>
-                                    </div>
-                                </form>
-                            </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="editModel" class="form-label">Model File (Optional - USDZ, GLTF, GLB,
+                                        FBX, OBJ or DAE)</label>
+                                    <input type="file" class="form-control" id="editModel" name="editModel"
+                                           accept=".usdz, .gltf, .glb, .fbx, .obj, .dae">
+                                    <small class="form-text text-muted">Leave empty to keep the existing model
+                                        file</small>
+                                </div>
+                                <div id="editModelFileNames" class="mt-2"></div>
+                                <div class="mb-3">
+                                    <label for="editPreview" class="form-label">Preview Image (Optional - JPEG, JPG, PNG
+                                        or SVG)</label>
+                                    <input type="file" class="form-control" id="editPreview" name="editPreview"
+                                           accept=".jpeg,.jpg,.png,.svg">
+                                    <small class="form-text text-muted">Leave empty to keep the existing preview
+                                        image</small>
+                                </div>
                         </div>
+                        <div id="editImageFileNames" class="mt-2"></div>
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
+</div>
 
-    <?php include 'components/footer.php'; ?>
+<?php include 'components/footer.php'; ?>
 
 
-    <script>
+<script>
     async function typewriterEffect(text, element) {
         element.value = '';
         const delay = 2;

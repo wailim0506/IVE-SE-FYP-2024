@@ -15,22 +15,23 @@
 /////////////////////////////////////////////////////////////////
 
 if (!defined('GETID3_INCLUDEPATH')) { // prevent path-exposing attacks that access modules directly on public webservers
-	exit;
+    exit;
 }
 
 class getid3_gpx extends getid3_handler
 {
-	/**
-	 * @return bool
-	 */
-	public function Analyze() {
-		$info = &$this->getid3->info;
+    /**
+     * @return bool
+     */
+    public function Analyze()
+    {
+        $info = &$this->getid3->info;
 
-		$info['fileformat'] = 'gpx';
+        $info['fileformat'] = 'gpx';
 
-		$this->error('gpx parsing not enabled in this version of getID3()');
-		return false;
+        $this->error('gpx parsing not enabled in this version of getID3()');
+        return false;
 
-	}
+    }
 
 }

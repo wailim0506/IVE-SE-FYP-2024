@@ -93,9 +93,9 @@ class modelAnchorController
     public function addModelAnchor($modelID, $latitude, $longitude, $altitude, $audioID, $hotSpotID)
     {
         $newId = $this->getNewId();
-        if($this->modelAnchorModel->addModelAnchor($newId, $modelID, $latitude, $longitude, $altitude, $audioID, $hotSpotID)){
+        if ($this->modelAnchorModel->addModelAnchor($newId, $modelID, $latitude, $longitude, $altitude, $audioID, $hotSpotID)) {
             echo "<script>window.location.href='modelAnchor.php?alert=addSuccess&id={$newId}';</script>";
-        }else{
+        } else {
             echo "<script>alert('Error adding model anchor')</script>";
         }
     }
@@ -105,5 +105,9 @@ class modelAnchorController
         return $this->modelAnchorModel->displayAnchorOnMap();
     }
 
+    public function displayModelOnMap()
+    {
+        return $this->modelAnchorModel->displayModelOnMap();
+    }
 
 }

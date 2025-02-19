@@ -1,6 +1,7 @@
 <?php
 
 namespace controllers;
+
 use models\modelAnchorModel;
 use models\audioModel;
 use models\modelModel;
@@ -11,6 +12,7 @@ require_once __DIR__ . '/../models/audioModel.php';
 require_once __DIR__ . '/../models/modelModel.php';
 require_once __DIR__ . '/../models/hotSpotModel.php';
 require_once __DIR__ . '/../databaseConnection.php';
+
 class editModelAnchorController
 {
     private $modelAnchorModel;
@@ -31,9 +33,9 @@ class editModelAnchorController
         return $this->modelAnchorModel->getAnchorByID($id);
     }
 
-    public function editModelAnchor($id,$modelID,$latitude,$longitude,$altitude,$audioID,$hotSpotID, $tilt, $roll, $scale)
+    public function editModelAnchor($id, $modelID, $latitude, $longitude, $altitude, $audioID, $hotSpotID, $tilt, $roll, $scale)
     {
-        if ($this->modelAnchorModel->editModelAnchor($id,$modelID,$latitude,$longitude,$altitude,$audioID,$hotSpotID, $tilt, $roll, $scale)) {
+        if ($this->modelAnchorModel->editModelAnchor($id, $modelID, $latitude, $longitude, $altitude, $audioID, $hotSpotID, $tilt, $roll, $scale)) {
             echo "<script>window.location.href='modelAnchor.php?alert=editSuccess&id={$id}';</script>";
         } else {
             echo "<script>alert('Error updating model anchor')</script>";
@@ -50,7 +52,7 @@ class editModelAnchorController
 
     public function populateAudioMenu($id)
     {
-        foreach($this->audioModel->getAllAudio() as $audioRow){
+        foreach ($this->audioModel->getAllAudio() as $audioRow) {
             $selected = $audioRow['AudioID'] == $id ? 'selected' : '';
             echo "<option value='{$audioRow['AudioID']}' {$selected}>{$audioRow['AudioID']} - {$audioRow['Title']}</option>";
         }

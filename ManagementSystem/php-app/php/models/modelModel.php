@@ -32,7 +32,7 @@ class modelModel
         return $row['total'];
     }
 
-    public function addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName,$description): bool
+    public function addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName, $description): bool
     {
         $uploads_dir = '../uploads/Model/Model';
         $file_name = "";
@@ -59,7 +59,7 @@ class modelModel
         $sql = "INSERT INTO model (ModelID, ModelName, ModelFileName, PreviewImgName, Description) VALUES (?,?,?,?,?)";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, 'sssss', $newID, $name, $file_name, $preview_name,$description);
+            mysqli_stmt_bind_param($stmt, 'sssss', $newID, $name, $file_name, $preview_name, $description);
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
@@ -170,36 +170,38 @@ class modelModel
         }
     }
 
-    public function updateModel($name,$file_name,$preview_name,$id,$description){
+    public function updateModel($name, $file_name, $preview_name, $id, $description)
+    {
         $sql = "UPDATE model SET ModelName = ?, ModelFileName = ?, PreviewImgName = ?, Description = ? WHERE ModelID = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
-        if ($stmt){
-            mysqli_stmt_bind_param($stmt, 'sssss', $name, $file_name, $preview_name,$description, $id);
-            if (mysqli_stmt_execute($stmt)){
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, 'sssss', $name, $file_name, $preview_name, $description, $id);
+            if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
-            }else{
+            } else {
                 mysqli_stmt_close($stmt);
                 return false;
             }
-        }else{
+        } else {
             return false;
         }
     }
 
-    public function getModelNameById($id){
+    public function getModelNameById($id)
+    {
         $modelSql = "SELECT ModelName FROM model WHERE ModelID = ?";
         $stmt = mysqli_prepare($this->conn, $modelSql);
-        if ($stmt){
+        if ($stmt) {
             mysqli_stmt_bind_param($stmt, 's', $id);
-            if (mysqli_stmt_execute($stmt)){
+            if (mysqli_stmt_execute($stmt)) {
                 $result = mysqli_stmt_get_result($stmt);
                 $row = mysqli_fetch_assoc($result);
                 return $row['ModelName'];
-            }else{
+            } else {
                 return false;
             }
-        }else{
+        } else {
             return false;
         }
     }

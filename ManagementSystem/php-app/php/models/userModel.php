@@ -17,10 +17,10 @@ class userModel
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
             mysqli_stmt_bind_param($stmt, 'ssss', $editUserName, $editUserEmail, $editJoinDate, $editUserID);
-            if (mysqli_stmt_execute($stmt)){
+            if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
-            }else{
+            } else {
                 mysqli_stmt_close($stmt);
                 return false;
             }
@@ -29,42 +29,46 @@ class userModel
             return false;
         }
     }
-    public function delUser($delUserID):bool{
+
+    public function delUser($delUserID): bool
+    {
         $sql = "UPDATE user SET status='deleted' WHERE UserID=?";
         $stmt = mysqli_prepare($this->conn, $sql);
 
-        if ($stmt){
+        if ($stmt) {
             mysqli_stmt_bind_param($stmt, 's', $delUserID);
-            if (mysqli_stmt_execute($stmt)){
+            if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
-            }else{
+            } else {
                 mysqli_stmt_close($stmt);
                 return false;
             }
-        }else{
+        } else {
             return false;
         }
     }
 
-    public function addUser($newUserID,$addUserName,$addUserEmail,$addUserPassword,$addJoinDate,$status):bool{
+    public function addUser($newUserID, $addUserName, $addUserEmail, $addUserPassword, $addJoinDate, $status): bool
+    {
         $sql = "INSERT INTO user (UserID, UserName, Email, Password, JoinDate, Status) VALUES (?,?,?,?,?,?)";
         $stmt = mysqli_prepare($this->conn, $sql);
-        if ($stmt){
+        if ($stmt) {
             mysqli_stmt_bind_param($stmt, 'ssssss', $newUserID, $addUserName, $addUserEmail, $addUserPassword, $addJoinDate, $status);
-            if (mysqli_stmt_execute($stmt)){
+            if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
-            }else{
+            } else {
                 mysqli_stmt_close($stmt);
                 return false;
             }
-        }else{
+        } else {
             return false;
         }
     }
 
-    public function countUser(){
+    public function countUser()
+    {
         $sql = "SELECT COUNT(UserID) AS total FROM user";
         $result = mysqli_query($this->conn, $sql);
         $row = mysqli_fetch_assoc($result);
@@ -75,11 +79,11 @@ class userModel
     {
         $sql = "SELECT * FROM user";
         if ($status != 'all') {
-            $sql = $sql." WHERE Status='$status'";
+            $sql = $sql . " WHERE Status='$status'";
         }
         $result = mysqli_query($this->conn, $sql);
         $users = [];
-        while ($row = mysqli_fetch_assoc($result)){
+        while ($row = mysqli_fetch_assoc($result)) {
             $users[] = $row;
         }
         return $users;

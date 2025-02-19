@@ -1,9 +1,11 @@
 <?php
 
 namespace models;
+
 use getID3;
 
 require_once '../vendor/james-heinrich/getid3/getid3/getid3.php';
+
 class audioModel
 {
     private $conn;
@@ -21,7 +23,8 @@ class audioModel
         return $row['total'];
     }
 
-    public function addAudio($newID, $tmp_name, $audiFileName, $audioTitle):bool{
+    public function addAudio($newID, $tmp_name, $audiFileName, $audioTitle): bool
+    {
         $uploads_dir = '../uploads/Audio';  //path is reference to audio.php
         $file_extension = pathinfo($audiFileName, PATHINFO_EXTENSION);
         $file_name = $newID . "_" . $audioTitle . "." . $file_extension;
@@ -48,19 +51,20 @@ class audioModel
                 if (mysqli_stmt_execute($stmt)) {
                     mysqli_stmt_close($stmt);
                     return true;
-                }else{
+                } else {
                     mysqli_stmt_close($stmt);
                     return false;
                 }
-            }else {
+            } else {
                 return false;
             }
-        }else{
+        } else {
             return false;
         }
     }
 
-    public function editAudioNew($id,$title,$tmp_name,$editAudioFileName):bool{
+    public function editAudioNew($id, $title, $tmp_name, $editAudioFileName): bool
+    {
         $sql = "SELECT FileName FROM audio WHERE AudioID = '$id'";
         $result = mysqli_query($this->conn, $sql);
         $row = mysqli_fetch_assoc($result);
@@ -103,12 +107,12 @@ class audioModel
             } else {
                 return false;
             }
-        }else{
+        } else {
             return false;
         }
     }
 
-    public function renameAudio($id,$title): bool
+    public function renameAudio($id, $title): bool
     {
         $sql = "SELECT FileName FROM audio WHERE AudioID = '$id'";
         $result = mysqli_query($this->conn, $sql);
@@ -179,7 +183,8 @@ class audioModel
         return $audio;
     }
 
-    public function getAudioNameById($id){
+    public function getAudioNameById($id)
+    {
         $audioSql = "SELECT Title FROM audio WHERE AudioID = ?";
         $stmt = mysqli_prepare($this->conn, $audioSql);
         if ($stmt) {

@@ -10,7 +10,7 @@ $audioController = new controllers\audioController($conn);
 if (isset($_POST['audioTitle']) && isset($_FILES['audioFile'])) {
     $newID = $audioController->getNewAudioID();
     $audioController->addAudio($newID, $_FILES['audioFile']['tmp_name'], $_FILES['audioFile']['name'], $_POST['audioTitle']);
-}else if (isset($_POST['editAudioID']) && isset($_POST['editAudioTitle'])) {
+} else if (isset($_POST['editAudioID']) && isset($_POST['editAudioTitle'])) {
     $id = $_POST['editAudioID'];
     $title = mysqli_real_escape_string($conn, $_POST['editAudioTitle']);
 
@@ -25,8 +25,7 @@ if (isset($_POST['audioTitle']) && isset($_FILES['audioFile'])) {
 else if (isset($_GET['del'])) {
     $id = $_GET['del'];
     $audioController->delAudio($id);
-}
-else if (isset($_GET['alert'])) {
+} else if (isset($_GET['alert'])) {
     $alert = $_GET['alert'];
     $id = $_GET['id'];
 

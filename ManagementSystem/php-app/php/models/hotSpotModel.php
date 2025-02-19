@@ -11,26 +11,27 @@ class hotSpotModel
         $this->conn = $conn;
     }
 
-    public function delHotSpot($id):bool{
+    public function delHotSpot($id): bool
+    {
         $sql = "UPDATE hot_spot SET Status='deleted' WHERE HotSpotID='$id'";
         $result = mysqli_query($this->conn, $sql);
-        if ($result){
+        if ($result) {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
 
-    public function editHotSpot($id,$name,$location): bool
+    public function editHotSpot($id, $name, $location): bool
     {
         $sql = "UPDATE hot_spot SET Name=?, Location=? WHERE HotSpotID=?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
             mysqli_stmt_bind_param($stmt, 'sss', $name, $location, $id);
-            if (mysqli_stmt_execute($stmt)){
+            if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
-            }else{
+            } else {
                 mysqli_stmt_close($stmt);
                 return false;
             }
@@ -48,7 +49,7 @@ class hotSpotModel
         return $row['total'];
     }
 
-    public function addHotSpot($newID,$imageName,$tmp_name,$addImageName,$name,$location,$description)
+    public function addHotSpot($newID, $imageName, $tmp_name, $addImageName, $name, $location, $description)
     {
         $uploads_dir = '../uploads/HotSpot';
         $file_name = "";
@@ -93,8 +94,8 @@ class hotSpotModel
     public function getHotSpot($id): array
     {
         $sql = "SELECT * FROM hot_spot WHERE status='active'";
-        if ($id != ""){
-            $sql = $sql." AND HotSpotID='$id'";
+        if ($id != "") {
+            $sql = $sql . " AND HotSpotID='$id'";
         }
         $result = mysqli_query($this->conn, $sql);
         $hotSpots = [];
@@ -104,16 +105,16 @@ class hotSpotModel
         return $hotSpots;
     }
 
-    public function updateDesc($id,$desc)
+    public function updateDesc($id, $desc)
     {
         $sql = "UPDATE hot_spot SET Description = ? WHERE HotSpotId = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
             mysqli_stmt_bind_param($stmt, 'ss', $desc, $id);
-            if (mysqli_stmt_execute($stmt)){
+            if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
-            }else{
+            } else {
                 mysqli_stmt_close($stmt);
                 return false;
             }
@@ -123,16 +124,16 @@ class hotSpotModel
         }
     }
 
-    public function setCoverImage($id,$cover)
+    public function setCoverImage($id, $cover)
     {
         $sql = "UPDATE hot_spot SET CoverImage = ? WHERE HotSpotId = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
             mysqli_stmt_bind_param($stmt, 'ss', $cover, $id);
-            if (mysqli_stmt_execute($stmt)){
+            if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
-            }else{
+            } else {
                 mysqli_stmt_close($stmt);
                 return false;
             }

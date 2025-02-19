@@ -5,8 +5,8 @@ include "controllers/editModelAnchorController.php";
 $editModelAnchorController = new controllers\editModelAnchorController($conn);
 ?>
 <?php
-if (isset($_POST['editRecordID']) && isset($_POST['editArContent']) && isset($_POST['editLatitude']) 
-    && isset($_POST['editLongitude']) && isset($_POST['editAltitude']) && isset($_POST['editAudio']) 
+if (isset($_POST['editRecordID']) && isset($_POST['editArContent']) && isset($_POST['editLatitude'])
+    && isset($_POST['editLongitude']) && isset($_POST['editAltitude']) && isset($_POST['editAudio'])
     && isset($_POST['editHotSpot']) && isset($_POST['editTilt']) && isset($_POST['editRoll']) && isset($_POST['editScale'])) {
     $recordID = $_POST['editRecordID'];
     $modelID = $_POST['editArContent'];
@@ -64,21 +64,25 @@ if (isset($_GET['id'])) {
             </div>
 
             <div id="editMapContainer"></div>
-            
+
             <div class="model-controls">
                 <div class="control-group">
                     <span class="control-label">Position</span>
                     <div class="control-buttons">
-                        <button type="button" class="control-btn" data-control="move-north" data-bs-toggle="tooltip" title="Move North">
+                        <button type="button" class="control-btn" data-control="move-north" data-bs-toggle="tooltip"
+                                title="Move North">
                             <i class="material-icons">arrow_upward</i>
                         </button>
-                        <button type="button" class="control-btn" data-control="move-west" data-bs-toggle="tooltip" title="Move West">
+                        <button type="button" class="control-btn" data-control="move-west" data-bs-toggle="tooltip"
+                                title="Move West">
                             <i class="material-icons">arrow_back</i>
                         </button>
-                        <button type="button" class="control-btn" data-control="move-east" data-bs-toggle="tooltip" title="Move East">
+                        <button type="button" class="control-btn" data-control="move-east" data-bs-toggle="tooltip"
+                                title="Move East">
                             <i class="material-icons">arrow_forward</i>
                         </button>
-                        <button type="button" class="control-btn" data-control="move-south" data-bs-toggle="tooltip" title="Move South">
+                        <button type="button" class="control-btn" data-control="move-south" data-bs-toggle="tooltip"
+                                title="Move South">
                             <i class="material-icons">arrow_downward</i>
                         </button>
                     </div>
@@ -89,10 +93,12 @@ if (isset($_GET['id'])) {
                 <div class="control-group">
                     <span class="control-label">Altitude</span>
                     <div class="control-buttons">
-                        <button type="button" class="control-btn" data-control="move-up" data-bs-toggle="tooltip" title="Move Up">
+                        <button type="button" class="control-btn" data-control="move-up" data-bs-toggle="tooltip"
+                                title="Move Up">
                             <i class="material-icons">keyboard_arrow_up</i>
                         </button>
-                        <button type="button" class="control-btn" data-control="move-down" data-bs-toggle="tooltip" title="Move Down">
+                        <button type="button" class="control-btn" data-control="move-down" data-bs-toggle="tooltip"
+                                title="Move Down">
                             <i class="material-icons">keyboard_arrow_down</i>
                         </button>
                     </div>
@@ -103,16 +109,20 @@ if (isset($_GET['id'])) {
                 <div class="control-group">
                     <span class="control-label">Rotation</span>
                     <div class="control-buttons">
-                        <button type="button" class="control-btn" data-control="tilt-up" data-bs-toggle="tooltip" title="Tilt Up">
+                        <button type="button" class="control-btn" data-control="tilt-up" data-bs-toggle="tooltip"
+                                title="Tilt Up">
                             <i class="material-icons">rotate_left</i>
                         </button>
-                        <button type="button" class="control-btn" data-control="tilt-down" data-bs-toggle="tooltip" title="Tilt Down">
+                        <button type="button" class="control-btn" data-control="tilt-down" data-bs-toggle="tooltip"
+                                title="Tilt Down">
                             <i class="material-icons">rotate_right</i>
                         </button>
-                        <button type="button" class="control-btn" data-control="roll-left" data-bs-toggle="tooltip" title="Roll Left">
+                        <button type="button" class="control-btn" data-control="roll-left" data-bs-toggle="tooltip"
+                                title="Roll Left">
                             <i class="material-icons">trending_up</i>
                         </button>
-                        <button type="button" class="control-btn" data-control="roll-right" data-bs-toggle="tooltip" title="Roll Right">
+                        <button type="button" class="control-btn" data-control="roll-right" data-bs-toggle="tooltip"
+                                title="Roll Right">
                             <i class="material-icons">trending_down</i>
                         </button>
                     </div>
@@ -123,10 +133,12 @@ if (isset($_GET['id'])) {
                 <div class="control-group">
                     <span class="control-label">Scale</span>
                     <div class="control-buttons">
-                        <button type="button" class="control-btn" data-control="scale-down" data-bs-toggle="tooltip" title="Scale Down">
+                        <button type="button" class="control-btn" data-control="scale-down" data-bs-toggle="tooltip"
+                                title="Scale Down">
                             <i class="material-icons">remove</i>
                         </button>
-                        <button type="button" class="control-btn" data-control="scale-up" data-bs-toggle="tooltip" title="Scale Up">
+                        <button type="button" class="control-btn" data-control="scale-up" data-bs-toggle="tooltip"
+                                title="Scale Up">
                             <i class="material-icons">add</i>
                         </button>
                     </div>
@@ -137,7 +149,8 @@ if (isset($_GET['id'])) {
                 <div class="control-group">
                     <span class="control-label">Actions</span>
                     <div class="control-buttons">
-                        <button type="button" class="control-btn control-btn-revert" data-control="revert" data-bs-toggle="tooltip" title="Revert Changes">
+                        <button type="button" class="control-btn control-btn-revert" data-control="revert"
+                                data-bs-toggle="tooltip" title="Revert Changes">
                             <i class="material-icons">restart_alt</i>
                         </button>
                     </div>
@@ -165,7 +178,8 @@ if (isset($_GET['id'])) {
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label for="editRecordID" class="form-label">Model's Anchor ID</label>
-                        <input type="text" class="form-control" id="editRecordID" readonly style='background-color:#f0f0f0'
+                        <input type="text" class="form-control" id="editRecordID" readonly
+                               style='background-color:#f0f0f0'
                                data-bs-toggle="tooltip" title="Read Only" name="editRecordID"
                                value="<?php echo $row['ModelAnchorID']; ?>">
                     </div>
@@ -208,21 +222,23 @@ if (isset($_GET['id'])) {
                     <div class="col-md-6 mb-3">
                         <label for="editTilt" class="form-label">Model Tilt (0-360°)</label>
                         <input type="number" class="form-control" id="editTilt" name="editTilt"
-                               required value="<?php echo $row['Tilt']?>" min="0" max="360">
+                               required value="<?php echo $row['Tilt'] ?>" min="0" max="360">
                     </div>
                     <div class="col-md-6 mb-3">
                         <label for="editRoll" class="form-label">Model Roll (0-360°)</label>
                         <input type="number" class="form-control" id="editRoll" name="editRoll"
-                               required value="<?php echo $row['Roll']?>" min="0" max="360">
+                               required value="<?php echo $row['Roll'] ?>" min="0" max="360">
                     </div>
                     <div class="col-md-6 mb-3">
                         <label for="editScale" class="form-label">Model Scale (1-100)</label>
                         <input type="number" class="form-control" id="editScale" name="editScale"
-                               required value="<?php echo $row['Scale']?>" min="1" max="100">
+                               required value="<?php echo $row['Scale'] ?>" min="1" max="100">
                     </div>
                 </div>
                 <div class="d-flex justify-content-end gap-2 mt-3">
-                    <button type="button" class="btn btn-outline-secondary" onclick="window.location.href='modelAnchor.php'">Cancel</button>
+                    <button type="button" class="btn btn-outline-secondary"
+                            onclick="window.location.href='modelAnchor.php'">Cancel
+                    </button>
                     <button type="submit" class="btn btn-primary">Save Changes</button>
                 </div>
                 <a id='ddd' href='#'>Change Model</a>
@@ -263,7 +279,7 @@ if (isset($_GET['id'])) {
     let currentMarker;
     let currentModel; // Add this line to store model reference
 
-    async function initEdit3DMap(lat, lng, alt, tilt, roll, scale,name) {
+    async function initEdit3DMap(lat, lng, alt, tilt, roll, scale, name) {
         const {Map3DElement, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
         const {PinElement} = await google.maps.importLibrary("marker");
 
@@ -348,7 +364,7 @@ if (isset($_GET['id'])) {
 
     function updateModeFile(file) {
         if (currentModel) {
-            currentModel.src = '../uploads/Model/Model/'+file;
+            currentModel.src = '../uploads/Model/Model/' + file;
         }
     }
 
@@ -365,7 +381,7 @@ if (isset($_GET['id'])) {
         originalScale = parseFloat("<?php echo $row['Scale']; ?>");
         originalModel = "<?php echo $row['ModelFileName']; ?>";
         console.log(`Original Model: ${originalModel}`);
-        initEdit3DMap(originalLat, originalLng, originalAlt, originalTilt, originalRoll, originalScale,originalModel);
+        initEdit3DMap(originalLat, originalLng, originalAlt, originalTilt, originalRoll, originalScale, originalModel);
     });
 
     $('#editLatitude, #editLongitude, #editAltitude').on('input', function () {
@@ -379,19 +395,19 @@ if (isset($_GET['id'])) {
     });
 
     // Add event listeners for tilt and roll inputs
-    $('#editTilt, #editRoll').on('input', function() {
+    $('#editTilt, #editRoll').on('input', function () {
         const tilt = parseInt($('#editTilt').val()) || 270;
         const roll = parseInt($('#editRoll').val()) || 90;
         updateModelOrientation(tilt, roll);
     });
 
     // Add event listener for scale input
-    $('#editScale').on('input', function() {
+    $('#editScale').on('input', function () {
         const scale = parseInt($(this).val()) || 10;
         updateModelScale(scale);
     });
 
-    $('#editArContent').on('change', function() {
+    $('#editArContent').on('change', function () {
         const selectedOption = $(this).find('option:selected');
         const filename = selectedOption.data('filename');
         console.log(`Selected Model: ${filename}`);
@@ -404,12 +420,12 @@ if (isset($_GET['id'])) {
             const newLat = parseFloat(lat);
             const newLng = parseFloat(lng);
             const newAlt = parseFloat(alt);
-            
+
             if (!isNaN(newLat) && !isNaN(newLng) && !isNaN(newAlt)) {
                 currentModel.position = {lat: newLat, lng: newLng, altitude: newAlt};
                 currentMarker.position = {lat: newLat, lng: newLng};
                 currentMap.center = {lat: newLat, lng: newLng, altitude: newAlt};
-                
+
                 // Update input fields
                 $('#editLatitude').val(newLat.toFixed(6));
                 $('#editLongitude').val(newLng.toFixed(6));
@@ -419,13 +435,13 @@ if (isset($_GET['id'])) {
     }
 
     // Add after your existing document.ready function
-    $(document).ready(function() {
+    $(document).ready(function () {
         const MOVE_STEP = 0.00001; // Adjust step size for movement
         const ALT_STEP = 1; // meters
         const ROTATION_STEP = 1; // degrees
         const SCALE_STEP = 1;
 
-        $('.control-btn').on('click', function() {
+        $('.control-btn').on('click', function () {
             const control = $(this).data('control');
             const lat = parseFloat($('#editLatitude').val());
             const lng = parseFloat($('#editLongitude').val());
@@ -434,7 +450,7 @@ if (isset($_GET['id'])) {
             const roll = parseInt($('#editRoll').val());
             const scale = parseInt($('#editScale').val());
 
-            switch(control) {
+            switch (control) {
                 case 'move-north':
                     updateModelPosition(lat + MOVE_STEP, lng, alt);
                     break;

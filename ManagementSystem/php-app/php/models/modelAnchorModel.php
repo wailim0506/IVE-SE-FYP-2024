@@ -39,7 +39,7 @@ class modelAnchorModel
                 $models[] = $row;
             }
         }
-        echo "<script>console.log('".json_encode($models)."');</script>";
+        echo "<script>console.log('" . json_encode($models) . "');</script>";
         return $models;
     }
 
@@ -87,6 +87,19 @@ class modelAnchorModel
         return $models;
     }
 
+    public function displayModelOnMap()
+    {
+        $sql = "SELECT * FROM model_anchor x, model y WHERE x.Status = 'active' AND x.ModelID = y.ModelID";
+        $result = mysqli_query($this->conn, $sql);
+        $models = [];
+        if (mysqli_num_rows($result) > 0) {
+            while ($row = mysqli_fetch_assoc($result)) {
+                $models[] = $row;
+            }
+        }
+        return $models;
+    }
+
     public function getAnchorByID($id)
     {
         $sql = "SELECT * FROM model_anchor,model WHERE ModelAnchorID = ? AND model.ModelID = model_anchor.ModelID";
@@ -102,12 +115,12 @@ class modelAnchorModel
         }
     }
 
-    public function editModelAnchor($id,$modelID,$latitude,$longitude,$altitude,$audioID,$hotSpotID,$tilt, $roll, $scale)
+    public function editModelAnchor($id, $modelID, $latitude, $longitude, $altitude, $audioID, $hotSpotID, $tilt, $roll, $scale)
     {
         $sql = "UPDATE model_anchor SET ModelID = ?, Latitude = ?, Longitude = ?, Altitude = ?, AudioID = ?,HotSpotID = ?, Tilt = ?, Roll = ?, Scale = ? WHERE ModelAnchorID = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, 'ssssssssss', $modelID, $latitude, $longitude, $altitude, $audioID,$hotSpotID,$tilt,$roll,$scale, $id);
+            mysqli_stmt_bind_param($stmt, 'ssssssssss', $modelID, $latitude, $longitude, $altitude, $audioID, $hotSpotID, $tilt, $roll, $scale, $id);
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;

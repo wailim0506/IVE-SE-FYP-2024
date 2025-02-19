@@ -24,33 +24,36 @@ class audioController
 
     public function addAudio($newID, $tmp_name, $audioFileName, $audioTitle)
     {
-        if($this->audioModel->addAudio($newID, $tmp_name, $audioFileName, $audioTitle)){
+        if ($this->audioModel->addAudio($newID, $tmp_name, $audioFileName, $audioTitle)) {
             echo "<script>location.href='audio.php?alert=addSuccess&id={$newID}';</script>";
-        }else{
+        } else {
             echo "<script>alert('Error adding audio')</script>";
         }
     }
 
-    public function editAudioNew($id,$title,$tmp_name,$editAudioFileName){
-        if($this->audioModel->editAudioNew($id,$title,$tmp_name,$editAudioFileName)){
+    public function editAudioNew($id, $title, $tmp_name, $editAudioFileName)
+    {
+        if ($this->audioModel->editAudioNew($id, $title, $tmp_name, $editAudioFileName)) {
             echo "<script>location.href='audio.php?alert=editSuccess&id={$id}';</script>";
-        }else{
+        } else {
             echo "<script>alert('Error editing audio')</script>";
         }
     }
 
-    public function renameAudio($id,$title){
-        if($this->audioModel->renameAudio($id,$title)){
+    public function renameAudio($id, $title)
+    {
+        if ($this->audioModel->renameAudio($id, $title)) {
             echo "<script>location.href='audio.php?alert=editSuccess&id={$id}';</script>";
-        }else{
+        } else {
             echo "<script>alert('Failed to update audio!');</script>";
         }
     }
 
-    public function delAudio($id){
-        if($this->audioModel->delAudio($id)){
+    public function delAudio($id)
+    {
+        if ($this->audioModel->delAudio($id)) {
             echo "<script>location.href='audio.php?alert=delSuccess&id={$id}';</script>";
-        }else{
+        } else {
             echo "<script>alert('Failed to delete audio!');</script>";
         }
     }
@@ -58,7 +61,7 @@ class audioController
     public function displayAudio()
     {
         $audio = $this->audioModel->getAllAudio();
-        if (count($audio) > 0){
+        if (count($audio) > 0) {
             foreach ($audio as $row) {
                 $duration = gmdate("i:s", $row['Duration']);
                 $size = number_format($row['FileSize'] / (1024 * 1024), 2) . ' MB';

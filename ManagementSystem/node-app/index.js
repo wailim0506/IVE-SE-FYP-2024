@@ -22,15 +22,15 @@ const openai = new OpenAI({
 
 app.post('/api/chat', async (req, res) => {
     try {
-        const { messages, temperature = 1.5 } = req.body;
+        const {messages, temperature = 1.5} = req.body;
 
         if (!messages || !Array.isArray(messages)) {
-            return res.status(400).json({ error: 'Invalid messages format' });
+            return res.status(400).json({error: 'Invalid messages format'});
         }
 
         const completion = await openai.chat.completions.create({
             messages: [
-                { role: "system", content: "You are a helpful assistant." },
+                {role: "system", content: "You are a helpful assistant."},
                 ...messages
             ],
             model: "deepseek-chat",
