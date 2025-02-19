@@ -17,9 +17,10 @@ $modelController = new modelController($conn);
             $_FILES['addPreview']['tmp_name'],
             $_FILES['addPreview']['name']
         );
-    }else if(isset($_POST['modelID']) && isset($_POST['editName'])){
+    }else if(isset($_POST['modelID']) && isset($_POST['editName']) && isset($_POST['editDescription'])){
         $id = $_POST['modelID'];
         $name = $_POST['editName'];
+        $description = $_POST['editDescription'];
         $current_model = $modelController->getModelFileNameById($id);
         $current_preview = $modelController->getPreviewImgNameById($id);
 
@@ -90,7 +91,7 @@ $modelController = new modelController($conn);
             }
         }
 
-        $modelController->updateModel($name, $file_name, $preview_name, $id);
+        $modelController->updateModel($name, $file_name, $preview_name, $id, $description);
     }else if(isset($_GET['del'])){
         $id = $_GET['del'];
         $modelController->delModel($id);
@@ -160,10 +161,11 @@ $modelController = new modelController($conn);
                                 <table class="table">
                                     <thead>
                                         <tr>
-                                            <th class="text-center" style="width: 15%">Model ID</th>
+                                            <th class="text-center" style="width: 10%">Model ID</th>
                                             <th class="text-center" style="width: 20%">Model Name</th>
-                                            <th class="text-center" style="width: 25%">Preview</th>
-                                            <th class="text-center" style="width: 40%">Actions</th>
+                                            <th class="text-center" style="width: 20%">Preview</th>
+                                            <th class="text-center" style="width: 20%">Description</th>
+                                            <th class="text-center" style="width: 30%">Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody id="modelList">
@@ -200,6 +202,28 @@ $modelController = new modelController($conn);
                                         <label for="addName" class="form-label">Model Name</label>
                                         <input type="text" step="any" class="form-control" id="addName" name="addName"
                                             required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="w-100 d-flex justify-content-between">
+                                            <label for="addDescription" class="form-label text-start">Description:</label>
+                                            <div class="mb-3 text-end">
+                                                <button type="button" class="btn btn-secondary btn-sm" id="generateAddDescriptionBtn">
+                                                    <span class="button-text">Generate Description with AI</span>
+                                                    <div class="spinner-border spinner-border-sm d-none" role="status">
+                                                        <span class="visually-hidden">Loading...</span>
+                                                    </div>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="position-relative">
+                                            <input class="form-control" id="addDescription" name="addDescription" rows="1" required></input>
+                                            <div id="addLoadingOverlay" class="position-absolute w-100 h-100 d-none" 
+                                                 style="top: 0; left: 0; background: rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center;">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="mb-3">
                                         <label for="addModel" class="form-label">Model File (USDZ, GLTF, GLB, FBX, OBJ or DAE)</label>
@@ -250,6 +274,28 @@ $modelController = new modelController($conn);
                                             required>
                                     </div>
                                     <div class="mb-3">
+                                        <div class="w-100 d-flex justify-content-between">
+                                            <label for="editDescription" class="form-label text-start">Description:</label>
+                                            <div class="mb-3 text-end">
+                                                <button type="button" class="btn btn-secondary btn-sm" id="generateEditDescriptionBtn">
+                                                    <span class="button-text">Generate Description with AI</span>
+                                                    <div class="spinner-border spinner-border-sm d-none" role="status">
+                                                        <span class="visually-hidden">Loading...</span>
+                                                    </div>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="position-relative">
+                                            <input class="form-control" id="editDescription" name="editDescription" rows="1" required></input>
+                                            <div id="editLoadingOverlay" class="position-absolute w-100 h-100 d-none" 
+                                                 style="top: 0; left: 0; background: rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center;">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
                                         <label for="editModel" class="form-label">Model File (Optional - USDZ, GLTF, GLB, FBX, OBJ or DAE)</label>
                                         <input type="file" class="form-control" id="editModel" name="editModel" accept=".usdz, .gltf, .glb, .fbx, .obj, .dae">
                                         <small class="form-text text-muted">Leave empty to keep the existing model file</small>
@@ -277,7 +323,172 @@ $modelController = new modelController($conn);
     <?php include 'components/footer.php'; ?>
 
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-</body>
+    <script>
+    async function typewriterEffect(text, element) {
+        element.value = '';
+        const delay = 2;
+        let buffer = '';
+        const chunkSize = 5;
 
+        for (let i = 0; i < text.length; i += chunkSize) {
+            buffer = text.slice(i, i + chunkSize);
+            element.value += buffer;
+            element.scrollTop = element.scrollHeight;
+            await new Promise(resolve => setTimeout(resolve, delay));
+        }
+    }
+
+    document.getElementById('generateAddDescriptionBtn').onclick = async function () {
+        const descriptionTextarea = document.getElementById('addDescription');
+        const generateButton = document.getElementById('generateAddDescriptionBtn');
+        const buttonText = generateButton.querySelector('.button-text');
+        const spinner = generateButton.querySelector('.spinner-border');
+        const loadingOverlay = document.getElementById('addLoadingOverlay');
+        const modelName = document.getElementById('addName').value;
+
+        if (!modelName) {
+            alert('Please enter a model name first.');
+            return;
+        }
+
+        generateButton.disabled = true;
+        buttonText.textContent = 'Generating...';
+        spinner.classList.remove('d-none');
+        descriptionTextarea.disabled = true;
+        loadingOverlay.classList.remove('d-none');
+
+        const api1Url = 'http://localhost:3000/api/chat';
+        const api2Url = 'ai.php';
+
+        const commonMessage = `Write a description for a 3D model of ${modelName} in 5 - 10 words, no need quotation mark, just word, use simple word that is easy to understand`;
+
+        const api1Payload = {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                messages: [
+                    {role: 'user', content: commonMessage}
+                ],
+                temperature: 1.3
+            })
+        };
+
+        const api2Payload = {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                message: commonMessage
+            })
+        };
+
+        try {
+            const response1 = await fetch(api1Url, api1Payload);
+            if (!response1.ok) {
+                throw new Error(await response1.text());
+            }
+            const data = await response1.json();
+            await typewriterEffect(data.response, descriptionTextarea);
+            console.log("Deepseek is used");
+            console.log(`Temperature: 1.3`);
+        } catch (error) {
+            console.error('API 1 Generation error:', error);
+            console.log('Attempting API 2...');
+            try {
+                const response2 = await fetch(api2Url, api2Payload);
+                if (!response2.ok) {
+                    throw new Error(await response2.text());
+                }
+                const data = await response2.json();
+                await typewriterEffect(data.response, descriptionTextarea);
+                console.log("GPT4 is used");
+            } catch (error) {
+                console.error('API 2 Generation error:', error);
+                alert('Failed to generate description using either API. Please try again.');
+            }
+        } finally {
+            generateButton.disabled = false;
+            buttonText.textContent = 'Generate Description with AI';
+            spinner.classList.add('d-none');
+            loadingOverlay.classList.add('d-none');
+            descriptionTextarea.disabled = false;
+        }
+    };
+
+    document.getElementById('generateEditDescriptionBtn').onclick = async function () {
+        const descriptionTextarea = document.getElementById('editDescription');
+        const generateButton = document.getElementById('generateEditDescriptionBtn');
+        const buttonText = generateButton.querySelector('.button-text');
+        const spinner = generateButton.querySelector('.spinner-border');
+        const loadingOverlay = document.getElementById('editLoadingOverlay');
+        const modelName = document.getElementById('editName').value;
+
+        if (!modelName) {
+            alert('Please enter a model name first.');
+            return;
+        }
+
+        generateButton.disabled = true;
+        buttonText.textContent = 'Generating...';
+        spinner.classList.remove('d-none');
+        descriptionTextarea.disabled = true;
+        loadingOverlay.classList.remove('d-none');
+
+        const api1Url = 'http://localhost:3000/api/chat';
+        const api2Url = 'ai.php';
+
+        const commonMessage = `Write a description for a 3D model of ${modelName} in 5 - 10 words, no need quotation mark, just word, use simple word that is easy to understand`;
+
+        const api1Payload = {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                messages: [
+                    {role: 'user', content: commonMessage}
+                ],
+                temperature: 1.3
+            })
+        };
+
+        const api2Payload = {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                message: commonMessage
+            })
+        };
+
+        try {
+            const response1 = await fetch(api1Url, api1Payload);
+            if (!response1.ok) {
+                throw new Error(await response1.text());
+            }
+            const data = await response1.json();
+            await typewriterEffect(data.response, descriptionTextarea);
+            console.log("Deepseek is used");
+            console.log(`Temperature: 1.3`);
+        } catch (error) {
+            console.error('API 1 Generation error:', error);
+            console.log('Attempting API 2...');
+            try {
+                const response2 = await fetch(api2Url, api2Payload);
+                if (!response2.ok) {
+                    throw new Error(await response2.text());
+                }
+                const data = await response2.json();
+                await typewriterEffect(data.response, descriptionTextarea);
+                console.log("GPT4 is used");
+            } catch (error) {
+                console.error('API 2 Generation error:', error);
+                alert('Failed to generate description using either API. Please try again.');
+            }
+        } finally {
+            generateButton.disabled = false;
+            buttonText.textContent = 'Generate Description with AI';
+            spinner.classList.add('d-none');
+            loadingOverlay.classList.add('d-none');
+            descriptionTextarea.disabled = false;
+        }
+    };
+</script>
+</body>
 </html>

@@ -2,8 +2,10 @@ function openEditModal() {
     var row = $(this).closest('tr');
     var name = row.find('.name').text();
     var id = row.find('.id').text();
+    var description = row.find('.description').text();
     $('#editName').val(name);
     $('#modelID').val(id);
+    $('#editDescription').val(description);
 }
 
 $(document).ready(function () {

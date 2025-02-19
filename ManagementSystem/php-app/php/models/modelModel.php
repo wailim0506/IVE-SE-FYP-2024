@@ -170,11 +170,11 @@ class modelModel
         }
     }
 
-    public function updateModel($name,$file_name,$preview_name,$id){
-        $sql = "UPDATE model SET ModelName = ?, ModelFileName = ?, PreviewImgName = ? WHERE ModelID = ?";
+    public function updateModel($name,$file_name,$preview_name,$id,$description){
+        $sql = "UPDATE model SET ModelName = ?, ModelFileName = ?, PreviewImgName = ?, Description = ? WHERE ModelID = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt){
-            mysqli_stmt_bind_param($stmt, 'ssss', $name, $file_name, $preview_name, $id);
+            mysqli_stmt_bind_param($stmt, 'sssss', $name, $file_name, $preview_name,$description, $id);
             if (mysqli_stmt_execute($stmt)){
                 mysqli_stmt_close($stmt);
                 return true;
