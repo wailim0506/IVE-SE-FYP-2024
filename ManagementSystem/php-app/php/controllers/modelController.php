@@ -54,10 +54,10 @@ class modelController
         return "M" . str_pad($newID, 5, "0", STR_PAD_LEFT);
     }
 
-    public function addModel($name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName)
+    public function addModel($name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName, $description)
     {
         $newID = $this->getNewID();
-        if ($this->modelModel->addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName)) {
+        if ($this->modelModel->addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName,$description)) {
             echo "<script>console.log('Model added successfully!');</script>";
             echo "<script>location.href='model.php?alert=addSuccess&id={$newID}';</script>";
         } else {

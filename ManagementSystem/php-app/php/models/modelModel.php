@@ -32,7 +32,7 @@ class modelModel
         return $row['total'];
     }
 
-    public function addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName): bool
+    public function addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName,$description): bool
     {
         $uploads_dir = '../uploads/Model/Model';
         $file_name = "";
@@ -56,10 +56,10 @@ class modelModel
             echo "<script>console.log('Error: " . print_r($_FILES['addImage']['error'], true) . "');</script>";
         }
 
-        $sql = "INSERT INTO model (ModelID, ModelName, ModelFileName, PreviewImgName) VALUES (?,?,?,?)";
+        $sql = "INSERT INTO model (ModelID, ModelName, ModelFileName, PreviewImgName, Description) VALUES (?,?,?,?,?)";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, 'ssss', $newID, $name, $file_name, $preview_name);
+            mysqli_stmt_bind_param($stmt, 'sssss', $newID, $name, $file_name, $preview_name,$description);
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;

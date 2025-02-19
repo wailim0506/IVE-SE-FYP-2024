@@ -9,13 +9,14 @@ $modelController = new modelController($conn);
 ?>
 
 <?php 
-    if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['addPreview'])) {
+    if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['addPreview']) && isset($_POST['addDescription'])) {
         $modelController->addModel(
             $_POST['addName'],
             $_FILES['addModel']['tmp_name'][0],
             $_FILES['addModel']['name'][0],
             $_FILES['addPreview']['tmp_name'],
-            $_FILES['addPreview']['name']
+            $_FILES['addPreview']['name'],
+            $_POST['addDescription']
         );
     }else if(isset($_POST['modelID']) && isset($_POST['editName']) && isset($_POST['editDescription'])){
         $id = $_POST['modelID'];

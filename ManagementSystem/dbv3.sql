@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: db:3306
--- Generation Time: Feb 19, 2025 at 09:35 AM
+-- Generation Time: Feb 19, 2025 at 10:01 AM
 -- Server version: 9.1.0
 -- PHP Version: 8.2.8
 
@@ -119,7 +119,8 @@ INSERT INTO `model` (`ModelID`, `ModelName`, `ModelFileName`, `PreviewImgName`, 
 ('M00003', 'test001', 'M00003_test001.glb', 'M00003_test001.png', 'This is testing', 'deleted'),
 ('M00004', 'Jumbo Kingdom(Night)', 'jumbo_ship_night.glb', 'JumboFloatingRestaurant.jpg', 'Rediscover the Jumbo Kingdom at night !', 'active'),
 ('M00005', 'Jumbo Kingdom(Day)', 'jumbo_ship_day.glb', 'JumboFloatingRestaurant.jpg', 'Jumbo Kingdom in daytimes.', 'active'),
-('M00006', 'Star Ferry', 'M00006_Star Ferry.glb', 'M00006_Star Ferry.png', 'Iconic green and white ferry with double decks.', 'active');
+('M00006', 'Star Ferry', 'M00006_Star Ferry.glb', 'M00006_Star Ferry.png', 'Iconic green and white ferry with double decks.', 'active'),
+('M00007', 'Neon Sign', 'M00007_Neon Sign.glb', 'M00007_Neon Sign.png', 'Colorful glowing 3D neon sign design.', 'active');
 
 -- --------------------------------------------------------
 
@@ -149,13 +150,13 @@ INSERT INTO `model_anchor` (`ModelAnchorID`, `ModelID`, `HotSpotID`, `AudioID`, 
 ('MA00001', 'M00001', 'H00001', 'A00002', 'active', '22.313910', '114.045267', '96.0', '270', '90', '11'),
 ('MA00002', 'M00006', 'H00003', 'A00001', 'active', '22.288080', '114.172848', '87.2', '270', '90', '11'),
 ('MA00003', 'M00002', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17', '270', '90', '10'),
-('MA00004', 'M00002', 'H00002', 'A00002', 'active', '22.271118', '114.150032', '423.4', '270', '90', '10'),
+('MA00004', 'M00007', 'H00002', 'A00002', 'active', '22.306418', '114.171570', '37.3', '255', '355', '5'),
 ('MA00005', 'M00002', 'H00001', 'A00001', 'active', '22.309168', '114.050990', '1.6', '270', '90', '10'),
 ('MA00006', 'M00002', 'H00001', 'A00002', 'active', '22.3129715', '114.0387016', '17', '270', '90', '10'),
 ('MA00007', 'M00002', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17', '270', '90', '10'),
 ('MA00008', 'M00002', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17', '270', '90', '10'),
-('MA00009', 'M00004', 'H00007', 'A00001', 'active', '22.3129715', '114.1591441', '17', '270', '90', '10'),
-('MA00010', 'M00005', 'H00007', 'A00002', 'active', '22.2434774', '114.1591441', '17', '270', '90', '10');
+('MA00009', 'M00004', 'H00007', 'A00001', 'active', '22.313001', '114.159164', '18.0', '270', '2', '100'),
+('MA00010', 'M00005', 'H00007', 'A00002', 'active', '22.243367', '114.160054', '20.0', '270', '203', '100');
 
 -- --------------------------------------------------------
 

@@ -420,9 +420,9 @@ if (isset($_GET['id'])) {
 
     // Add after your existing document.ready function
     $(document).ready(function() {
-        const MOVE_STEP = 0.0003; // Adjust step size for movement
-        const ALT_STEP = 4; // meters
-        const ROTATION_STEP = 5; // degrees
+        const MOVE_STEP = 0.00001; // Adjust step size for movement
+        const ALT_STEP = 1; // meters
+        const ROTATION_STEP = 1; // degrees
         const SCALE_STEP = 1;
 
         $('.control-btn').on('click', function() {
