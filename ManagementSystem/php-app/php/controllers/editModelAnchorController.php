@@ -31,9 +31,9 @@ class editModelAnchorController
         return $this->modelAnchorModel->getAnchorByID($id);
     }
 
-    public function editModelAnchor($id,$modelID,$latitude,$longitude,$altitude,$audioID,$hotSpotID)
+    public function editModelAnchor($id,$modelID,$latitude,$longitude,$altitude,$audioID,$hotSpotID, $tilt, $roll, $scale)
     {
-        if ($this->modelAnchorModel->editModelAnchor($id,$modelID,$latitude,$longitude,$altitude,$audioID,$hotSpotID)) {
+        if ($this->modelAnchorModel->editModelAnchor($id,$modelID,$latitude,$longitude,$altitude,$audioID,$hotSpotID, $tilt, $roll, $scale)) {
             echo "<script>window.location.href='modelAnchor.php?alert=editSuccess&id={$id}';</script>";
         } else {
             echo "<script>alert('Error updating model anchor')</script>";

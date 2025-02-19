@@ -102,12 +102,12 @@ class modelAnchorModel
         }
     }
 
-    public function editModelAnchor($id,$modelID,$latitude,$longitude,$altitude,$audioID,$hotSpotID)
+    public function editModelAnchor($id,$modelID,$latitude,$longitude,$altitude,$audioID,$hotSpotID,$tilt, $roll, $scale)
     {
-        $sql = "UPDATE model_anchor SET ModelID = ?, Latitude = ?, Longitude = ?, Altitude = ?, AudioID = ?,HotSpotID = ? WHERE ModelAnchorID = ?";
+        $sql = "UPDATE model_anchor SET ModelID = ?, Latitude = ?, Longitude = ?, Altitude = ?, AudioID = ?,HotSpotID = ?, Tilt = ?, Roll = ?, Scale = ? WHERE ModelAnchorID = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, 'sssssss', $modelID, $latitude, $longitude, $altitude, $audioID,$hotSpotID, $id);
+            mysqli_stmt_bind_param($stmt, 'ssssssssss', $modelID, $latitude, $longitude, $altitude, $audioID,$hotSpotID,$tilt,$roll,$scale, $id);
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;

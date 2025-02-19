@@ -5,7 +5,9 @@ include "controllers/editModelAnchorController.php";
 $editModelAnchorController = new controllers\editModelAnchorController($conn);
 ?>
 <?php
-if (isset($_POST['editRecordID']) && isset($_POST['editArContent']) && isset($_POST['editLatitude']) && isset($_POST['editLongitude']) && isset($_POST['editAltitude']) && isset($_POST['editAudio']) && isset($_POST['editHotSpot'])) {
+if (isset($_POST['editRecordID']) && isset($_POST['editArContent']) && isset($_POST['editLatitude']) 
+    && isset($_POST['editLongitude']) && isset($_POST['editAltitude']) && isset($_POST['editAudio']) 
+    && isset($_POST['editHotSpot']) && isset($_POST['editTilt']) && isset($_POST['editRoll']) && isset($_POST['editScale'])) {
     $recordID = $_POST['editRecordID'];
     $modelID = $_POST['editArContent'];
     $latitude = $_POST['editLatitude'];
@@ -13,7 +15,10 @@ if (isset($_POST['editRecordID']) && isset($_POST['editArContent']) && isset($_P
     $altitude = $_POST['editAltitude'];
     $audioID = $_POST['editAudio'];
     $hotSpotID = $_POST['editHotSpot'];
-    $editModelAnchorController->editModelAnchor($recordID, $modelID, $latitude, $longitude, $altitude, $audioID, $hotSpotID);
+    $tilt = $_POST['editTilt'];
+    $roll = $_POST['editRoll'];
+    $scale = $_POST['editScale'];
+    $editModelAnchorController->editModelAnchor($recordID, $modelID, $latitude, $longitude, $altitude, $audioID, $hotSpotID, $tilt, $roll, $scale);
 }
 
 if (isset($_GET['id'])) {
@@ -88,27 +93,21 @@ if (isset($_GET['id'])) {
                         <label for="editArContent" class="form-label">Select Model</label>
                         <select class="form-select" id="editArContent" required name="editArContent">
                             <option value="">Select Model</option>
-                            <?php
-                            $editModelAnchorController->populateModelMenu($row['ModelID']);
-                            ?>
+                            <?php $editModelAnchorController->populateModelMenu($row['ModelID']); ?>
                         </select>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label for="editHotSpot" class="form-label">Select Hot Spot</label>
                         <select class="form-select" id="editHotSpot" required name="editHotSpot">
                             <option value="">Select Hot Spot</option>
-                            <?php
-                            $editModelAnchorController->populateHotSpotMenu($row['HotSpotID']);
-                            ?>
+                            <?php $editModelAnchorController->populateHotSpotMenu($row['HotSpotID']); ?>
                         </select>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label for="editAudio" class="form-label">Select Audio</label>
                         <select class="form-select" id="editAudio" required name="editAudio">
                             <option value="">Select Audio</option>
-                            <?php
-                            $editModelAnchorController->populateAudioMenu($row['AudioID']);
-                            ?>
+                            <?php $editModelAnchorController->populateAudioMenu($row['AudioID']); ?>
                         </select>
                     </div>
                     <div class="col-md-6 mb-3">
@@ -126,8 +125,23 @@ if (isset($_GET['id'])) {
                         <input type="text" class="form-control" id="editAltitude" name="editAltitude"
                                required value="<?php echo $row['Altitude']; ?>">
                     </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="editTilt" class="form-label">Model Tilt (0-360°)</label>
+                        <input type="number" class="form-control" id="editTilt" name="editTilt"
+                               required value="<?php echo $row['Tilt']?>" min="0" max="360">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="editRoll" class="form-label">Model Roll (0-360°)</label>
+                        <input type="number" class="form-control" id="editRoll" name="editRoll"
+                               required value="<?php echo $row['Roll']?>" min="0" max="360">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="editScale" class="form-label">Model Scale (1-100)</label>
+                        <input type="number" class="form-control" id="editScale" name="editScale"
+                               required value="<?php echo $row['Scale']?>" min="1" max="100">
+                    </div>
                 </div>
-                <div class="d-flex justify-content-end gap-2">
+                <div class="d-flex justify-content-end gap-2 mt-3">
                     <button type="button" class="btn btn-outline-secondary" onclick="window.location.href='modelAnchor.php'">Cancel</button>
                     <button type="submit" class="btn btn-primary">Save Changes</button>
                 </div>
@@ -166,9 +180,10 @@ if (isset($_GET['id'])) {
 
     let currentMap;
     let currentMarker;
+    let currentModel; // Add this line to store model reference
 
-    async function initEdit3DMap(lat, lng, alt) {
-        const {Map3DElement, Marker3DElement} = await google.maps.importLibrary("maps3d");
+    async function initEdit3DMap(lat, lng, alt, tilt = 270, roll = 90, scale = 10) {
+        const {Map3DElement, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
         const {PinElement} = await google.maps.importLibrary("marker");
 
         // Only create new map if it doesn't exist
@@ -208,9 +223,21 @@ if (isset($_GET['id'])) {
                     document.getElementById('editAltitude').value = alt;
                 };
             });
+
+            // Store model reference
+            currentModel = new Model3DElement({
+                src: './AR/fly.glb',
+                position: {lat: lat, lng: lng, altitude: alt},
+                altitudeMode: 'ABSOLUTE',
+                orientation: {tilt: tilt, roll: roll},
+                scale: scale,
+            });
+            currentMap.append(currentModel);
         } else {
             // Just update marker position and camera
             updateMarkerPosition(lat, lng, alt);
+            updateModelOrientation(tilt, roll);
+            updateModelScale(scale);
         }
     }
 
@@ -218,6 +245,23 @@ if (isset($_GET['id'])) {
         if (currentMarker && currentMap) {
             currentMarker.position = {lat: lat, lng: lng};
             currentMap.center = {lat: lat, lng: lng, altitude: alt};
+            // Update model position
+            if (currentModel) {
+                currentModel.position = {lat: lat, lng: lng, altitude: alt};
+            }
+        }
+    }
+
+    function updateModelOrientation(tilt, roll) {
+        if (currentModel) {
+            currentModel.orientation = {tilt: parseInt(tilt), roll: parseInt(roll)};
+        }
+    }
+
+    // Add new function to update model scale
+    function updateModelScale(scale) {
+        if (currentModel) {
+            currentModel.scale = parseInt(scale);
         }
     }
 
@@ -225,7 +269,10 @@ if (isset($_GET['id'])) {
         var latitude = parseFloat("<?php echo $row['Latitude']; ?>");
         var longitude = parseFloat("<?php echo $row['Longitude']; ?>");
         var altitude = parseFloat("<?php echo $row['Altitude']; ?>");
-        initEdit3DMap(latitude, longitude, altitude);
+        var tilt = 270; // You might want to store these in the database
+        var roll = 90;  // and retrieve them like the other values
+        var scale = 10;
+        initEdit3DMap(latitude, longitude, altitude, tilt, roll, scale);
     });
 
     $('#editLatitude, #editLongitude, #editAltitude').on('input', function () {
@@ -236,6 +283,19 @@ if (isset($_GET['id'])) {
         if (!isNaN(latitude) && !isNaN(longitude) && !isNaN(altitude)) {
             updateMarkerPosition(latitude, longitude, altitude);
         }
+    });
+
+    // Add event listeners for tilt and roll inputs
+    $('#editTilt, #editRoll').on('input', function() {
+        const tilt = parseInt($('#editTilt').val()) || 270;
+        const roll = parseInt($('#editRoll').val()) || 90;
+        updateModelOrientation(tilt, roll);
+    });
+
+    // Add event listener for scale input
+    $('#editScale').on('input', function() {
+        const scale = parseInt($(this).val()) || 10;
+        updateModelScale(scale);
     });
 </script>
 </body>

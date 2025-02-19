@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- 主機： db:3306
--- 產生時間： 2025 年 02 月 16 日 10:25
+-- 產生時間： 2025 年 02 月 19 日 06:36
 -- 伺服器版本： 9.1.0
 -- PHP 版本： 8.2.8
 
@@ -134,24 +134,27 @@ CREATE TABLE `model_anchor` (
   `Status` enum('active','deleted') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `Latitude` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
   `Longitude` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
-  `Altitude` varchar(50) COLLATE utf8mb4_general_ci NOT NULL
+  `Altitude` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `Tilt` varchar(10) COLLATE utf8mb4_general_ci NOT NULL,
+  `Roll` varchar(10) COLLATE utf8mb4_general_ci NOT NULL,
+  `Scale` varchar(10) COLLATE utf8mb4_general_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- 傾印資料表的資料 `model_anchor`
 --
 
-INSERT INTO `model_anchor` (`ModelAnchorID`, `ModelID`, `HotSpotID`, `AudioID`, `Status`, `Latitude`, `Longitude`, `Altitude`) VALUES
-('MA00001', 'M00001', 'H00001', 'A00002', 'active', '22.3129715', '114.0387016', '178'),
-('MA00002', 'M00001', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17'),
-('MA00003', 'M00002', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17'),
-('MA00004', 'M00002', 'H00002', 'A00002', 'active', '22.271118', '114.150032', '423.4'),
-('MA00005', 'M00002', 'H00001', 'A00001', 'active', '22.309168', '114.050990', '1.6'),
-('MA00006', 'M00002', 'H00001', 'A00002', 'active', '22.3129715', '114.0387016', '17'),
-('MA00007', 'M00002', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17'),
-('MA00008', 'M00002', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17'),
-('MA00009', 'M00004', 'H00007', 'A00001', 'active', '22.3129715', '114.1591441', '17'),
-('MA00010', 'M00005', 'H00007', 'A00002', 'active', '22.2434774', '114.1591441', '17');
+INSERT INTO `model_anchor` (`ModelAnchorID`, `ModelID`, `HotSpotID`, `AudioID`, `Status`, `Latitude`, `Longitude`, `Altitude`, `Tilt`, `Roll`, `Scale`) VALUES
+('MA00001', 'M00001', 'H00001', 'A00002', 'active', '22.314610', '114.053067', '0', '270', '90', '11'),
+('MA00002', 'M00001', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17', '270', '90', '10'),
+('MA00003', 'M00002', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17', '270', '90', '10'),
+('MA00004', 'M00002', 'H00002', 'A00002', 'active', '22.271118', '114.150032', '423.4', '270', '90', '10'),
+('MA00005', 'M00002', 'H00001', 'A00001', 'active', '22.309168', '114.050990', '1.6', '270', '90', '10'),
+('MA00006', 'M00002', 'H00001', 'A00002', 'active', '22.3129715', '114.0387016', '17', '270', '90', '10'),
+('MA00007', 'M00002', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17', '270', '90', '10'),
+('MA00008', 'M00002', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17', '270', '90', '10'),
+('MA00009', 'M00004', 'H00007', 'A00001', 'active', '22.3129715', '114.1591441', '17', '270', '90', '10'),
+('MA00010', 'M00005', 'H00007', 'A00002', 'active', '22.2434774', '114.1591441', '17', '270', '90', '10');
 
 -- --------------------------------------------------------
 
