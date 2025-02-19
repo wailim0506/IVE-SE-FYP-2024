@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- 主機： db:3306
--- 產生時間： 2025 年 02 月 19 日 06:36
--- 伺服器版本： 9.1.0
--- PHP 版本： 8.2.8
+-- Host: db:3306
+-- Generation Time: Feb 19, 2025 at 08:41 AM
+-- Server version: 9.1.0
+-- PHP Version: 8.2.8
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- 資料庫： `fyp2024`
+-- Database: `fyp2024`
 --
 CREATE DATABASE IF NOT EXISTS `fyp2024` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE `fyp2024`;
@@ -26,7 +26,7 @@ USE `fyp2024`;
 -- --------------------------------------------------------
 
 --
--- 資料表結構 `admin`
+-- Table structure for table `admin`
 --
 
 CREATE TABLE `admin` (
@@ -37,7 +37,7 @@ CREATE TABLE `admin` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- 傾印資料表的資料 `admin`
+-- Dumping data for table `admin`
 --
 
 INSERT INTO `admin` (`AdminID`, `UserName`, `Email`, `Password`) VALUES
@@ -46,7 +46,7 @@ INSERT INTO `admin` (`AdminID`, `UserName`, `Email`, `Password`) VALUES
 -- --------------------------------------------------------
 
 --
--- 資料表結構 `audio`
+-- Table structure for table `audio`
 --
 
 CREATE TABLE `audio` (
@@ -60,7 +60,7 @@ CREATE TABLE `audio` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- 傾印資料表的資料 `audio`
+-- Dumping data for table `audio`
 --
 
 INSERT INTO `audio` (`AudioID`, `Title`, `FileName`, `FileSize`, `Duration`, `UploadDate`, `description`) VALUES
@@ -70,7 +70,7 @@ INSERT INTO `audio` (`AudioID`, `Title`, `FileName`, `FileSize`, `Duration`, `Up
 -- --------------------------------------------------------
 
 --
--- 資料表結構 `hot_spot`
+-- Table structure for table `hot_spot`
 --
 
 CREATE TABLE `hot_spot` (
@@ -82,7 +82,7 @@ CREATE TABLE `hot_spot` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- 傾印資料表的資料 `hot_spot`
+-- Dumping data for table `hot_spot`
 --
 
 INSERT INTO `hot_spot` (`HotSpotID`, `Name`, `Description`, `CoverImage`, `Status`) VALUES
@@ -97,7 +97,7 @@ INSERT INTO `hot_spot` (`HotSpotID`, `Name`, `Description`, `CoverImage`, `Statu
 -- --------------------------------------------------------
 
 --
--- 資料表結構 `model`
+-- Table structure for table `model`
 --
 
 CREATE TABLE `model` (
@@ -110,20 +110,20 @@ CREATE TABLE `model` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- 傾印資料表的資料 `model`
+-- Dumping data for table `model`
 --
 
 INSERT INTO `model` (`ModelID`, `ModelName`, `ModelFileName`, `PreviewImgName`, `description`, `Status`) VALUES
-('M00001', 'Model 1', 'M00001_Model 1.gltf', 'M00001_Model 1.svg', 'This is model 1', 'active'),
-('M00002', 'Model 2', 'M00002_Model 2.gltf', 'M00002_Model 2.svg', 'This is model 2', 'active'),
-('M00003', 'test001', 'M00003_test001.glb', 'M00003_test001.png', 'This is testing', 'active'),
+('M00001', 'Balloon', 'M00001_Balloon.glb', 'M00001_Balloon.png', 'This is model 1', 'active'),
+('M00002', 'AeroBoat', 'M00002_AeroBoat.glb', 'M00002_AeroBoat.png', 'This is model 2', 'active'),
+('M00003', 'test001', 'M00003_test001.glb', 'M00003_test001.png', 'This is testing', 'deleted'),
 ('M00004', 'Jumbo Kingdom(Night)', 'jumbo_ship_night.glb', 'JumboFloatingRestaurant.jpg', 'Rediscover the Jumbo Kingdom at night !', 'active'),
 ('M00005', 'Jumbo Kingdom(Day)', 'jumbo_ship_day.glb', 'JumboFloatingRestaurant.jpg', 'Jumbo Kingdom in daytimes.', 'active');
 
 -- --------------------------------------------------------
 
 --
--- 資料表結構 `model_anchor`
+-- Table structure for table `model_anchor`
 --
 
 CREATE TABLE `model_anchor` (
@@ -141,12 +141,12 @@ CREATE TABLE `model_anchor` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- 傾印資料表的資料 `model_anchor`
+-- Dumping data for table `model_anchor`
 --
 
 INSERT INTO `model_anchor` (`ModelAnchorID`, `ModelID`, `HotSpotID`, `AudioID`, `Status`, `Latitude`, `Longitude`, `Altitude`, `Tilt`, `Roll`, `Scale`) VALUES
-('MA00001', 'M00001', 'H00001', 'A00002', 'active', '22.314610', '114.053067', '0', '270', '90', '11'),
-('MA00002', 'M00001', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17', '270', '90', '10'),
+('MA00001', 'M00002', 'H00001', 'A00002', 'active', '22.315110', '114.053067', '96.0', '270', '90', '11'),
+('MA00002', 'M00001', 'H00001', 'A00001', 'active', '22.312971', '114.039302', '181.0', '270', '90', '20'),
 ('MA00003', 'M00002', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17', '270', '90', '10'),
 ('MA00004', 'M00002', 'H00002', 'A00002', 'active', '22.271118', '114.150032', '423.4', '270', '90', '10'),
 ('MA00005', 'M00002', 'H00001', 'A00001', 'active', '22.309168', '114.050990', '1.6', '270', '90', '10'),
@@ -159,7 +159,7 @@ INSERT INTO `model_anchor` (`ModelAnchorID`, `ModelID`, `HotSpotID`, `AudioID`, 
 -- --------------------------------------------------------
 
 --
--- 資料表結構 `user`
+-- Table structure for table `user`
 --
 
 CREATE TABLE `user` (
@@ -172,7 +172,7 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- 傾印資料表的資料 `user`
+-- Dumping data for table `user`
 --
 
 INSERT INTO `user` (`UserID`, `UserName`, `Email`, `Password`, `JoinDate`, `Status`) VALUES
@@ -190,7 +190,7 @@ INSERT INTO `user` (`UserID`, `UserName`, `Email`, `Password`, `JoinDate`, `Stat
 -- --------------------------------------------------------
 
 --
--- 資料表結構 `user_visit_history`
+-- Table structure for table `user_visit_history`
 --
 
 CREATE TABLE `user_visit_history` (
@@ -202,7 +202,7 @@ CREATE TABLE `user_visit_history` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- 傾印資料表的資料 `user_visit_history`
+-- Dumping data for table `user_visit_history`
 --
 
 INSERT INTO `user_visit_history` (`RecordID`, `UserID`, `ModelAnchorID`, `VisitDate`, `VisitTime`) VALUES
@@ -220,35 +220,35 @@ INSERT INTO `user_visit_history` (`RecordID`, `UserID`, `ModelAnchorID`, `VisitD
 ('V00012', 'U00001', 'MA00004', '2025-01-23', '18:00');
 
 --
--- 已傾印資料表的索引
+-- Indexes for dumped tables
 --
 
 --
--- 資料表索引 `admin`
+-- Indexes for table `admin`
 --
 ALTER TABLE `admin`
   ADD PRIMARY KEY (`AdminID`);
 
 --
--- 資料表索引 `audio`
+-- Indexes for table `audio`
 --
 ALTER TABLE `audio`
   ADD PRIMARY KEY (`AudioID`);
 
 --
--- 資料表索引 `hot_spot`
+-- Indexes for table `hot_spot`
 --
 ALTER TABLE `hot_spot`
   ADD PRIMARY KEY (`HotSpotID`);
 
 --
--- 資料表索引 `model`
+-- Indexes for table `model`
 --
 ALTER TABLE `model`
   ADD PRIMARY KEY (`ModelID`);
 
 --
--- 資料表索引 `model_anchor`
+-- Indexes for table `model_anchor`
 --
 ALTER TABLE `model_anchor`
   ADD PRIMARY KEY (`ModelAnchorID`),
@@ -257,13 +257,13 @@ ALTER TABLE `model_anchor`
   ADD KEY `fk_audioID` (`AudioID`);
 
 --
--- 資料表索引 `user`
+-- Indexes for table `user`
 --
 ALTER TABLE `user`
   ADD PRIMARY KEY (`UserID`);
 
 --
--- 資料表索引 `user_visit_history`
+-- Indexes for table `user_visit_history`
 --
 ALTER TABLE `user_visit_history`
   ADD PRIMARY KEY (`RecordID`),
@@ -271,11 +271,11 @@ ALTER TABLE `user_visit_history`
   ADD KEY `ma_fk` (`ModelAnchorID`);
 
 --
--- 已傾印資料表的限制式
+-- Constraints for dumped tables
 --
 
 --
--- 資料表的限制式 `model_anchor`
+-- Constraints for table `model_anchor`
 --
 ALTER TABLE `model_anchor`
   ADD CONSTRAINT `fk_audioID` FOREIGN KEY (`AudioID`) REFERENCES `audio` (`AudioID`) ON DELETE RESTRICT ON UPDATE RESTRICT,
@@ -283,7 +283,7 @@ ALTER TABLE `model_anchor`
   ADD CONSTRAINT `fk_model` FOREIGN KEY (`ModelID`) REFERENCES `model` (`ModelID`);
 
 --
--- 資料表的限制式 `user_visit_history`
+-- Constraints for table `user_visit_history`
 --
 ALTER TABLE `user_visit_history`
   ADD CONSTRAINT `ma_fk` FOREIGN KEY (`ModelAnchorID`) REFERENCES `model_anchor` (`ModelAnchorID`),

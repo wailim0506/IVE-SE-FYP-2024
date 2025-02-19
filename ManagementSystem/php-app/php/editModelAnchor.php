@@ -64,6 +64,86 @@ if (isset($_GET['id'])) {
             </div>
 
             <div id="editMapContainer"></div>
+            
+            <div class="model-controls">
+                <div class="control-group">
+                    <span class="control-label">Position</span>
+                    <div class="control-buttons">
+                        <button type="button" class="control-btn" data-control="move-north" data-bs-toggle="tooltip" title="Move North">
+                            <i class="material-icons">arrow_upward</i>
+                        </button>
+                        <button type="button" class="control-btn" data-control="move-west" data-bs-toggle="tooltip" title="Move West">
+                            <i class="material-icons">arrow_back</i>
+                        </button>
+                        <button type="button" class="control-btn" data-control="move-east" data-bs-toggle="tooltip" title="Move East">
+                            <i class="material-icons">arrow_forward</i>
+                        </button>
+                        <button type="button" class="control-btn" data-control="move-south" data-bs-toggle="tooltip" title="Move South">
+                            <i class="material-icons">arrow_downward</i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-divider"></div>
+
+                <div class="control-group">
+                    <span class="control-label">Altitude</span>
+                    <div class="control-buttons">
+                        <button type="button" class="control-btn" data-control="move-up" data-bs-toggle="tooltip" title="Move Up">
+                            <i class="material-icons">keyboard_arrow_up</i>
+                        </button>
+                        <button type="button" class="control-btn" data-control="move-down" data-bs-toggle="tooltip" title="Move Down">
+                            <i class="material-icons">keyboard_arrow_down</i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-divider"></div>
+
+                <div class="control-group">
+                    <span class="control-label">Rotation</span>
+                    <div class="control-buttons">
+                        <button type="button" class="control-btn" data-control="tilt-up" data-bs-toggle="tooltip" title="Tilt Up">
+                            <i class="material-icons">rotate_left</i>
+                        </button>
+                        <button type="button" class="control-btn" data-control="tilt-down" data-bs-toggle="tooltip" title="Tilt Down">
+                            <i class="material-icons">rotate_right</i>
+                        </button>
+                        <button type="button" class="control-btn" data-control="roll-left" data-bs-toggle="tooltip" title="Roll Left">
+                            <i class="material-icons">trending_up</i>
+                        </button>
+                        <button type="button" class="control-btn" data-control="roll-right" data-bs-toggle="tooltip" title="Roll Right">
+                            <i class="material-icons">trending_down</i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-divider"></div>
+
+                <div class="control-group">
+                    <span class="control-label">Scale</span>
+                    <div class="control-buttons">
+                        <button type="button" class="control-btn" data-control="scale-down" data-bs-toggle="tooltip" title="Scale Down">
+                            <i class="material-icons">remove</i>
+                        </button>
+                        <button type="button" class="control-btn" data-control="scale-up" data-bs-toggle="tooltip" title="Scale Up">
+                            <i class="material-icons">add</i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-divider"></div>
+
+                <div class="control-group">
+                    <span class="control-label">Actions</span>
+                    <div class="control-buttons">
+                        <button type="button" class="control-btn control-btn-revert" data-control="revert" data-bs-toggle="tooltip" title="Revert Changes">
+                            <i class="material-icons">restart_alt</i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <div class="map-hint" id="mapHint">
                 <div class="hint-content">
                     <i class="material-icons">info</i>
@@ -145,6 +225,7 @@ if (isset($_GET['id'])) {
                     <button type="button" class="btn btn-outline-secondary" onclick="window.location.href='modelAnchor.php'">Cancel</button>
                     <button type="submit" class="btn btn-primary">Save Changes</button>
                 </div>
+                <a id='ddd' href='#'>Change Model</a>
             </form>
         </div>
     </div>
@@ -182,7 +263,7 @@ if (isset($_GET['id'])) {
     let currentMarker;
     let currentModel; // Add this line to store model reference
 
-    async function initEdit3DMap(lat, lng, alt, tilt = 270, roll = 90, scale = 10) {
+    async function initEdit3DMap(lat, lng, alt, tilt, roll, scale,name) {
         const {Map3DElement, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
         const {PinElement} = await google.maps.importLibrary("marker");
 
@@ -193,7 +274,7 @@ if (isset($_GET['id'])) {
                 tilt: 50.5,
                 range: 3000,
                 defaultLabelsDisabled: false,
-                defaultUIDisabled: true
+                //defaultUIDisabled: true
             });
 
             currentMarker = new Marker3DElement({
@@ -226,7 +307,7 @@ if (isset($_GET['id'])) {
 
             // Store model reference
             currentModel = new Model3DElement({
-                src: './AR/fly.glb',
+                src: '../uploads/Model/Model/' + name,
                 position: {lat: lat, lng: lng, altitude: alt},
                 altitudeMode: 'ABSOLUTE',
                 orientation: {tilt: tilt, roll: roll},
@@ -265,14 +346,26 @@ if (isset($_GET['id'])) {
         }
     }
 
+    function updateModeFile(file) {
+        if (currentModel) {
+            currentModel.src = '../uploads/Model/Model/'+file;
+        }
+    }
+
+    // Add these variables to store original values
+    let originalLat, originalLng, originalAlt, originalTilt, originalRoll, originalScale;
+
     document.addEventListener('DOMContentLoaded', function () {
-        var latitude = parseFloat("<?php echo $row['Latitude']; ?>");
-        var longitude = parseFloat("<?php echo $row['Longitude']; ?>");
-        var altitude = parseFloat("<?php echo $row['Altitude']; ?>");
-        var tilt = 270; // You might want to store these in the database
-        var roll = 90;  // and retrieve them like the other values
-        var scale = 10;
-        initEdit3DMap(latitude, longitude, altitude, tilt, roll, scale);
+        // Store original values when page loads
+        originalLat = parseFloat("<?php echo $row['Latitude']; ?>");
+        originalLng = parseFloat("<?php echo $row['Longitude']; ?>");
+        originalAlt = parseFloat("<?php echo $row['Altitude']; ?>");
+        originalTilt = parseFloat("<?php echo $row['Tilt']; ?>");
+        originalRoll = parseFloat("<?php echo $row['Roll']; ?>");
+        originalScale = parseFloat("<?php echo $row['Scale']; ?>");
+        originalModel = "<?php echo $row['ModelFileName']; ?>";
+        console.log(`Original Model: ${originalModel}`);
+        initEdit3DMap(originalLat, originalLng, originalAlt, originalTilt, originalRoll, originalScale,originalModel);
     });
 
     $('#editLatitude, #editLongitude, #editAltitude').on('input', function () {
@@ -296,6 +389,104 @@ if (isset($_GET['id'])) {
     $('#editScale').on('input', function() {
         const scale = parseInt($(this).val()) || 10;
         updateModelScale(scale);
+    });
+
+    $('#editArContent').on('change', function() {
+        const selectedOption = $(this).find('option:selected');
+        const filename = selectedOption.data('filename');
+        console.log(`Selected Model: ${filename}`);
+        updateModeFile(filename);
+    });
+
+    // Add these functions inside your existing script tag
+    function updateModelPosition(lat, lng, alt) {
+        if (currentModel) {
+            const newLat = parseFloat(lat);
+            const newLng = parseFloat(lng);
+            const newAlt = parseFloat(alt);
+            
+            if (!isNaN(newLat) && !isNaN(newLng) && !isNaN(newAlt)) {
+                currentModel.position = {lat: newLat, lng: newLng, altitude: newAlt};
+                currentMarker.position = {lat: newLat, lng: newLng};
+                currentMap.center = {lat: newLat, lng: newLng, altitude: newAlt};
+                
+                // Update input fields
+                $('#editLatitude').val(newLat.toFixed(6));
+                $('#editLongitude').val(newLng.toFixed(6));
+                $('#editAltitude').val(newAlt.toFixed(1));
+            }
+        }
+    }
+
+    // Add after your existing document.ready function
+    $(document).ready(function() {
+        const MOVE_STEP = 0.0001; // Adjust step size for movement
+        const ALT_STEP = 4; // meters
+        const ROTATION_STEP = 5; // degrees
+        const SCALE_STEP = 1;
+
+        $('.control-btn').on('click', function() {
+            const control = $(this).data('control');
+            const lat = parseFloat($('#editLatitude').val());
+            const lng = parseFloat($('#editLongitude').val());
+            const alt = parseFloat($('#editAltitude').val());
+            const tilt = parseInt($('#editTilt').val());
+            const roll = parseInt($('#editRoll').val());
+            const scale = parseInt($('#editScale').val());
+
+            switch(control) {
+                case 'move-north':
+                    updateModelPosition(lat + MOVE_STEP, lng, alt);
+                    break;
+                case 'move-south':
+                    updateModelPosition(lat - MOVE_STEP, lng, alt);
+                    break;
+                case 'move-east':
+                    updateModelPosition(lat, lng + MOVE_STEP, alt);
+                    break;
+                case 'move-west':
+                    updateModelPosition(lat, lng - MOVE_STEP, alt);
+                    break;
+                case 'move-up':
+                    updateModelPosition(lat, lng, alt + ALT_STEP);
+                    break;
+                case 'move-down':
+                    updateModelPosition(lat, lng, alt - ALT_STEP);
+                    break;
+                case 'tilt-up':
+                    $('#editTilt').val((tilt + ROTATION_STEP) % 360).trigger('input');
+                    break;
+                case 'tilt-down':
+                    $('#editTilt').val((tilt - ROTATION_STEP + 360) % 360).trigger('input');
+                    break;
+                case 'roll-left':
+                    $('#editRoll').val((roll - ROTATION_STEP + 360) % 360).trigger('input');
+                    break;
+                case 'roll-right':
+                    $('#editRoll').val((roll + ROTATION_STEP) % 360).trigger('input');
+                    break;
+                case 'scale-up':
+                    $('#editScale').val(Math.min(scale + SCALE_STEP, 100)).trigger('input');
+                    break;
+                case 'scale-down':
+                    $('#editScale').val(Math.max(scale - SCALE_STEP, 1)).trigger('input');
+                    break;
+                case 'revert':
+                    // Update form inputs
+                    $('#editLatitude').val(originalLat.toFixed(6));
+                    $('#editLongitude').val(originalLng.toFixed(6));
+                    $('#editAltitude').val(originalAlt.toFixed(1));
+                    $('#editTilt').val(originalTilt);
+                    $('#editRoll').val(originalRoll);
+                    $('#editScale').val(originalScale);
+
+                    // Update model
+                    updateModelPosition(originalLat, originalLng, originalAlt);
+                    updateModelOrientation(originalTilt, originalRoll);
+                    updateModelScale(originalScale);
+                    break;
+            }
+        });
     });
 </script>
 </body>

@@ -89,7 +89,7 @@ class modelAnchorModel
 
     public function getAnchorByID($id)
     {
-        $sql = "SELECT * FROM model_anchor WHERE ModelAnchorID = ?";
+        $sql = "SELECT * FROM model_anchor,model WHERE ModelAnchorID = ? AND model.ModelID = model_anchor.ModelID";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
             mysqli_stmt_bind_param($stmt, 's', $id);

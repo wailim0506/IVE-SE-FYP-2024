@@ -44,7 +44,7 @@ class editModelAnchorController
     {
         foreach ($this->modelModel->getAllModel() as $modelRow) {
             $selected = $modelRow['ModelID'] == $id ? 'selected' : '';
-            echo "<option value='{$modelRow['ModelID']}' {$selected}>{$modelRow['ModelID']} - {$modelRow['ModelName']}</option>";
+            echo "<option value='{$modelRow['ModelID']}' data-filename='{$modelRow['ModelFileName']}' {$selected}>{$modelRow['ModelID']} - {$modelRow['ModelName']}</option>";
         }
     }
 
@@ -62,5 +62,10 @@ class editModelAnchorController
             $selected = $hotSpotRow['HotSpotID'] == $HotSpotID ? 'selected' : '';
             echo "<option value='{$hotSpotRow['HotSpotID']}' {$selected}>{$hotSpotRow['HotSpotID']} - {$hotSpotRow['Name']}</option>";
         }
+    }
+
+    public function getModelFileName($id)
+    {
+        return $this->modelModel->getModelFileNameById($id);
     }
 }
