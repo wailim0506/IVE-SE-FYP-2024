@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: db:3306
--- Generation Time: Feb 19, 2025 at 08:41 AM
+-- Generation Time: Feb 19, 2025 at 09:35 AM
 -- Server version: 9.1.0
 -- PHP Version: 8.2.8
 
@@ -105,7 +105,7 @@ CREATE TABLE `model` (
   `ModelName` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `ModelFileName` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `PreviewImgName` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `description` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `Description` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `Status` enum('active','deleted') COLLATE utf8mb4_general_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -113,12 +113,13 @@ CREATE TABLE `model` (
 -- Dumping data for table `model`
 --
 
-INSERT INTO `model` (`ModelID`, `ModelName`, `ModelFileName`, `PreviewImgName`, `description`, `Status`) VALUES
-('M00001', 'Balloon', 'M00001_Balloon.glb', 'M00001_Balloon.png', 'This is model 1', 'active'),
-('M00002', 'AeroBoat', 'M00002_AeroBoat.glb', 'M00002_AeroBoat.png', 'This is model 2', 'active'),
+INSERT INTO `model` (`ModelID`, `ModelName`, `ModelFileName`, `PreviewImgName`, `Description`, `Status`) VALUES
+('M00001', 'Balloon', 'M00001_Balloon.glb', 'M00001_Balloon.png', 'Colorful inflatable balloon with string and shiny surface.', 'active'),
+('M00002', 'AeroBoat', 'M00002_AeroBoat.glb', 'M00002_AeroBoat.png', 'Sleek futuristic boat with aerodynamic design and advanced features.', 'active'),
 ('M00003', 'test001', 'M00003_test001.glb', 'M00003_test001.png', 'This is testing', 'deleted'),
 ('M00004', 'Jumbo Kingdom(Night)', 'jumbo_ship_night.glb', 'JumboFloatingRestaurant.jpg', 'Rediscover the Jumbo Kingdom at night !', 'active'),
-('M00005', 'Jumbo Kingdom(Day)', 'jumbo_ship_day.glb', 'JumboFloatingRestaurant.jpg', 'Jumbo Kingdom in daytimes.', 'active');
+('M00005', 'Jumbo Kingdom(Day)', 'jumbo_ship_day.glb', 'JumboFloatingRestaurant.jpg', 'Jumbo Kingdom in daytimes.', 'active'),
+('M00006', 'Star Ferry', 'M00006_Star Ferry.glb', 'M00006_Star Ferry.png', 'Iconic green and white ferry with double decks.', 'active');
 
 -- --------------------------------------------------------
 
@@ -145,8 +146,8 @@ CREATE TABLE `model_anchor` (
 --
 
 INSERT INTO `model_anchor` (`ModelAnchorID`, `ModelID`, `HotSpotID`, `AudioID`, `Status`, `Latitude`, `Longitude`, `Altitude`, `Tilt`, `Roll`, `Scale`) VALUES
-('MA00001', 'M00002', 'H00001', 'A00002', 'active', '22.315110', '114.053067', '96.0', '270', '90', '11'),
-('MA00002', 'M00001', 'H00001', 'A00001', 'active', '22.312971', '114.039302', '181.0', '270', '90', '20'),
+('MA00001', 'M00001', 'H00001', 'A00002', 'active', '22.313910', '114.045267', '96.0', '270', '90', '11'),
+('MA00002', 'M00006', 'H00003', 'A00001', 'active', '22.288080', '114.172848', '87.2', '270', '90', '11'),
 ('MA00003', 'M00002', 'H00001', 'A00001', 'active', '22.3129715', '114.0387016', '17', '270', '90', '10'),
 ('MA00004', 'M00002', 'H00002', 'A00002', 'active', '22.271118', '114.150032', '423.4', '270', '90', '10'),
 ('MA00005', 'M00002', 'H00001', 'A00001', 'active', '22.309168', '114.050990', '1.6', '270', '90', '10'),
