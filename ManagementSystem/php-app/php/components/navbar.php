@@ -14,7 +14,7 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) == 'modelAnchor.php' || basename($_SERVER['PHP_SELF']) == 'editModelAnchor.php') ? 'active' : ''; ?>"
-                       href="modelAnchor.php">Model's Anchor</a>
+                       href="modelAnchor.php">Model's Location</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'model.php' ? 'active' : ''; ?>"
@@ -34,7 +34,7 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'userVisitingHistory.php' ? 'active' : ''; ?>"
-                       href="userVisitingHistory.php">User Visit History</a>
+                       href="userVisitingHistory.php">Visit Data Analysis</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="../index.php?action=logout">Logout</a>

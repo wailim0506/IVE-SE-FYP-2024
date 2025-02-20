@@ -1,78 +1,144 @@
 .main {
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    padding: 2rem 0;
-    min-height: 85vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem 0;
+  min-height: 85vh;
 }
 
-.sort-icon {
-    font-size: 16px;
-    vertical-align: middle;
-    transition: transform 0.3s ease;
+.stat-card {
+  background: white;
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  min-height: 150px; /* Increased height for longer text */
+  display: flex;
+  flex-direction: column;
 }
 
-th:hover .sort-icon {
-    color: #6b73ff;
+.stat-card:hover {
+  transform: translateY(-5px);
 }
 
-.table th {
-    cursor: pointer;
-    user-select: none;
+.stat-card-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
-.table td {
-    vertical-align: middle;
+.stat-card-title {
+  color: #666;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem; /* Slightly smaller title */
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.animated-fade {
-    animation: fadeIn 0.8s ease-out forwards;
+.stat-card-value {
+  color: #333;
+  margin-bottom: 0;
+  font-weight: bold;
+  font-size: 1.1rem; /* Smaller font size */
+  line-height: 1.4; /* Increased line height */
+  word-wrap: break-word; /* Allow text to wrap */
+  overflow-wrap: break-word;
+  max-height: 4.2em; /* Allow for 3 lines of text */
+  overflow: hidden;
 }
 
 .card {
-    border: none;
-    border-radius: 15px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  margin-bottom: 2rem;
 }
 
 .card-header {
-    background: transparent;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
-    padding: 1.5rem;
+  background: transparent;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+  padding: 1.5rem;
 }
 
-.form-select {
-    background-color: rgba(255, 255, 255, 0.9);
-    border-radius: 8px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
+.sortable {
+  cursor: pointer;
+  user-select: none;
 }
 
-.form-select:focus {
-    box-shadow: 0 0 0 0.25rem rgba(107, 115, 255, 0.25);
+.sort-icon {
+  font-size: 16px;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+  opacity: 0.5;
 }
 
-.table {
-    margin-bottom: 0;
+th:hover .sort-icon {
+  opacity: 1;
+  color: #6b73ff;
 }
 
-.table thead th {
-    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
-    background-color: rgba(107, 115, 255, 0.1);
-    color: #333;
+.table th {
+  background-color: rgba(107, 115, 255, 0.1);
+  color: #333;
 }
 
 .table tbody tr:hover {
-    background-color: rgba(107, 115, 255, 0.05);
+  background-color: rgba(107, 115, 255, 0.05);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animated-fade {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+#searchInput {
+  max-width: 200px;
+}
+
+.form-select,
+.form-control {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.form-select:focus,
+.form-control:focus {
+  box-shadow: 0 0 0 0.25rem rgba(107, 115, 255, 0.25);
+}
+
+/* Consistent height for filter inputs */
+.filter-controls .input-group-sm .form-control,
+.filter-controls .input-group-sm .input-group-text,
+.filter-controls .form-select-sm {
+  height: 31px;
+  line-height: 31px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.filter-controls .form-select-sm {
+  padding-right: 24px;
+}
+
+.filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Column width adjustments */
+.table th.user-id-col,
+.table td.user-id-col {
+  min-width: 120px;
+  width: 350px;
 }
