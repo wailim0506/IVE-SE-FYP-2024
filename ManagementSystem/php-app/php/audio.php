@@ -9,17 +9,17 @@ $audioController = new controllers\audioController($conn);
 <?php
 if (isset($_POST['audioTitle']) && isset($_FILES['audioFile'])) {
     $newID = $audioController->getNewAudioID();
-    $audioController->addAudio($newID, $_FILES['audioFile']['tmp_name'], $_FILES['audioFile']['name'], $_POST['audioTitle']);
+    $audioController->addAudio($newID, $_FILES['audioFile']['tmp_name'], $_FILES['audioFile']['name'], $_POST['audioTitle'], $_POST['audioDescription']);
 } else if (isset($_POST['editAudioID']) && isset($_POST['editAudioTitle'])) {
     $id = $_POST['editAudioID'];
     $title = mysqli_real_escape_string($conn, $_POST['editAudioTitle']);
 
     // Check if new audio file is uploaded
     if (isset($_FILES['editAudioFile']) && $_FILES['editAudioFile']['size'] > 0) {
-        $audioController->editAudioNew($id, $title, $_FILES['editAudioFile']['tmp_name'], $_FILES['editAudioFile']['name']);
+        $audioController->editAudioNew($id, $title, $_FILES['editAudioFile']['tmp_name'], $_FILES['editAudioFile']['name'], $_POST['editAudioDescription']);
     } else {
         // Just rename the existing file
-        $audioController->renameAudio($id, $title);
+        $audioController->renameAudio($id, $title, $_POST['editAudioDescription']);
     }
 } // Add this delete handler section
 else if (isset($_GET['del'])) {
@@ -104,8 +104,9 @@ else if (isset($_GET['del'])) {
                                     <th class="text-center">Audio ID</th>
                                     <th class="text-center">Title</th>
                                     <th class="text-center">Duration</th>
-                                    <th class="text-center">Upload Date</th>
+<!--                                    <th class="text-center">Upload Date</th>-->
                                     <th class="text-center">Size</th>
+                                    <th class="text-center">Description</th>
                                     <th class="text-center">Actions</th>
                                 </tr>
                                 </thead>
@@ -142,6 +143,10 @@ else if (isset($_GET['del'])) {
                         <input type="file" class="form-control" id="audioFile" name="audioFile" accept=".mp3,.wav"
                                required>
                     </div>
+                    <div class="mb-3">
+                        <label for="audioDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="audioDescription" name="audioDescription" rows="3"></textarea>
+                    </div>
                     <div class="d-flex justify-content-end">
                         <button type="submit" class="btn btn-primary">Upload Audio</button>
                     </div>
@@ -175,6 +180,10 @@ else if (isset($_GET['del'])) {
                         <input type="file" class="form-control" id="editAudioFile" name="editAudioFile"
                                accept=".mp3,.wav">
                         <small class="form-text text-muted">Leave empty to keep the existing audio file</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editAudioDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="editAudioDescription" name="editAudioDescription" rows="3"></textarea>
                     </div>
                     <div class="d-flex justify-content-end">
                         <button type="submit" class="btn btn-primary">Save Changes</button>

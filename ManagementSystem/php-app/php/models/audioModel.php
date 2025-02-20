@@ -23,7 +23,7 @@ class audioModel
         return $row['total'];
     }
 
-    public function addAudio($newID, $tmp_name, $audiFileName, $audioTitle): bool
+    public function addAudio($newID, $tmp_name, $audiFileName, $audioTitle, $description): bool
     {
         $uploads_dir = '../uploads/Audio';  //path is reference to audio.php
         $file_extension = pathinfo($audiFileName, PATHINFO_EXTENSION);
@@ -41,13 +41,14 @@ class audioModel
             $duration = isset($fileInfo['playtime_seconds']) ? round($fileInfo['playtime_seconds']) : 0;
 
             $title = mysqli_real_escape_string($this->conn, $_POST['audioTitle']);
+            $description = mysqli_real_escape_string($this->conn, $description);
             $fileSize = filesize($target_path);
 
-            $sql = "INSERT INTO audio (AudioID, Title, FileName, FileSize, Duration, UploadDate) 
-                VALUES (?, ?, ?, ?, ?, NOW())";
+            $sql = "INSERT INTO audio (AudioID, Title, FileName, FileSize, Duration, Description, UploadDate) 
+                VALUES (?, ?, ?, ?, ?, ?, NOW())";
             $stmt = mysqli_prepare($this->conn, $sql);
             if ($stmt) {
-                mysqli_stmt_bind_param($stmt, 'sssss', $newID, $title, $file_name, $fileSize, $duration);
+                mysqli_stmt_bind_param($stmt, 'ssssss', $newID, $title, $file_name, $fileSize, $duration, $description);
                 if (mysqli_stmt_execute($stmt)) {
                     mysqli_stmt_close($stmt);
                     return true;
@@ -63,7 +64,7 @@ class audioModel
         }
     }
 
-    public function editAudioNew($id, $title, $tmp_name, $editAudioFileName): bool
+    public function editAudioNew($id, $title, $tmp_name, $editAudioFileName, $description): bool
     {
         $sql = "SELECT FileName FROM audio WHERE AudioID = '$id'";
         $result = mysqli_query($this->conn, $sql);
@@ -92,11 +93,12 @@ class audioModel
                     Title = ?,
                     FileName = ?,
                     FileSize = ?,
-                    Duration = ?
+                    Duration = ?,
+                    Description = ?
                     WHERE AudioID = '$id'";
             $stmt = mysqli_prepare($this->conn, $sql);
             if ($stmt) {
-                mysqli_stmt_bind_param($stmt, 'ssss', $title, $file_name, $fileSize, $duration);
+                mysqli_stmt_bind_param($stmt, 'sssss', $title, $file_name, $fileSize, $duration, $description);
                 if (mysqli_stmt_execute($stmt)) {
                     mysqli_stmt_close($stmt);
                     return true;
@@ -112,7 +114,7 @@ class audioModel
         }
     }
 
-    public function renameAudio($id, $title): bool
+    public function renameAudio($id, $title, $description): bool
     {
         $sql = "SELECT FileName FROM audio WHERE AudioID = '$id'";
         $result = mysqli_query($this->conn, $sql);
@@ -127,11 +129,12 @@ class audioModel
             // Update database with new filename
             $sql = "UPDATE audio SET 
                     Title = ?,
-                    FileName = ?
+                    FileName = ?,
+                    Description = ?
                     WHERE AudioID = '$id'";
             $stmt = mysqli_prepare($this->conn, $sql);
             if ($stmt) {
-                mysqli_stmt_bind_param($stmt, 'ss', $title, $new_file_name);
+                mysqli_stmt_bind_param($stmt, 'sss', $title, $new_file_name, $description);
                 if (mysqli_stmt_execute($stmt)) {
                     mysqli_stmt_close($stmt);
                     return true;

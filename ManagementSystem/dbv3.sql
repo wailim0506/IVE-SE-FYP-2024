@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: db:3306
--- Generation Time: Feb 19, 2025 at 10:32 AM
+-- Generation Time: Feb 20, 2025 at 08:39 AM
 -- Server version: 9.1.0
 -- PHP Version: 8.2.8
 
@@ -56,16 +56,16 @@ CREATE TABLE `audio` (
   `FileSize` int NOT NULL,
   `Duration` int NOT NULL,
   `UploadDate` datetime NOT NULL,
-  `description` varchar(300) DEFAULT NULL
+  `Description` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `audio`
 --
 
-INSERT INTO `audio` (`AudioID`, `Title`, `FileName`, `FileSize`, `Duration`, `UploadDate`, `description`) VALUES
-('A00001', 'Test Audio 1', 'A00001_Test Audio 1.mp3', 1970259, 62, '2025-01-29 08:57:55', NULL),
-('A00002', 'Test Audio 2', 'A00002_Test Audio 2.mp3', 733645, 42, '2025-01-29 08:58:09', NULL);
+INSERT INTO `audio` (`AudioID`, `Title`, `FileName`, `FileSize`, `Duration`, `UploadDate`, `Description`) VALUES
+('A00001', 'Audio 1', 'A00001_Audio 1.mp3', 1970259, 62, '2025-01-29 08:57:55', 'This is Audio 1\r\n'),
+('A00002', 'Audio 2', 'A00002_Audio 2.mp3', 733645, 42, '2025-01-29 08:58:09', 'This is Audio 2\r\n');
 
 -- --------------------------------------------------------
 

@@ -22,27 +22,27 @@ class audioController
         return "A" . str_pad($newAudioID, 5, "0", STR_PAD_LEFT);
     }
 
-    public function addAudio($newID, $tmp_name, $audioFileName, $audioTitle)
+    public function addAudio($newID, $tmp_name, $audioFileName, $audioTitle, $description)
     {
-        if ($this->audioModel->addAudio($newID, $tmp_name, $audioFileName, $audioTitle)) {
+        if ($this->audioModel->addAudio($newID, $tmp_name, $audioFileName, $audioTitle, $description)) {
             echo "<script>location.href='audio.php?alert=addSuccess&id={$newID}';</script>";
         } else {
             echo "<script>alert('Error adding audio')</script>";
         }
     }
 
-    public function editAudioNew($id, $title, $tmp_name, $editAudioFileName)
+    public function editAudioNew($id, $title, $tmp_name, $editAudioFileName, $description)
     {
-        if ($this->audioModel->editAudioNew($id, $title, $tmp_name, $editAudioFileName)) {
+        if ($this->audioModel->editAudioNew($id, $title, $tmp_name, $editAudioFileName, $description)) {
             echo "<script>location.href='audio.php?alert=editSuccess&id={$id}';</script>";
         } else {
             echo "<script>alert('Error editing audio')</script>";
         }
     }
 
-    public function renameAudio($id, $title)
+    public function renameAudio($id, $title, $description)
     {
-        if ($this->audioModel->renameAudio($id, $title)) {
+        if ($this->audioModel->renameAudio($id, $title,$description)) {
             echo "<script>location.href='audio.php?alert=editSuccess&id={$id}';</script>";
         } else {
             echo "<script>alert('Failed to update audio!');</script>";
@@ -71,8 +71,9 @@ class audioController
                 echo "<td class='text-center'>" . $row['AudioID'] . "</td>";
                 echo "<td class='text-center'>" . $row['Title'] . "</td>";
                 echo "<td class='text-center'>" . $duration . "</td>";
-                echo "<td class='text-center'>" . $uploadDate . "</td>";
+//                echo "<td class='text-center'>" . $uploadDate . "</td>";
                 echo "<td class='text-center'>" . $size . "</td>";
+                echo "<td class='text-center'>" . $row['Description'] . "</td>";
                 echo "<td class='text-center'>
                                                         <div class='action-buttons'>
                                                             <button class='btn btn-info btn-sm playBtn' data-file='" . $row['FileName'] . "?t=" . $timestamp . "'>

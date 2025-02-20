@@ -72,11 +72,11 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
                     <select class="form-select d-none" id="modelSelect" style="width: 200px;">
                         <option value="all">All Models</option>
                         <?php
-                        //                        $sql = "SELECT * FROM model";
-                        //                        $result = mysqli_query($conn, $sql);
-                        //                        while ($row = mysqli_fetch_assoc($result)) {
-                        //                            echo "<option value='{$row['ModelID']}'>{$row['ModelID']} - {$row['ModelName']}</option>";
-                        //                        }
+//                        $sql = "SELECT * FROM model";
+//                        $result = mysqli_query($conn, $sql);
+//                        while ($row = mysqli_fetch_assoc($result)) {
+//                            echo "<option value='{$row['ModelID']}'>{$row['ModelID']} - {$row['ModelName']}</option>";
+//                        }
                         ?>
                     </select>
                     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#AddModal">
@@ -280,7 +280,7 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
 
         <?php
         $i = 0;
-        foreach ($modelAnchorController->displayModelOnMap() as $row) {
+        foreach($modelAnchorController->displayModelOnMap() as $row){
             echo "const model_{$row['ModelID']}_{$i} = new Model3DElement({
                 src: '../uploads/Model/Model/{$row['ModelFileName']}',
                 position: {lat: {$row['Latitude']}, lng: {$row['Longitude']}, altitude: {$row['Altitude']},
