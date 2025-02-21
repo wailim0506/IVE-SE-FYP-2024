@@ -69,16 +69,6 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h4 class="mb-0">Model's Anchor List</h4>
                 <div class="d-flex gap-2">
-                    <select class="form-select d-none" id="modelSelect" style="width: 200px;">
-                        <option value="all">All Models</option>
-                        <?php
-//                        $sql = "SELECT * FROM model";
-//                        $result = mysqli_query($conn, $sql);
-//                        while ($row = mysqli_fetch_assoc($result)) {
-//                            echo "<option value='{$row['ModelID']}'>{$row['ModelID']} - {$row['ModelName']}</option>";
-//                        }
-                        ?>
-                    </select>
                     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#AddModal">
                         <i class="material-icons">add</i>
                         Add Anchor
@@ -234,7 +224,7 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
         var zoom = isZoom;
         var flyLat = parseFloat(flyLat);
         var flyLng = parseFloat(flyLng);
-        const {Map3DElement, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
+        const {Map3DElement,MapMode, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
         const {PinElement} = await google.maps.importLibrary("marker");
 
 
@@ -246,11 +236,11 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
 
 
         map3d = new Map3DElement({
-            center: {lat: 22.308942172939737, lng: 114.17449857421508, altitude: 0},
+            center: {lat: 22.3, lng: 114.17, altitude: 0},
+            //heading: 110,
             tilt: 50.5,
             range: 29000,
-            defaultLabelsDisabled: false,
-            defaultUIDisabled: true
+            mode: MapMode.HYBRID
         });
 
         // Make map3d globally accessible

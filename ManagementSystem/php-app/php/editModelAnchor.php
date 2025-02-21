@@ -241,7 +241,6 @@ if (isset($_GET['id'])) {
                     </button>
                     <button type="submit" class="btn btn-primary">Save Changes</button>
                 </div>
-                <a id='ddd' href='#'>Change Model</a>
             </form>
         </div>
     </div>
@@ -280,18 +279,18 @@ if (isset($_GET['id'])) {
     let currentModel; // Add this line to store model reference
 
     async function initEdit3DMap(lat, lng, alt, tilt, roll, scale, name) {
-        const {Map3DElement, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
+        const {Map3DElement,MapMode, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
         const {PinElement} = await google.maps.importLibrary("marker");
 
         // Only create new map if it doesn't exist
         if (!currentMap) {
             currentMap = new Map3DElement({
-                center: {lat: lat, lng: lng, altitude: alt},
-                tilt: 50.5,
-                range: 3000,
-                defaultLabelsDisabled: false,
-                //defaultUIDisabled: true
-            });
+            center: {lat: lat, lng: lng, altitude: alt},
+            //heading: 110,
+            tilt: 50.5,
+            range: 2000,
+            mode: MapMode.HYBRID
+        });
 
             currentMarker = new Marker3DElement({
                 position: {lat: lat, lng: lng},
