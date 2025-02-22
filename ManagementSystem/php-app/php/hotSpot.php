@@ -71,6 +71,7 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
 </head>
 
 <body>
+<?php include 'components/header.php'; ?>
 <?php include 'components/navbar.php'; ?>
 
 <div class="main">

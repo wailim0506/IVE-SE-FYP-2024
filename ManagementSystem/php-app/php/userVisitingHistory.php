@@ -1,43 +1,24 @@
 <?php
+global $conn;
+
+use controllers\userVisitingHistoryController;
+
 include 'databaseConnection.php';
+include "controllers/userVisitingHistoryController.php";
 
-// Calculate statistics
-$totalVisitsQuery = "SELECT COUNT(*) as total FROM user_visit_history ORDER BY RecordID DESC";
-$uniqueUsersQuery = "SELECT COUNT(DISTINCT UserID) as unique_users FROM user_visit_history ORDER BY RecordID DESC";
-$uniqueLocationsQuery = "SELECT COUNT(DISTINCT ModelAnchorID) as unique_locations FROM user_visit_history ORDER BY RecordID DESC";
-$mostVisitedQuery = "SELECT uvh.ModelAnchorID, hs.Name, m.ModelName, COUNT(*) as visit_count 
-                     FROM user_visit_history uvh
-                     JOIN model_anchor ma ON uvh.ModelAnchorID = ma.ModelAnchorID
-                     JOIN hot_spot hs ON ma.HotSpotID = hs.HotSpotID
-                     JOIN model m ON ma.ModelID = m.ModelID
-                     GROUP BY uvh.ModelAnchorID, hs.Name, m.ModelName 
-                     ORDER BY visit_count DESC 
-                     LIMIT 1";
+$userVisitingHistoryController = new userVisitingHistoryController($conn);
+?>
 
-$totalVisits = mysqli_fetch_assoc(mysqli_query($conn, $totalVisitsQuery))['total'];
-$uniqueUsers = mysqli_fetch_assoc(mysqli_query($conn, $uniqueUsersQuery))['unique_users'];
-$uniqueLocations = mysqli_fetch_assoc(mysqli_query($conn, $uniqueLocationsQuery))['unique_locations'];
-$mostVisited = mysqli_fetch_assoc(mysqli_query($conn, $mostVisitedQuery));
+<?php
+// get statistics
+$totalVisits = $userVisitingHistoryController->getTotalVisit();
+$uniqueUsers = $userVisitingHistoryController->getUniqueUserNumber();
+$uniqueLocations = $userVisitingHistoryController->getUniqueLocationNumber();
+$mostVisited = $userVisitingHistoryController->getMostVisitedLocation();
 
-// Improved queries for better data visualization
-$visitsByDateQuery = "SELECT 
-    VisitDate, 
-    COUNT(*) as visits,
-    COUNT(DISTINCT UserID) as unique_users
-    FROM user_visit_history 
-    GROUP BY VisitDate 
-    ORDER BY VisitDate 
-    LIMIT 30"; // Last 30 days
-
-$visitsByTimeQuery = "SELECT 
-    HOUR(STR_TO_DATE(VisitTime, '%H:%i')) as hour,
-    COUNT(*) as visits
-    FROM user_visit_history 
-    GROUP BY hour 
-    ORDER BY hour";
-
-$visitsByDate = mysqli_query($conn, $visitsByDateQuery);
-$visitsByTime = mysqli_query($conn, $visitsByTimeQuery);
+//data visualization
+$visitsByDate = $userVisitingHistoryController->getVisitByLast30Day();
+$visitsByTime = $userVisitingHistoryController->getVisitByTime();
 ?>
 
 <!DOCTYPE html>
@@ -58,6 +39,7 @@ $visitsByTime = mysqli_query($conn, $visitsByTimeQuery);
 </head>
 
 <body>
+<?php include 'components/header.php'; ?>
 <?php include 'components/navbar.php'; ?>
 
 <div class="main">
@@ -91,7 +73,7 @@ $visitsByTime = mysqli_query($conn, $visitsByTimeQuery);
             <div class="col-md-3">
                 <div class="stat-card">
                     <div class="stat-card-body">
-                        <h6 class="stat-card-title">Most Visited Location</h6>
+                        <h6 class="stat-card-title">Most Visited Model Location</h6>
                         <h2 class="stat-card-value"><?php echo $mostVisited['Name'] . " - " . $mostVisited['ModelName']; ?></h2>
                     </div>
                 </div>
@@ -109,14 +91,7 @@ $visitsByTime = mysqli_query($conn, $visitsByTimeQuery);
                                 <select class="form-select" id="chartModelAnchorSelect">
                                     <option value="all">All Model Locations</option>
                                     <?php
-                                    $anchorSql = "SELECT DISTINCT ma.ModelAnchorID, hs.Name, m.ModelName 
-                                                  FROM model_anchor ma 
-                                                  INNER JOIN hot_spot hs ON ma.HotSpotID = hs.HotSpotID
-                                                  INNER JOIN model m ON ma.ModelID = m.ModelID
-                                                  WHERE ma.Status = 'active'
-                                                  ORDER BY ma.ModelAnchorID";
-                                    $anchorResult = mysqli_query($conn, $anchorSql);
-                                    while ($anchorRow = mysqli_fetch_assoc($anchorResult)) {
+                                    foreach ($userVisitingHistoryController->getModelLocationForSelectMenu() as $anchorRow) {
                                         echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>" 
                                              . $anchorRow['Name'] . " - " . $anchorRow['ModelName'] 
                                              . "</option>";
@@ -188,15 +163,8 @@ $visitsByTime = mysqli_query($conn, $visitsByTimeQuery);
                                         data-bs-toggle="tooltip" data-bs-placement="top" title="Filter by Model Anchor">
                                     <option value="all">All Model Locations</option>
                                     <?php
-                                    $anchorSql = "SELECT DISTINCT ma.ModelAnchorID, hs.Name, m.ModelName 
-                                                  FROM model_anchor ma 
-                                                  INNER JOIN user_visit_history uvh ON ma.ModelAnchorID = uvh.ModelAnchorID 
-                                                  INNER JOIN hot_spot hs ON ma.HotSpotID = hs.HotSpotID
-                                                  INNER JOIN model m ON ma.ModelID = m.ModelID
-                                                  WHERE ma.Status = 'active'
-                                                  ORDER BY ma.ModelAnchorID";
-                                    $anchorResult = mysqli_query($conn, $anchorSql);
-                                    while ($anchorRow = mysqli_fetch_assoc($anchorResult)) {
+
+                                    foreach ($userVisitingHistoryController->getModelLocationForSelectMenu() as $anchorRow) {
                                         echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>" 
                                              . $anchorRow['Name'] . " - " . $anchorRow['ModelName'] 
                                              . "</option>";
@@ -224,9 +192,7 @@ $visitsByTime = mysqli_query($conn, $visitsByTimeQuery);
                                 </thead>
                                 <tbody id="visitingHistoryList">
                                 <?php
-                                $sql = "SELECT * FROM user_visit_history x, model_anchor y, hot_spot z, model a WHERE x.ModelAnchorID = y.ModelAnchorID AND y.HotSpotID = z.HotSpotID AND y.ModelID = a.ModelID ORDER BY RecordID";
-                                $result = mysqli_query($conn, $sql);
-                                while ($row = mysqli_fetch_assoc($result)) {
+                                foreach ($userVisitingHistoryController->getVisitHistory() as $row) {
                                     echo "<tr>";
                                     echo "<td class='text-center'>" . $row['RecordID'] . "</td>";
                                     echo "<td class='text-center'>" . $row['UserID'] . "</td>";

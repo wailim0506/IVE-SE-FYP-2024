@@ -49,6 +49,8 @@ if (isset($_GET['id'])) {
 </head>
 
 <body>
+<?php include 'components/header.php'; ?>
+
 <?php include 'components/navbar.php'; ?>
 
 <div class="main">
@@ -165,11 +167,11 @@ if (isset($_GET['id'])) {
                 <i class="material-icons close-hint" onclick="document.getElementById('mapHint').style.display='none'">close</i>
             </div>
             <div class="coordinate-display" id="coordinateDisplay">
-                <div class="coordinate-content">
-                    <i class="material-icons">location_on</i>
+                <div class="coordinate-content" style="display: flex; align-items: center; justify-content: center; width: 100%;">
+                    <i class="material-icons me-2">location_on</i>
                     <span class="coordinate-text" id="coordinateText"></span>
                 </div>
-                <button class="use-coordinates-btn" id="useCoordinatesBtn">
+                <button class="use-coordinates-btn  mt-2" id="useCoordinatesBtn">
                     Use These Coordinates
                 </button>
             </div>

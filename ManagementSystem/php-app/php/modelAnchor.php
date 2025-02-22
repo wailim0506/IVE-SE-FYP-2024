@@ -61,6 +61,7 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
 </head>
 
 <body>
+<?php include 'components/header.php'; ?>
 <?php include 'components/navbar.php'; ?>
 
 <div class="main">
@@ -240,7 +241,8 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
             //heading: 110,
             tilt: 50.5,
             range: 29000,
-            mode: MapMode.HYBRID
+            mode: MapMode.HYBRID,
+            //defaultLabelDisabled: true,
         });
 
         // Make map3d globally accessible

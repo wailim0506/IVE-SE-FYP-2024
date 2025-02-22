@@ -71,6 +71,7 @@ else if (isset($_GET['del'])) {
     <script src="../js/tooltip.js"></script>
 </head>
 <body>
+<?php include 'components/header.php'; ?>
 <?php include 'components/navbar.php'; ?>
 
 <div class="main">

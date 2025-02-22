@@ -37,6 +37,10 @@
                        href="userVisitingHistory.php">Visit Data Analysis</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'accountSetting.php' ? 'active' : ''; ?>"
+                       href="accountSetting.php">Setting</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="../index.php?action=logout">Logout</a>
                 </li>
             </ul>

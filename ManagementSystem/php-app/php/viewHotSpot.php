@@ -108,6 +108,7 @@ if (isset($_GET['id'])) {
 </head>
 
 <body>
+<?php include 'components/header.php'; ?>
 <?php include 'components/navbar.php'; ?>
 
 <div class="main">

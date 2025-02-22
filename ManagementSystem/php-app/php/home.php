@@ -16,7 +16,9 @@
 </head>
 
 <body>
+<?php include 'components/header.php'; ?>
 <?php include 'components/navbar.php'; ?>
+
 
 <div class="main">
     <div class="container">
@@ -31,7 +33,7 @@
                      onclick="window.location.href='modelAnchor.php'">
                     <div class="card-body text-center p-4 d-flex flex-column">
                         <i class="material-icons mb-3" style="font-size: 3rem; color: #6B73FF;">location_on</i>
-                        <h4>Model's Anchor</h4>
+                        <h4>Model Location</h4>
                         <p class="text-muted mb-0">Manage and track model anchor points</p>
                     </div>
                 </div>
@@ -82,9 +84,9 @@
                 <div class="card dashboard-card animated-fade h-100" style="animation-delay: 0.9s"
                      onclick="window.location.href='userVisitingHistory.php'">
                     <div class="card-body text-center p-4 d-flex flex-column">
-                        <i class="material-icons mb-3" style="font-size: 3rem; color: #6B73FF;">history</i>
-                        <h4>Visit History</h4>
-                        <p class="text-muted mb-0">Track user interactions and visits</p>
+                        <i class="material-icons mb-3" style="font-size: 3rem; color: #6B73FF;">insights</i>
+                        <h4>Visit Data Analysis</h4>
+                        <p class="text-muted mb-0">Analyze user visit data and trends</p>
                     </div>
                 </div>
             </div>

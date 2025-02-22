@@ -66,6 +66,7 @@ if (isset($_POST['editUserID'])) {
 </head>
 
 <body>
+<?php include 'components/header.php'; ?>
 <?php include 'components/navbar.php'; ?>
 
 <div class="main">

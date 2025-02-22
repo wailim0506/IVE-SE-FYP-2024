@@ -139,6 +139,7 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
 </head>
 
 <body>
+<?php include 'components/header.php'; ?>
 <?php include 'components/navbar.php'; ?>
 
 <div class="main">
