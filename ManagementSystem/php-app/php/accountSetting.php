@@ -1,36 +1,112 @@
 <?php
+// Start session at the beginning
+session_start();
+
 global $conn;
 include 'databaseConnection.php';
 include 'aes_gcm_utils.php';
 
-// Handle form submissions
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['action'])) {
-        switch ($_POST['action']) {
-            case 'updatePassword':
-                handlePasswordUpdate();
-                break;
-            case 'updatePreferences':
-                handlePreferencesUpdate();
-                break;
+// Check if user is logged in
+if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
+    header('Location: ../index.php');
+    exit();
+}
+
+if (isset($_POST['action'])) {
+    $action = $_POST['action'];
+    if ($action == 'updatePassword') {
+        $currentPassword = $_POST['currentPassword'];
+        $newPassword = $_POST['newPassword'];
+        $confirmPassword = $_POST['confirmPassword'];
+        $username = $_SESSION['uname'];
+
+        $sql = "SELECT Password FROM admin WHERE UserName = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param('s', $username);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        
+        if ($result->num_rows > 0) {
+            $row = $result->fetch_assoc();
+            $password = $row['Password'];
+
+            if (decryptData('key', $password) === $currentPassword) {
+                if ($newPassword === $confirmPassword) {
+                    $hashedPassword = encryptData('key', $newPassword);
+                    $updateSql = "UPDATE admin SET Password = ? WHERE UserName = ?";
+                    $updateStmt = $conn->prepare($updateSql);
+                    $updateStmt->bind_param('ss', $hashedPassword, $username);
+                    $updateStmt->execute();
+                    header('Location: accountSetting.php?alert=success');
+                    exit();
+                } else {
+                    header('Location: accountSetting.php?alert=error&type=match');
+                    exit();
+                }
+            } else {
+                header('Location: accountSetting.php?alert=error&type=current');
+                exit();
+            }
+        } else {
+            header('Location: accountSetting.php?alert=error&type=user');
+            exit();
+        }
+    } else if ($action == 'addAdmin') {
+        $newAdminUsername = $_POST['newAdminUsername'];
+        $adminEmail = $_POST['adminEmail'];
+        $adminPassword = $_POST['adminPassword'];
+        $confirmAdminPassword = $_POST['confirmAdminPassword'];
+        
+        if ($adminPassword === $confirmAdminPassword) {
+            // Check if username already exists
+            $checkSql = "SELECT * FROM admin WHERE UserName = ? OR Email = ?";
+            $checkStmt = $conn->prepare($checkSql);
+            $checkStmt->bind_param('ss', $newAdminUsername, $adminEmail);
+            $checkStmt->execute();
+            $checkResult = $checkStmt->get_result();
+            
+            if ($checkResult->num_rows == 0) {
+                // Get the next AdminID
+                $idSql = "SELECT AdminID FROM admin ORDER BY AdminID DESC LIMIT 1";
+                $idResult = $conn->query($idSql);
+                
+                if ($idResult->num_rows > 0) {
+                    $lastId = $idResult->fetch_assoc()['AdminID'];
+                    $numPart = intval(substr($lastId, 1));
+                    $nextId = 'A' . str_pad($numPart + 1, 5, '0', STR_PAD_LEFT);
+                } else {
+                    $nextId = 'A00001';
+                }
+                
+                $hashedPassword = encryptData('key', $adminPassword);
+                $addSql = "INSERT INTO admin (AdminID, UserName, Email, Password) VALUES (?, ?, ?, ?)";
+                $addStmt = $conn->prepare($addSql);
+                $addStmt->bind_param('ssss', $nextId, $newAdminUsername, $adminEmail, $hashedPassword);
+                $addStmt->execute();
+                header('Location: accountSetting.php?alert=success&type=adminadded');
+                exit();
+            } else {
+                header('Location: accountSetting.php?alert=error&type=userexists');
+                exit();
+            }
+        } else {
+            header('Location: accountSetting.php?alert=error&type=match');
+            exit();
         }
     }
 }
-
-// Get current user settings
-// $username = 'admin';
-// $sql = "SELECT * FROM admin WHERE UserName = ?";
-// $stmt = $conn->prepare($sql);
-// $stmt->bind_param("s", $username);
-// $stmt->execute();
-// $user = $stmt->get_result()->fetch_assoc();
 
 // Handle alerts
 if (isset($_GET['alert'])) {
     $alert = $_GET['alert'];
     if ($alert == 'success') {
         echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
-        echo "Password updated successfully!";
+        $type = isset($_GET['type']) ? $_GET['type'] : '';
+        if ($type == 'adminadded') {
+            echo "New admin account created successfully!";
+        } else {
+            echo "Password updated successfully!";
+        }
         echo "<button type='button' class='btn-close d-none' data-bs-dismiss='alert' aria-label='Close'></button></div>";
     } else if ($alert == 'error') {
         $type = $_GET['type'];
@@ -39,6 +115,8 @@ if (isset($_GET['alert'])) {
             echo "Current password is incorrect!";
         } else if ($type == 'match') {
             echo "New passwords do not match!";
+        } else if ($type == 'userexists') {
+            echo "Username already exists!";
         } else {
             echo "Error updating password!";
         }
@@ -96,6 +174,7 @@ if (isset($_GET['alert'])) {
                     <div class="nav flex-column nav-pills" role="tablist">
                         <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#security">Change Password</button>
                         <button class="nav-link" data-bs-toggle="pill" data-bs-target="#preferences">Preferences</button>
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#addAdmin">Add Admin Account</button>
                     </div>
                 </div>
             </div>
@@ -159,6 +238,45 @@ if (isset($_GET['alert'])) {
                             </form>
                         </div>
                     </div>
+
+                    <!-- Add Admin Tab -->
+                    <div class="tab-pane fade" id="addAdmin">
+                        <div class="settings-card">
+                            <h4 class="mb-4">Add New Admin Account</h4>
+                            <form method="POST" action="accountSetting.php" onsubmit="return validateAdminForm()">
+                                <input type="hidden" name="action" value="addAdmin">
+                                <div class="mb-3">
+                                    <label for="newAdminUsername" class="form-label">Username</label>
+                                    <input type="text" class="form-control" id="newAdminUsername" name="newAdminUsername" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="adminEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="adminEmail" name="adminEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="adminPassword" class="form-label">Password</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="adminPassword" name="adminPassword" required>
+                                        <span class="input-group-text password-toggle" onclick="togglePassword('adminPassword')">
+                                            <i class="material-icons">visibility_off</i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="confirmAdminPassword" class="form-label">Confirm Password</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="confirmAdminPassword" name="confirmAdminPassword" required>
+                                        <span class="input-group-text password-toggle" onclick="togglePassword('confirmAdminPassword')">
+                                            <i class="material-icons">visibility_off</i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary">Create Admin Account</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -211,6 +329,31 @@ document.addEventListener('DOMContentLoaded', function() {
     setTheme(savedTheme);
     document.querySelector('select[name="theme"]').value = savedTheme;
 });
+
+function validateAdminForm() {
+    const adminPassword = document.getElementById('adminPassword').value;
+    const confirmAdminPassword = document.getElementById('confirmAdminPassword').value;
+    const adminEmail = document.getElementById('adminEmail').value;
+    
+    // Email validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(adminEmail)) {
+        alert('Please enter a valid email address!');
+        return false;
+    }
+    
+    if (adminPassword !== confirmAdminPassword) {
+        alert('Passwords do not match!');
+        return false;
+    }
+    
+    if (adminPassword.length < 6) {
+        alert('Password must be at least 6 characters long!');
+        return false;
+    }
+    
+    return true;
+}
 </script>
 
 </body>

@@ -1,14 +1,14 @@
 <?php
+ob_start();
+session_start();
+
 include './php/databaseConnection.php';
 include './php/aes_gcm_utils.php';
 
-// Add logout handling
 if (isset($_GET['action']) && $_GET['action'] == 'logout') {
-    session_start();
     session_destroy();
-    // Add style to hide content initially
-    echo '<style>.main-content { display: none; }</style>';
-    echo '<script>
+    $logoutScript = '<style>.main-content { display: none; }</style>
+    <script>
         window.onload = function() {
             showLogoutAnimation();
         };
@@ -25,29 +25,44 @@ if (isset($_POST['username_email']) && isset($_POST['password'])) {
     if (mysqli_num_rows($result) > 0) {
         $row = mysqli_fetch_assoc($result);
         $encrypted_pw = $row['Password'];
-        $decrypted_pw = decryptData($uname, $encrypted_pw);
+        $decrypted_pw = decryptData('key', $encrypted_pw);
         if ($decrypted_pw === $pw) {
+            $_SESSION['uname'] = $uname;
+            $_SESSION['authenticated'] = true;
+            $_SESSION['last_activity'] = time();
+            
             header("Location: ./php/home.php");
+            ob_end_flush();
+            exit();
         } else {
             header("Location: index.php?alert=error&type=pw");
+            ob_end_flush();
+            exit();
         }
     } else {
         header("Location: index.php?alert=error&type=user");
+        ob_end_flush();
+        exit();
     }
 }
 
+if (isset($logoutScript)) {
+    echo $logoutScript;
+}
+
+$alertHtml = '';
 if (isset($_GET['alert']) && isset($_GET['type'])) {
     $alert = $_GET['alert'];
     $type = $_GET['type'];
     if ($alert == 'error') {
-        echo "<div class='alert alert-danger alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+        $alertHtml = "<div class='alert alert-danger alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
         if ($type == 'user') {
-            echo "Invalid username!";
+            $alertHtml .= "Invalid username!";
         } else {
-            echo "Invalid password!";
+            $alertHtml .= "Invalid password!";
         }
-        echo "<button type='button' class='btn-close d-none' data-bs-dismiss='alert' aria-label='Close'></button></div>";
-        echo "<script>
+        $alertHtml .= "<button type='button' class='btn-close d-none' data-bs-dismiss='alert' aria-label='Close'></button></div>";
+        $alertHtml .= "<script>
                 setTimeout(function() {
                     document.querySelector('.alert').classList.remove('show');
                 }, 1500);
@@ -388,3 +403,12 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
 </body>
 
 </html>
+<?php
+// Output alert HTML if it exists
+if (!empty($alertHtml)) {
+    echo $alertHtml;
+}
+
+// Flush any remaining buffered content at the end of the script
+ob_end_flush();
+?>
