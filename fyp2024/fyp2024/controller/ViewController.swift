@@ -160,6 +160,16 @@ class ViewController: UIViewController, GARSessionDelegate, CLLocationManagerDel
             }
         }
     }
+    
+    // Add new ARSCNViewDelegate method
+        func renderer(_ renderer: SCNSceneRenderer, nodeFor anchor: ARAnchor) -> SCNNode? {
+            // Handle geo anchors
+            if let geoAnchor = anchor as? ARGeoAnchor {
+                let node = createGeoAnchorNode(anchor: geoAnchor)
+                return node
+            }
+            return nil
+        }
 }
 
 // Extension for label padding
