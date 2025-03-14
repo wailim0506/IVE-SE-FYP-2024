@@ -11,6 +11,15 @@ import MapKit
 struct viewDiscover: View {
     @State private var name = ""
     @State private var text = ""
+    @State private var firstTime = true
+    @State private var showingAlert = false
+    @State private var cameraPosition: MapCameraPosition = .region(
+            MKCoordinateRegion(
+                center: CLLocationCoordinate2D(latitude: 22.390_883, longitude: 114.198_002),
+                span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+            )
+        )
+    @StateObject private var location = controllerLocation()
     var buttonBorderShape: some View {
             Circle()
             .fill(Color.white)
@@ -22,7 +31,7 @@ struct viewDiscover: View {
     var body: some View {
         ZStack{
             
-            Map(initialPosition: .region(region))
+            Map(position: $cameraPosition)
             VStack{
                 ViewTextField(width: 350, hintText:  "Enter to Search" , text: $text)
                     .padding(.horizontal)
@@ -32,11 +41,28 @@ struct viewDiscover: View {
                     Spacer()
                     buttonBorderShape
                         .overlay{
-                            Image(systemName: "location")
-                                .foregroundStyle(Color.purple)
-                                .font(Font.system(size: 30))
-                                .frame(alignment: .center)
-    
+                            Button(action:{
+                                if firstTime {
+                                    showingAlert = true
+                                } else {
+                                    updateLoc()
+                                }
+                            }){
+                                Image(systemName: "location")
+                                    .foregroundStyle(Color.purple)
+                                    .font(Font.system(size: 30))
+                                    .frame(alignment: .center)
+                                
+                            }
+                            .alert("Allow Location Access", isPresented: $showingAlert) {
+                                Button("OK") {
+                                    firstTime = false
+                                    updateLoc()
+                                }
+                                Button("Cancel", role: .cancel) { }
+                            } message: {
+                                Text("Would you like to share your current location?")
+                            }
                         }
                             .padding(.trailing, 20)
                             .padding(.bottom, 20)
@@ -49,14 +75,19 @@ struct viewDiscover: View {
         
     }
     
-    private var region: MKCoordinateRegion {
-        
-            MKCoordinateRegion(
-                center: CLLocationCoordinate2D(latitude: 22.390_883, longitude: 114.198_002),
-                span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
-            )
-        }
     
+    private func updateLoc() {
+        location.requestLocation()
+        
+        //Delay to ensure current loc getted
+        DispatchQueue.main.asyncAfter(deadline: .now() + 10.0) {
+            let coords = location.getCoordinates()
+            let coordinate = CLLocationCoordinate2D(latitude: coords.latitude, longitude: coords.longitude)
+            let span = MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+            let loc = MKCoordinateRegion(center: coordinate, span: span)
+            self.cameraPosition = .region(loc)
+        }
+    }
 }
 
 #Preview {
