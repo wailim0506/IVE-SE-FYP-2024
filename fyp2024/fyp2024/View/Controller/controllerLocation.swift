@@ -121,6 +121,7 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
         if let documentsDirectory = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first {
             let fileURL = documentsDirectory.appendingPathComponent(fileName)
             
+            //Read from local when offline
             if fileManager.fileExists(atPath: fileURL.path) {
                 do {
                     let data = try Data(contentsOf: fileURL)
@@ -128,7 +129,7 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
                     //Remove outter JSON
                     let response = try decoder.decode(HotSpotJSON.self, from: data)
                     print("Data read successfully from: \(fileURL)")
-                    return response.data // Return the array of HotSpots
+                    return response.data
                 } catch {
                     print("Error reading file or parsing JSON: \(error)")
                     return nil
