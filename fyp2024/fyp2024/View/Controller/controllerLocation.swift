@@ -59,4 +59,56 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
             return (0, 0)
         }
     }
+    
+    // Function to store the JSON string into local folder
+    func storeLocal(JSONStr: String) {
+        let fileManager = FileManager.default
+        if let documentsDirectory = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first {
+            let fileURL = documentsDirectory.appendingPathComponent("hotSpot.json")
+            let content = JSONStr
+            
+            do {
+                try content.write(to: fileURL, atomically: true, encoding: .utf8)
+                print("File written successfully to: \(fileURL)")
+            } catch {
+                print("Error writing file: \(error)")
+            }
+        }
+    }
+    
+    //Get data from DB
+    func getHotSpot(){
+        guard let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/api/hotSpot.php") else { return }
+        
+        let task = URLSession.shared.dataTask(with: url) { (data, response, error) in
+            if let error = error {
+                print("Error: \(error)")
+                return
+            }
+            
+            guard let data = data else {
+                print("No data returned")
+                return
+            }
+            
+            do {
+                //Get JSON
+                let jsonObject = try JSONSerialization.jsonObject(with: data, options: [])
+                print("Data received!")
+                
+                //Write into local folder
+                let jsonData = try JSONSerialization.data(withJSONObject: jsonObject, options: .prettyPrinted)
+                if let jsonStr = String(data: jsonData, encoding: .utf8) {
+                    self.storeLocal(JSONStr: jsonStr)
+                } else {
+                    print("Error converting JSON data to String")
+                }
+
+            } catch {
+                print("Error parsing JSON: \(error)")
+            }
+        }
+        
+        task.resume()
+    }
 }

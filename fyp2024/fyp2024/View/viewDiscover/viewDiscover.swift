@@ -21,6 +21,7 @@ struct viewDiscover: View {
             )
         )
     @StateObject private var location = controllerLocation()
+    
     var buttonBorderShape: some View {
             Circle()
             .fill(Color.white)
@@ -79,7 +80,7 @@ struct viewDiscover: View {
 
             }
             
-        }
+        }.onAppear{location.getHotSpot()}       //Get the newest JSON
         
     }
     
