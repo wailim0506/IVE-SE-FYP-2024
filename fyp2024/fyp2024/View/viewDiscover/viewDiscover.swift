@@ -14,6 +14,7 @@ struct viewDiscover: View {
     @State private var firstTime = true
     @State private var showingAlert = false
     @State private var isLocating = false
+    @State private var hotSpots: [mapPin] = []
     @State private var cameraPosition: MapCameraPosition = .region(
             MKCoordinateRegion(
                 center: CLLocationCoordinate2D(latitude: 22.390_883, longitude: 114.198_002),
@@ -33,7 +34,12 @@ struct viewDiscover: View {
     var body: some View {
         ZStack{
             
-            Map(position: $cameraPosition)
+            Map(position: $cameraPosition, bounds: nil) {
+                ForEach(hotSpots) { hotSpot in
+                    Marker(hotSpot.name, coordinate: hotSpot.coordinate)
+                        .tint(.red)
+                }
+            }
             
             if isLocating {
                     ProgressView()
@@ -80,7 +86,14 @@ struct viewDiscover: View {
 
             }
             
-        }.onAppear{location.getHotSpot()}       //Get the newest JSON
+        }.onAppear{
+            location.getHotSpot()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 15.0) {
+                if let loadedHotSpots = location.readLocalData() {
+                    hotSpots = loadedHotSpots
+                }
+            }
+        }
         
     }
     

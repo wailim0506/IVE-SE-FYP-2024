@@ -13,6 +13,7 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
     @Published var location: CLLocation?
     private var latitude:Double = 0
     private var longitude:Double = 0
+    private var newestJSON: Any?
 
     override init() {
         super.init()
@@ -111,4 +112,33 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
         
         task.resume()
     }
+    
+    //Read the JSON string
+    func readLocalData() -> [mapPin]? {
+        let fileManager = FileManager.default
+        let fileName = "hotSpot.json"
+        
+        if let documentsDirectory = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first {
+            let fileURL = documentsDirectory.appendingPathComponent(fileName)
+            
+            if fileManager.fileExists(atPath: fileURL.path) {
+                do {
+                    let data = try Data(contentsOf: fileURL)
+                    let decoder = JSONDecoder()
+                    //Remove outter JSON
+                    let response = try decoder.decode(HotSpotJSON.self, from: data)
+                    print("Data read successfully from: \(fileURL)")
+                    return response.data // Return the array of HotSpots
+                } catch {
+                    print("Error reading file or parsing JSON: \(error)")
+                    return nil
+                }
+            } else {
+                print("File not found at path: \(fileURL.path)")
+                return nil
+            }
+        }
+        return nil
+    }
+    
 }
