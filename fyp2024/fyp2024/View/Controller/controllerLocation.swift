@@ -113,6 +113,23 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
         task.resume()
     }
     
+    //Check whether the file is exists
+    func fileExists() -> Bool{
+        let fileManager = FileManager.default
+        
+        if let documentsDirectory = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first {
+            let fileURL = documentsDirectory.appendingPathComponent("hotSpot.json")
+            
+            // Check if the file already exists
+            if fileManager.fileExists(atPath: fileURL.path) {
+                return true
+            } else {
+                return false
+            }
+        }
+        return false
+    }
+    
     //Read the JSON string
     func readLocalData() -> [mapPin]? {
         let fileManager = FileManager.default

@@ -88,6 +88,13 @@ struct viewDiscover: View {
             
         }.onAppear{
             location.getHotSpot()
+            //Load old Pins
+            if(location.fileExists()){
+               if let loadedHotSpots = location.readLocalData(){
+                    hotSpots = loadedHotSpots}
+            }
+            
+            //Update Pins
             DispatchQueue.main.asyncAfter(deadline: .now() + 15.0) {
                 if let loadedHotSpots = location.readLocalData() {
                     hotSpots = loadedHotSpots
