@@ -13,6 +13,7 @@ struct viewDiscover: View {
     @State private var text = ""
     @State private var firstTime = true
     @State private var showingAlert = false
+    @State private var isLocating = false
     @State private var cameraPosition: MapCameraPosition = .region(
             MKCoordinateRegion(
                 center: CLLocationCoordinate2D(latitude: 22.390_883, longitude: 114.198_002),
@@ -32,6 +33,13 @@ struct viewDiscover: View {
         ZStack{
             
             Map(position: $cameraPosition)
+            
+            if isLocating {
+                    ProgressView()
+                        .progressViewStyle(CircularProgressViewStyle())
+                        .scaleEffect(3.0)
+                }
+            
             VStack{
                 ViewTextField(width: 350, hintText:  "Enter to Search" , text: $text)
                     .padding(.horizontal)
@@ -75,12 +83,13 @@ struct viewDiscover: View {
         
     }
     
-    
     private func updateLoc() {
         location.requestLocation()
+        self.isLocating = true
         
         //Delay to ensure current loc getted
         DispatchQueue.main.asyncAfter(deadline: .now() + 10.0) {
+            self.isLocating = false
             let coords = location.getCoordinates()
             let coordinate = CLLocationCoordinate2D(latitude: coords.latitude, longitude: coords.longitude)
             let span = MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
