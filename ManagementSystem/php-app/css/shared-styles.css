@@ -1,8 +1,28 @@
+/* Light theme defaults */
+:root {
+  --bg-gradient-light: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --bg-gradient-dark: linear-gradient(135deg, #1e2126 0%, #2f3640 100%);
+  --card-bg-light: rgba(255, 255, 255, 0.9);
+  --card-bg-dark: rgba(33, 37, 41, 0.9);
+  --text-color-light: rgba(0, 0, 0, 0.8);
+  --text-color-dark: rgba(255, 255, 255, 0.8);
+  --border-light: rgba(255, 255, 255, 0.18);
+  --border-dark: rgba(0, 0, 0, 0.18);
+}
+
 body {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: var(--bg-gradient-light);
+  color: var(--text-color-light);
   min-height: 100vh;
   margin: 0;
   padding: 0;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Dark theme overrides */
+[data-bs-theme="dark"] body {
+  background: var(--bg-gradient-dark);
+  color: var(--text-color-dark);
 }
 
 .main {
@@ -20,16 +40,29 @@ body {
 }
 
 .navbar-brand {
-  color: rgba(0, 0, 0, 0.8);
+  color: var(--text-color-light);
+  transition: color 0.3s ease;
+}
+
+[data-bs-theme="dark"] .navbar-brand {
+  color: var(--text-color-dark);
 }
 
 .navbar-nav .nav-link {
-  color: rgba(0, 0, 0, 0.7) !important;
+  color: var(--text-color-light) !important;
   transition: color 0.3s ease;
+}
+
+[data-bs-theme="dark"] .navbar-nav .nav-link {
+  color: var(--text-color-dark) !important;
 }
 
 .navbar-nav .nav-link:hover {
   color: rgba(0, 0, 0, 1) !important;
+}
+
+[data-bs-theme="dark"] .navbar-nav .nav-link:hover {
+  color: rgba(255, 255, 255, 1) !important;
 }
 
 .navbar-nav .nav-link.active {
@@ -37,10 +70,59 @@ body {
   font-weight: 500;
 }
 
-footer {
-  background: transparent !important;
+/* Settings card styles */
+.settings-card {
+  background: var(--card-bg-light);
+  border: 1px solid var(--border-light);
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
+[data-bs-theme="dark"] .settings-card {
+  background: var(--card-bg-dark);
+  border-color: var(--border-dark);
+}
+
+/* Form controls dark mode */
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+  background-color: rgba(33, 37, 41, 0.8);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .form-control:focus,
+[data-bs-theme="dark"] .form-select:focus {
+  background-color: rgba(33, 37, 41, 0.9);
+  border-color: #0d6efd;
+  color: var(--text-color-dark);
+}
+
+/* Enhanced form controls dark mode */
+[data-bs-theme="dark"] .form-label {
+  color: var(--text-color-dark);
+  opacity: 0.9;
+}
+
+[data-bs-theme="dark"] .form-control[readonly] {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-color-dark);
+  opacity: 0.8;
+}
+
+[data-bs-theme="dark"] .form-control[readonly]:focus {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+footer {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Animation */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -54,4 +136,375 @@ footer {
 
 .animated-fade {
   animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Table styles for dark mode */
+[data-bs-theme="dark"] .table {
+  --bs-table-color: var(--text-color-dark);
+  --bs-table-bg: var(--card-bg-dark);
+  --bs-table-border-color: rgba(255, 255, 255, 0.1);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+  --bs-table-striped-color: var(--text-color-dark);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.075);
+  --bs-table-hover-color: var(--text-color-dark);
+  border-color: var(--bs-table-border-color);
+}
+
+[data-bs-theme="dark"] .table thead th {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+[data-bs-theme="dark"] .table-hover tbody tr:hover {
+  background-color: var(--bs-table-hover-bg);
+  color: var(--bs-table-hover-color);
+}
+
+[data-bs-theme="dark"] .pagination .page-link {
+  background-color: var(--card-bg-dark);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .pagination .page-item.active .page-link {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: white;
+}
+
+[data-bs-theme="dark"] .pagination .page-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Card footer dark mode - transparent version */
+[data-bs-theme="dark"] footer {
+  /* background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 1rem; */
+  /* background: var(--bg-gradient-dark);
+  color: var(--text-color-dark); */
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Glass card styles with dark mode support */
+.glass-card {
+  background: var(--card-bg-light);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.27);
+  border: 1px solid var(--border-light);
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+[data-bs-theme="dark"] .glass-card {
+  background: var(--card-bg-dark);
+  border-color: var(--border-dark);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Optional: Add hover effect for glass cards */
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px 0 rgba(31, 38, 135, 0.3);
+}
+
+[data-bs-theme="dark"] .glass-card:hover {
+  box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Table container dark mode styles */
+.table-container {
+  background: var(--card-bg-light);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+[data-bs-theme="dark"] .table-container {
+  background: var(--card-bg-dark);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+[data-bs-theme="dark"] .table-container .table {
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .material-icons.sort-icon {
+  color: var(--text-color-dark);
+  opacity: 0.7;
+}
+
+[data-bs-theme="dark"] .table-container .btn {
+  color: var(--text-color-dark);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-bs-theme="dark"] .table-container .btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Enhanced table styles for dark mode */
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) {
+  --bs-table-accent-bg: rgba(255, 255, 255, 0.03);
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(even) {
+  --bs-table-accent-bg: transparent;
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .card {
+  background: var(--card-bg-dark);
+  border-color: var(--border-dark);
+}
+
+[data-bs-theme="dark"] .card-body {
+  background: transparent;
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .table > :not(caption) > * > * {
+  background-color: transparent;
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .table thead th {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-color-dark);
+}
+
+/* Specific styles for action buttons in tables */
+[data-bs-theme="dark"] .table .btn-outline-primary,
+[data-bs-theme="dark"] .table .btn-outline-danger,
+[data-bs-theme="dark"] .table .btn-outline-info {
+  color: var(--text-color-dark);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-bs-theme="dark"] .table .btn-outline-primary:hover,
+[data-bs-theme="dark"] .table .btn-outline-danger:hover,
+[data-bs-theme="dark"] .table .btn-outline-info:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-color-dark);
+}
+
+/* Additional table styles for complete dark mode coverage */
+[data-bs-theme="dark"] .table,
+[data-bs-theme="dark"] .table-striped,
+[data-bs-theme="dark"] .table-hover {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text-color-dark);
+  background-color: var(--card-bg-dark);
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd),
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-accent-bg: rgba(255, 255, 255, 0.03);
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(even),
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(even) > * {
+  --bs-table-accent-bg: transparent;
+  background-color: transparent;
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .card .table {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme="dark"] .card .table th,
+[data-bs-theme="dark"] .card .table td {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme="dark"] .card .table thead th {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme="dark"] .table tbody tr:hover td {
+  background-color: rgba(255, 255, 255, 0.075) !important;
+  color: var(--text-color-dark);
+}
+
+/* Force dark mode for all table variants */
+[data-bs-theme="dark"] .table.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+[data-bs-theme="dark"] .table.table-striped tbody tr:nth-of-type(even) {
+  background-color: transparent !important;
+}
+
+/* Stat card dark mode only */
+[data-bs-theme="dark"] .stat-card {
+  background: var(--card-bg-dark);
+  border-color: var(--border-dark);
+}
+
+[data-bs-theme="dark"] .stat-card-title,
+[data-bs-theme="dark"] .stat-card-value {
+  color: var(--text-color-dark);
+}
+
+/* Enhanced dark mode table striping with better contrast */
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd),
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-accent-bg: rgba(255, 255, 255, 0.07);
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .table.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Enhanced dark mode table striping with subtle contrast */
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd),
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-accent-bg: rgba(255, 255, 255, 0.02);
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .table.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Detail section dark mode styles */
+.detail-section {
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+[data-bs-theme="dark"] .detail-section {
+  background: var(--card-bg-dark);
+  border: 1px solid var(--border-dark);
+}
+
+[data-bs-theme="dark"] .detail-section h5 {
+  color: var(--text-color-dark);
+  opacity: 0.9;
+}
+
+[data-bs-theme="dark"] .detail-section p {
+  color: var(--text-color-dark);
+  opacity: 0.8;
+}
+
+[data-bs-theme="dark"] .detail-section i {
+  color: var(--text-color-dark);
+  opacity: 0.8;
+}
+
+/* Carousel controls dark mode fix */
+.carousel {
+  position: relative;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  margin: 0 1rem;
+  z-index: 10;
+}
+
+[data-bs-theme="dark"] .carousel-control-prev,
+[data-bs-theme="dark"] .carousel-control-next {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Model controls dark mode styles */
+[data-bs-theme="dark"] .section-title {
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .model-controls {
+  background: var(--card-bg-dark);
+  border-color: var(--border-dark);
+}
+
+[data-bs-theme="dark"] .control-label {
+  color: var(--text-color-dark);
+  opacity: 0.9;
+}
+
+[data-bs-theme="dark"] .control-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-color-dark);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme="dark"] .control-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme="dark"] .control-btn i {
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .control-divider {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme="dark"] .control-btn-revert {
+  background: rgba(220, 53, 69, 0.1);
+  border-color: rgba(220, 53, 69, 0.2);
+}
+
+[data-bs-theme="dark"] .control-btn-revert:hover {
+  background: rgba(220, 53, 69, 0.2);
+}
+
+/* Coordinate display dark mode styles */
+[data-bs-theme="dark"] .coordinate-display {
+  background: var(--card-bg-dark);
+  border: 1px solid var(--border-dark);
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .coordinate-display i {
+  color: var(--text-color-dark);
+  opacity: 0.8;
+}
+
+[data-bs-theme="dark"] .coordinate-text {
+  color: var(--text-color-dark);
+}
+
+[data-bs-theme="dark"] .use-coordinates-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-color-dark);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+[data-bs-theme="dark"] .use-coordinates-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
 }

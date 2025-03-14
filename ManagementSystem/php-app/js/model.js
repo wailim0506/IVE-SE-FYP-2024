@@ -2,8 +2,10 @@ function openEditModal() {
     var row = $(this).closest('tr');
     var name = row.find('.name').text();
     var id = row.find('.id').text();
+    var description = row.find('.description').text();
     $('#editName').val(name);
     $('#modelID').val(id);
+    $('#editDescription').val(description);
 }
 
 $(document).ready(function () {
@@ -30,9 +32,9 @@ $(document).ready(function () {
     });
 
     $('.delBtn').click(function () {
-        var id = $(this).parent().siblings('.id').text();
-        if (confirm(`Are you sure you want to delete this model (ID: ${id})?`)) {
+        var id = $(this).closest('tr').find('.id').text();
+        if (confirm(`Are you sure you want to delete this model (ID: ${id})?\nThe associated anchor points will also be deleted.`)) {
             window.location.href = `../php/model.php?del=${id}`;
-        };
+        }
     });
 });

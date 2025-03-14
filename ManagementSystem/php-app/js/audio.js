@@ -2,9 +2,11 @@ function openEditModal() {
     var row = $(this).closest('tr');
     var audioId = row.find('td:first').text();
     var title = row.find('td:nth-child(2)').text();
+    var description = row.find('td:nth-child(5)').text();
 
     $('#editAudioID').val(audioId);
     $('#editAudioTitle').val(title);
+    $('#editAudioDescription').val(description);
 }
 
 $(document).ready(function () {

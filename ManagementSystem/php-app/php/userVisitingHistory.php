@@ -1,5 +1,24 @@
 <?php
-    include 'databaseConnection.php';
+global $conn;
+
+use controllers\userVisitingHistoryController;
+
+include 'databaseConnection.php';
+include "controllers/userVisitingHistoryController.php";
+
+$userVisitingHistoryController = new userVisitingHistoryController($conn);
+?>
+
+<?php
+// get statistics
+$totalVisits = $userVisitingHistoryController->getTotalVisit();
+$uniqueUsers = $userVisitingHistoryController->getUniqueUserNumber();
+$uniqueLocations = $userVisitingHistoryController->getUniqueLocationNumber();
+$mostVisited = $userVisitingHistoryController->getMostVisitedLocation();
+
+//data visualization
+$visitsByDate = $userVisitingHistoryController->getVisitByLast30Day();
+$visitsByTime = $userVisitingHistoryController->getVisitByTime();
 ?>
 
 <!DOCTYPE html>
@@ -11,97 +30,190 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <script src="../js/sortTable.js"></script>
-    <script src="../js/userVisitingHistory.js"></script>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/userVisitingHistory.css">
     <link rel="stylesheet" href="../css/shared-styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <script src="../js/tooltip.js"></script>
-
 </head>
 
 <body>
-    <?php include 'components/navbar.php'; ?>
+<?php include 'components/header.php'; ?>
+<?php include 'components/navbar.php'; ?>
 
-    <div class="main">
-        <div class="container">
-            <div class="row animated-fade">
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0">User Visit History</h5>
-                            <div class="d-flex align-items-center gap-2">
-                                <select class="form-select form-select-sm" id="modelAnchorSelect" style="width: 180px;">
-                                    <option value="all">All Model Anchors</option>
+<div class="main">
+    <div class="container">
+        <!-- Statistics Cards -->
+        <div class="row mb-4 animated-fade">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-body">
+                        <h6 class="stat-card-title">Total Visits</h6>
+                        <h2 class="stat-card-value"><?php echo $totalVisits; ?></h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-body">
+                        <h6 class="stat-card-title">Unique Users</h6>
+                        <h2 class="stat-card-value"><?php echo $uniqueUsers; ?></h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-body">
+                        <h6 class="stat-card-title">Unique Locations</h6>
+                        <h2 class="stat-card-value"><?php echo $uniqueLocations; ?></h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-card-body">
+                        <h6 class="stat-card-title">Most Visited Model Location</h6>
+                        <h2 class="stat-card-value"><?php echo $mostVisited['Name'] . " - " . $mostVisited['ModelName']; ?></h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add this before the Charts section -->
+        <div class="row mb-4 animated-fade">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form id="chartFiltersForm" class="row g-3 align-items-end">
+                            <div class="col-md-3">
+                                <label class="form-label">Model Location</label>
+                                <select class="form-select" id="chartModelAnchorSelect">
+                                    <option value="all">All Model Locations</option>
                                     <?php
-                                        $anchorSql = "SELECT DISTINCT ModelAnchorID FROM model_anchor";
-                                        $anchorResult = mysqli_query($conn, $anchorSql);
-                                        if (mysqli_num_rows($anchorResult) > 0) {
-                                            while ($anchorRow = mysqli_fetch_assoc($anchorResult)) {
-                                                if (isset($_GET['id']) && $_GET['id'] == $anchorRow['ModelAnchorID'])
-                                                    echo "<option value='" . $anchorRow['ModelAnchorID'] . "' selected>" . $anchorRow['ModelAnchorID'] . "</option>";
-                                                else{
-                                                    if (!isset($_GET['id']) && $anchorRow['ModelAnchorID'] == 'all')
-                                                        echo "<option value='" . $anchorRow['ModelAnchorID'] . "' selected>" . $anchorRow['ModelAnchorID'] . "</option>";
-                                                    else 
-                                                        echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>" . $anchorRow['ModelAnchorID'] . "</option>";
-                                                }
-                                            }
-                                        }
+                                    foreach ($userVisitingHistoryController->getModelLocationForSelectMenu() as $anchorRow) {
+                                        echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>" 
+                                             . $anchorRow['Name'] . " - " . $anchorRow['ModelName'] 
+                                             . "</option>";
+                                    }
                                     ?>
                                 </select>
-                                <button class="btn btn-info btn-sm d-flex align-items-center" onclick="location.href='userVisitingHistory.php'">
-                                    <i class='material-icons me-1' style='font-size:inherit'>refresh</i>Refresh
-                                </button>
                             </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Date Range</label>
+                                <input type="date" class="form-control" id="startDate">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">To</label>
+                                <input type="date" class="form-control" id="endDate">
+                            </div>
+                            <div class="col-md-3">
+                                <button type="submit" class="btn btn-primary">Apply Filters</button>
+                                <button type="button" class="btn btn-secondary" onclick="resetFilters()">Reset</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="row mb-4 animated-fade">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Visits by Date</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="visitsByDateChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Visits by Time</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="visitsByTimeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visit History Table -->
+        <div class="row animated-fade">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Detailed Visit History</h5>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="filter-controls">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text">From</span>
+                                    <input type="date" class="form-control" id="tableStartDate" 
+                                           data-bs-toggle="tooltip" data-bs-placement="top" title="Start date" value="2025-01-01">
+                                </div>
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text">To</span>
+                                    <input type="date" class="form-control" id="tableEndDate" 
+                                           data-bs-toggle="tooltip" data-bs-placement="top" title="End date">
+                                </div>
+                                <select class="form-select form-select-sm" id="modelAnchorSelect" style="width: 270px;"
+                                        data-bs-toggle="tooltip" data-bs-placement="top" title="Filter by Model Anchor">
+                                    <option value="all">All Model Locations</option>
+                                    <?php
+
+                                    foreach ($userVisitingHistoryController->getModelLocationForSelectMenu() as $anchorRow) {
+                                        echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>" 
+                                             . $anchorRow['Name'] . " - " . $anchorRow['ModelName'] 
+                                             . "</option>";
+                                    }
+                                    ?>
+                                </select>
+                            </div>
+                            <button class="btn btn-info btn-sm d-flex align-items-center" onclick="refreshTable()"
+                                    data-bs-toggle="tooltip" data-bs-placement="top" title="Refresh data">
+                                <i class='material-icons me-1' style='font-size:inherit'>refresh</i>Refresh
+                            </button>
                         </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table" id="visitingHistoryTable">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center" onclick="sortTable(0, 'visitingHistoryTable')">Record ID <i class="material-icons sort-icon">arrow_upward</i></th>
-                                            <th class="text-center" onclick="sortTable(1, 'visitingHistoryTable')">User ID <i class="material-icons sort-icon">arrow_upward</i></th>
-                                            <th class="text-center" onclick="sortTable(2, 'visitingHistoryTable')">Model Anchor <i class="material-icons sort-icon">arrow_upward</i></th>
-                                            <th class="text-center" onclick="sortTable(3, 'visitingHistoryTable')">Visit Date <i class="material-icons sort-icon">arrow_upward</i></th>
-                                            <th class="text-center" onclick="sortTable(4, 'visitingHistoryTable')">Visit Time <i class="material-icons sort-icon">arrow_upward</i></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="visitingHistoryList">
-                                        <?php
-                                            $sql = "SELECT * FROM user_visit_history";
-                                            if (isset($_GET['id'])){
-                                                if ($_GET['id'] != 'all')
-                                                    $sql = $sql . " WHERE ModelAnchorID = '" . $_GET['id'] . "'";
-                                            }
-                                            $result = mysqli_query($conn, $sql);
-                                            if (mysqli_num_rows($result) > 0) {
-                                                while ($row = mysqli_fetch_assoc($result)) {
-                                                    echo "<tr>";
-                                                    echo "<td class='id align-middle text-center'>" . $row['RecordID'] . "</td>";
-                                                    echo "<td class='align-middle text-center name'>" . $row['UserID'] . "</td>";
-                                                    echo "<td class='align-middle text-center anchor'>" . $row['ModelAnchorID'] . "</td>";
-                                                    echo "<td class='align-middle text-center date'>" . $row['VisitDate'] . "</td>";
-                                                    echo "<td class='align-middle text-center time'>" . $row['VisitTime'] . "</td>";
-                                                    echo "</tr>";
-                                                }
-                                            }
-                                        ?>
-                                    </tbody>
-                                </table>
-                            </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="visitingHistoryTable">
+                                <thead>
+                                <tr>
+                                    <th class="text-center sortable" data-column="0">Record ID <i class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="text-center sortable td.user-id-col " data-column="1">User ID <i class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="sortable" data-column="2">Model Location <i class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="text-center sortable" data-column="3">Visit Date <i class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="text-center sortable" data-column="4">Visit Time <i class="material-icons sort-icon">arrow_upward</i></th>
+                                </tr>
+                                </thead>
+                                <tbody id="visitingHistoryList">
+                                <?php
+                                foreach ($userVisitingHistoryController->getVisitHistory() as $row) {
+                                    echo "<tr>";
+                                    echo "<td class='text-center'>" . $row['RecordID'] . "</td>";
+                                    echo "<td class='text-center'>" . $row['UserID'] . "</td>";
+                                    echo "<td>" . $row['Name'] ." - ". $row['ModelName']. "</td>";
+                                    echo "<td class='text-center'>" . $row['VisitDate'] . "</td>";
+                                    echo "<td class='text-center'>" . $row['VisitTime'] . "</td>";
+                                    echo "</tr>";
+                                }
+                                ?>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <?php include 'components/footer.php'; ?>
+<?php include 'components/footer.php'; ?>
 
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/userVisitingHistory.js"></script>
 </body>
 </html>

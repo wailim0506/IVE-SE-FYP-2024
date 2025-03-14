@@ -17,7 +17,7 @@ function openEditModal() {
 
 $(document).ready(function () {
     $('.delBtn').click(function () {
-        var id = $(this).parent().siblings('.id').text();
+        var id = $(this).closest('tr').find('.id').text();
         if (confirm(`Are you sure you want to delete this model's anchor (ID: ${id})?`)) {
             window.location.href = `../php/modelAnchor.php?del=${id}`;
         }
@@ -62,7 +62,7 @@ $(document).ready(function () {
         $.ajax({
             url: '../php/getFilteredAnchors.php',
             method: 'GET',
-            data: { modelId: selectedModelId },
+            data: {modelId: selectedModelId},
             success: function (response) {
                 // Clear existing table rows
                 $('#anchorList').empty();

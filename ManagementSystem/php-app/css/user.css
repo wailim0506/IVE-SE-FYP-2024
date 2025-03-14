@@ -1,87 +1,87 @@
 body {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
 }
 
 .main {
-  background: transparent;
-  padding: 2rem 0;
-  min-height: calc(100vh - 120px); /* Adjust for navbar and footer */
+    background: transparent;
+    padding: 2rem 0;
+    min-height: calc(100vh - 120px); /* Adjust for navbar and footer */
 }
 
 .navbar {
-  background: transparent !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  margin: 0;
-  padding: 1rem 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    margin: 0;
+    padding: 1rem 0;
 }
 
 .navbar-brand {
-  color: rgba(0, 0, 0, 0.8);
+    color: rgba(0, 0, 0, 0.8);
 }
 
 .navbar-nav .nav-link {
-  color: rgba(0, 0, 0, 0.7) !important;
-  transition: color 0.3s ease;
+    color: rgba(0, 0, 0, 0.7) !important;
+    transition: color 0.3s ease;
 }
 
 .navbar-nav .nav-link:hover {
-  color: rgba(0, 0, 0, 1) !important;
+    color: rgba(0, 0, 0, 1) !important;
 }
 
 .navbar-nav .nav-link.active {
-  color: #0d6efd !important;
-  font-weight: 500;
+    color: #0d6efd !important;
+    font-weight: 500;
 }
 
 footer {
-  background: transparent !important;
+    background: transparent !important;
 }
 
 .sort-icon {
-  font-size: 16px;
-  vertical-align: middle;
-  transition: transform 0.3s ease;
+    font-size: 16px;
+    vertical-align: middle;
+    transition: transform 0.3s ease;
 }
 
 th:hover .sort-icon {
-  color: #6b73ff;
+    color: #6b73ff;
 }
 
 .table th {
-  cursor: pointer;
-  user-select: none;
+    cursor: pointer;
+    user-select: none;
 }
 
 .table td {
-  vertical-align: middle;
+    vertical-align: middle;
 }
 
 .btn-group-action {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: center;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .animated-fade {
-  animation: fadeIn 0.8s ease-out forwards;
+    animation: fadeIn 0.8s ease-out forwards;
 }
 
 .form-select {
-  background-color: rgba(255, 255, 255, 0.9);
-  border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
 }
