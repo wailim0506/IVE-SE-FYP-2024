@@ -87,13 +87,17 @@ struct viewDiscover: View {
         location.requestLocation()
         self.isLocating = true
         
-        //Delay to ensure current loc getted
+        //Delay to ensure current loc is got
         DispatchQueue.main.asyncAfter(deadline: .now() + 10.0) {
             self.isLocating = false
+            
+            print("located");
+            
             let coords = location.getCoordinates()
             let coordinate = CLLocationCoordinate2D(latitude: coords.latitude, longitude: coords.longitude)
-            let span = MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+            let span = MKCoordinateSpan(latitudeDelta: 0.007, longitudeDelta: 0.007)
             let loc = MKCoordinateRegion(center: coordinate, span: span)
+            
             self.cameraPosition = .region(loc)
         }
     }

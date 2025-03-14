@@ -18,6 +18,7 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
         super.init()
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyBest
+        manager.distanceFilter = kCLDistanceFilterNone
     }
 
     //Get current latitude and longitude
@@ -41,7 +42,7 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
         if let loc = location {
             latitude = loc.coordinate.latitude
             longitude = loc.coordinate.longitude
-            print("Loaction getted! Latitude: \(latitude), Longitude: \(longitude)")
+            print("Loaction got! Latitude: \(latitude), Longitude: \(longitude)")
         }
     }
 
