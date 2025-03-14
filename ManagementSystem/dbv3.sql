@@ -41,7 +41,7 @@ CREATE TABLE `admin` (
 --
 
 INSERT INTO `admin` (`AdminID`, `UserName`, `Email`, `Password`) VALUES
-('A00001', 'Admin_1', 'admin1@example.com', '7xpjMklzTV+VQteWdLtKcXXf7kt5EO+jK54JpkikZyR4P1JkBsi1okHxfvlNE0XpPzU=');
+('A00001', 'Admin_1', 'admin1@example.com', 'vakwi2P4Fdx7oYBe6tE7kEN0I+hLJLJf4wnjBj/FtO0NnpvsDJIcOqCkAI6wHB3YI4Y=');
 
 -- --------------------------------------------------------
 
