@@ -10,7 +10,7 @@ import UIKit
 
 struct viewDownload3dObj: View {
     var name: String
-    var image: String
+    var img: String
     var description: String
     var downloadLink: String
     
@@ -21,7 +21,7 @@ struct viewDownload3dObj: View {
     
     var body: some View {
         VStack {
-            if let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/uploads/Model/Preview/\(image)") {
+            if let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/uploads/Model/Preview/\(img)") {
                 AsyncImage(url: url) { image in
                     
                     RoundedRectangle(cornerRadius: 20)
@@ -48,7 +48,7 @@ struct viewDownload3dObj: View {
                                     Button(action: {
                                       if !checkValid(fileName: downloadLink){
                                           print("Download button tapped")
-                                            downloadFile(downloadLink: downloadLink) { success in
+                                          downloadFile(downloadLink: downloadLink, downloadLinkIMG: img ) { success in
                                                 DispatchQueue.main.async {
                                                     if success {
                                                         print("Download successful")
@@ -136,69 +136,107 @@ struct viewDownload3dObj: View {
 }
 
 //Download file to 3D -> application/document/model, IMG -> application/document/model/img
-func downloadFile(downloadLink: String, completion: @escaping (Bool) -> Void){
-    guard let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/uploads/Model/Model/forIOS/\(downloadLink)") else {
+func downloadFile(downloadLink: String, downloadLinkIMG: String, completion: @escaping (Bool) -> Void) {
+    guard let modelURL = URL(string: "http://\(ApiConfig.shared.baseURL):8000/uploads/Model/Model/forIOS/\(downloadLink)") else {
         completion(false)
         return
     }
-
-    //Open FS -> document
+    
+    guard let imageURL = URL(string: "http://\(ApiConfig.shared.baseURL):8000/uploads/Model/Preview/\(downloadLinkIMG)") else {
+        completion(false)
+        return
+    }
+    
     guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
         completion(false)
         return
     }
-    let folderURL = documentsDirectory.appendingPathComponent("model")
-    let imageFolderURL = folderURL.appendingPathComponent("img") //../model/IMG
-    let destinationURL = folderURL.appendingPathComponent(downloadLink)
     
-    //Check whether the folder is exists
+    //Open FS -> document
+    let modelFolderURL = documentsDirectory.appendingPathComponent("model")
+    let imageFolderURL = modelFolderURL.appendingPathComponent("img")
+    let modelDestinationURL = modelFolderURL.appendingPathComponent(downloadLink)
+    let imageDestinationURL = imageFolderURL.appendingPathComponent(downloadLinkIMG)
+    
+    // Create directories if they don't exist
     do {
-        if !FileManager.default.fileExists(atPath: folderURL.path) {
+        if !FileManager.default.fileExists(atPath: modelFolderURL.path) {
             //Create folder ../document/model and ../document/model/IMG
-            try FileManager.default.createDirectory(at: folderURL, withIntermediateDirectories: true)
-            try FileManager.default.createDirectory(at: imageFolderURL, withIntermediateDirectories: true)
-            print("Folder created successfully (viewDownload3dObj: downloadFile).")
+            try FileManager.default.createDirectory(at: modelFolderURL, withIntermediateDirectories: true)//../model
+            try FileManager.default.createDirectory(at: imageFolderURL, withIntermediateDirectories: true)//../model/IMG
+            print("Folders created successfully (viewDownload3dObj: downloadFile)")
         }
+    } catch {
+        print("Error creating folders: \(error.localizedDescription) (viewDownload3dObj: downloadFile)")
+        completion(false)
+        return
+    }
+    
+    // Group to track both downloads
+    let dispatchGroup = DispatchGroup()
+    var downloadSuccess = true
+    
+    // Download model file
+    dispatchGroup.enter()
+    let modelTask = URLSession.shared.dataTask(with: modelURL) { data, response, error in
+        defer { dispatchGroup.leave() }
         
-        // Check if file already exists
-        if FileManager.default.fileExists(atPath: destinationURL.path) {
-            print("File already exists at \(destinationURL.path) (viewDownload3dObj: downloadFile)")
-            completion(true)
+        if let error = error {
+            print("Error downloading model: \(error.localizedDescription)")
+            downloadSuccess = false
             return
         }
-            
-        } catch {
-            print("Error creating folder: \(error.localizedDescription) (viewDownload3dObj: downloadFile)")
-            completion(false)
+        
+        guard let data = data else {
+            print("No model data received")
+            downloadSuccess = false
             return
         }
         
-        // Asynchronous download using URLSession
-        let task = URLSession.shared.dataTask(with: url) { data, response, error in
-            DispatchQueue.main.async {
-                if let error = error {
-                    print("Error downloading file: \(error.localizedDescription) (viewDownload3dObj: downloadFile)")
-                    completion(false)
-                    return
-                }
-                
-                guard let data = data else {
-                    print("No data received (viewDownload3dObj: downloadFile)")
-                    completion(false)
-                    return
-                }
-                
-                do {
-                    try data.write(to: destinationURL, options: .atomic)
-                    print("File downloaded successfully to: \(destinationURL.path) (viewDownload3dObj: downloadFile)")
-                    completion(true)
-                } catch {
-                    print("Error saving file: \(error.localizedDescription) (viewDownload3dObj: downloadFile)")
-                    completion(false)
-                }
+        do {
+            if !FileManager.default.fileExists(atPath: modelDestinationURL.path) {
+                try data.write(to: modelDestinationURL, options: .atomic)
+                print("Model downloaded to: \(modelDestinationURL.path)")
             }
+        } catch {
+            print("Error saving model: \(error.localizedDescription)")
+            downloadSuccess = false
         }
-    task.resume()
+    }
+    
+    // Download image file
+    dispatchGroup.enter()
+    let imageTask = URLSession.shared.dataTask(with: imageURL) { data, response, error in
+        defer { dispatchGroup.leave() }
+        
+        if let error = error {
+            print("Error downloading image: \(error.localizedDescription)")
+            downloadSuccess = false
+            return
+        }
+        
+        guard let data = data else {
+            print("No image data received")
+            downloadSuccess = false
+            return
+        }
+        
+        do {
+            if !FileManager.default.fileExists(atPath: imageDestinationURL.path) {
+                try data.write(to: imageDestinationURL, options: .atomic)
+                print("Image downloaded to: \(imageDestinationURL.path)")
+            }
+        } catch {
+            print("Error saving image: \(error.localizedDescription)")
+            downloadSuccess = false
+        }
+    }
+    
+    modelTask.resume()
+    imageTask.resume()
+    dispatchGroup.notify(queue: .main) {
+        completion(downloadSuccess)
+    }
 }
 
 //Check whether file is exists
@@ -302,5 +340,5 @@ func deleteFile(fileName: String) -> Bool {
 //}
 
 #Preview {
-    viewDownload3dObj(name:"123", image:"JumboFloatingRestaurant.jpg", description:"123", downloadLink: "jumbo_ship_day.glb")
+    viewDownload3dObj(name:"123", img:"JumboFloatingRestaurant.jpg", description:"123", downloadLink: "jumbo_ship_day.glb")
 }
