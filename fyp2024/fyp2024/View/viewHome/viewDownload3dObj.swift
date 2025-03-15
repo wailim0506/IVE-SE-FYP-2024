@@ -14,9 +14,9 @@ struct viewDownload3dObj: View {
     var description: String
     var downloadLink: String
     
-    @State private var count = 0
+    @State private var needsRefresh = false
     @State private var downloadedFileURL: URL?
-    @State private var showDocumentPicker = false
+//    @State private var showDocumentPicker = false
     
     var body: some View {
         VStack {
@@ -45,13 +45,21 @@ struct viewDownload3dObj: View {
                                         .font(.headline)
                                     
                                     Button(action: {
-                                        print("Download button tapped")
-                                        downloadFile(downloadLink: downloadLink) { success in
-                                            if success {
-                                                print("Download successfull (ViewDownload3dObj: Download button)")
-                                            } else {
-                                                print("Download failed (ViewDownload3dObj: Download button)")
+                                      if !checkValid(fileName: downloadLink){
+                                          print("Download button tapped")
+                                            downloadFile(downloadLink: downloadLink) { success in
+                                                DispatchQueue.main.async {
+                                                    if success {
+                                                        print("Download successful")
+                                                        needsRefresh.toggle()
+                                                    } else {
+                                                        print("Download failed")
+                                                    }
+                                                }
                                             }
+                                        }else{
+                                            print("View button tapped")
+                                            
                                         }
 //                                        downloadFile(from: "http://\(ApiConfig.shared.baseURL):8000/uploads/Model/Model/\(downloadLink)") { url in
 //                                            if let url = url {
@@ -87,7 +95,14 @@ struct viewDownload3dObj: View {
                                                         Spacer()
                                                         Button(action: {
                                                             print("Delete button tapped")
-                                                            deleteFile(fileName: downloadLink)
+                                                            if(deleteFile(fileName: downloadLink)){
+                                                                DispatchQueue.main.async {
+                                                                    needsRefresh.toggle()
+                                                                }
+                                                                print("Deleted (ViewDownload3dObj: Delete button)")
+                                                            }else{
+                                                                print("Delete fail (ViewDownload3dObj: Delete button)")
+                                                            }
                                                         }) {
                                                             Image(systemName: "trash")
                                                                 .resizable()
@@ -129,6 +144,7 @@ struct viewDownload3dObj: View {
                 }
             }
         }
+        .id(needsRefresh)
 //        .sheet(isPresented: $showDocumentPicker) {
 //            if let downloadedFileURL = downloadedFileURL {
 //                DocumentPicker(fileURL: downloadedFileURL)
