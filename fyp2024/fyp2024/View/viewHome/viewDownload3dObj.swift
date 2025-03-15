@@ -124,7 +124,7 @@ struct viewDownload3dObj: View {
                         }
                         //Open AR when "View" clicked
                         .fullScreenCover(isPresented: $isARViewPresented) {
-                            viewAR(ObjectName: downloadLink)
+                            viewAR(ObjectName: downloadLink, IMGName: img)
                         }
                 } placeholder: {
                     ProgressView()
