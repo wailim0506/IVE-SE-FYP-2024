@@ -3,6 +3,13 @@ global $conn;
 include 'databaseConnection.php';
 include 'controllers/audioController.php';
 require_once '../vendor/james-heinrich/getid3/getid3/getid3.php'; //Library to get audio file information https://github.com/JamesHeinrich/getID3
+// Check if user is logged in
+session_start();
+if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
+    header('Location: ../index.php');
+    exit();
+}
+
 $audioController = new controllers\audioController($conn);
 ?>
 

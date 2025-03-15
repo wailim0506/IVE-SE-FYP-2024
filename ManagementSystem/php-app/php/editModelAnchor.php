@@ -2,6 +2,12 @@
 global $conn;
 include 'databaseConnection.php';
 include "controllers/editModelAnchorController.php";
+// Check if user is logged in
+session_start();
+if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
+    header('Location: ../index.php');
+    exit();
+}
 $editModelAnchorController = new controllers\editModelAnchorController($conn);
 ?>
 <?php

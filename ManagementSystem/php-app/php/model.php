@@ -5,6 +5,12 @@ use controllers\modelController;
 
 include 'databaseConnection.php';
 include 'controllers/modelController.php';
+// Check if user is logged in
+session_start();
+if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
+    header('Location: ../index.php');
+    exit();
+}
 $modelController = new modelController($conn);
 ?>
 
