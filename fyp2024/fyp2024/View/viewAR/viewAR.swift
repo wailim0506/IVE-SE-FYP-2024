@@ -58,6 +58,14 @@ struct viewAR: View {
                 
                 HStack (spacing: 20){
                 
+                    Image("BuildingE1")
+                        .resizable()
+                        .cornerRadius(20)
+                        .frame(width: 90, height: 90)
+                        .rotationEffect(.degrees(rotationAngle))
+                        .animation(.easeInOut(duration: 0.5), value: rotationAngle)
+                    
+                    Spacer()
                     
                     Button(action: {
                         arViewController.capScreen()
@@ -70,13 +78,8 @@ struct viewAR: View {
                             .rotationEffect(.degrees(rotationAngle))
                             .animation(.easeInOut(duration: 0.5), value: rotationAngle)
                     }
-                    Image("BuildingE1")
-                        .resizable()
-                        .cornerRadius(20)
-                        .frame(width: 110, height: 110)
-                        .padding(20)
-                        .rotationEffect(.degrees(rotationAngle))
-                        .animation(.easeInOut(duration: 0.5), value: rotationAngle)
+                    
+                    Spacer()
                     
                     Button(action: {
                         isDocumentPickerPresented = true
@@ -86,6 +89,8 @@ struct viewAR: View {
                             .scaledToFit()
                             .frame(width: 50, height: 50)
                             .foregroundColor(.indigo)
+                            .rotationEffect(.degrees(rotationAngle))
+                            .animation(.easeInOut(duration: 0.5), value: rotationAngle)
                     }
                     .fileImporter(
                         isPresented: $isDocumentPickerPresented,
