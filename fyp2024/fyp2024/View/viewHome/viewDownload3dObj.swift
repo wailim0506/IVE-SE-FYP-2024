@@ -14,6 +14,7 @@ struct viewDownload3dObj: View {
     var description: String
     var downloadLink: String
     
+    @State private var count = 0
     @State private var downloadedFileURL: URL?
     @State private var showDocumentPicker = false
     
@@ -67,17 +68,45 @@ struct viewDownload3dObj: View {
                                         RoundedRectangle(cornerRadius: 10)
                                             .foregroundStyle(Color.colorDarkLofiPink)
                                             .opacity(0.9)
-                                            .frame(width: 120, height: 30)
+                                            .frame(width: 125, height: 30)
                                             .overlay {
                                                 HStack {
-                                                    Text("Download")
-                                                        .foregroundStyle(Color.white)
-                                                        .font(.subheadline)
-                                                    
-                                                    Image(systemName: "arrow.down.circle")
-                                                        .resizable()
-                                                        .foregroundStyle(Color.white)
-                                                        .frame(width: 20, height: 20)
+                                                    if(checkValid(fileName: downloadLink)){
+                                                        HStack {
+                                                            Spacer()
+                                                            Text("View")
+                                                                .foregroundStyle(Color.white)
+                                                                .font(.subheadline)
+                                                            Spacer().frame(width: 10)
+                                                            Image(systemName: "camera.filters")
+                                                                .resizable()
+                                                                .foregroundStyle(Color.white)
+                                                                .frame(width: 20, height: 20)
+                                                            Spacer()
+                                                        }
+                                                        Spacer()
+                                                        Button(action: {
+                                                            print("Delete button tapped")
+                                                        }) {
+                                                            Image(systemName: "trash")
+                                                                .resizable()
+                                                                .foregroundStyle(Color.white)
+                                                                .frame(width: 20, height: 20)
+                                                                .padding(5)
+                                                                .background(
+                                                                    RoundedRectangle(cornerRadius: 6)
+                                                                        .foregroundStyle(Color.red.opacity(0.8))
+                                                                )
+                                                        }
+                                                    } else {
+                                                        Text("Download")
+                                                            .foregroundStyle(Color.white)
+                                                            .font(.subheadline)
+                                                        Image(systemName: "arrow.down.circle")
+                                                            .resizable()
+                                                            .foregroundStyle(Color.white)
+                                                            .frame(width: 20, height: 20)
+                                                    }
                                                 }
                                             }
                                         
@@ -173,7 +202,20 @@ func downloadFile(downloadLink: String, completion: @escaping (Bool) -> Void){
     task.resume()
 }
 
+//Check whether file is exists
+func checkValid(fileName: String) -> Bool {
+    var exists = false
 
+    guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+        return exists
+    }
+    let folderURL = documentsDirectory.appendingPathComponent("model")
+    let fileURL = folderURL.appendingPathComponent(fileName)
+    
+    exists = FileManager.default.fileExists(atPath: fileURL.path)
+    
+    return exists
+}
 
 
 //BS Backup System

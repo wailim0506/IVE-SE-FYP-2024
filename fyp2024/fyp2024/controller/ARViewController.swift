@@ -74,25 +74,43 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
     }
     
     func createObject(at position: SCNVector3) {
-        // Load your 3D model from the .scn file
-        guard let objectScene = SCNScene(named: "art.scnassets/buildingE1.scn") else { return }
+        // Load the scene using the file URL from Documents directory
+        guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+            print("Unable to access documents directory")
+            return
+        }
         
-        objNo = (objNo < 3) ? (objNo + 1) : 1;
+        let fileURL = documentsDirectory
+            .appendingPathComponent("model")
+            .appendingPathComponent("jumbo_ship_night.scn")
         
-        // Assuming your model has a root node that you want to use directly
+        guard FileManager.default.fileExists(atPath: fileURL.path) else {
+            print("File doesn't exist at: \(fileURL.path)")
+            return
+        }
+        
+        guard let objectScene = try? SCNScene(url: fileURL, options: nil) else {
+            print("Failed to load scene from: \(fileURL.path)")
+            return
+        }
+        
+        // Increment object counter
+        objNo = (objNo < 3) ? (objNo + 1) : 1
+        
+        // Clone the root node
         let objectNode = objectScene.rootNode.clone()
         
-        // Set the position of the object node
+        // Configure the node
         objectNode.position = position
-        
         objectNode.scale = SCNVector3(objectSize, objectSize, objectSize)
         
-        // Add the object to the scene
+        // Add to scene
         sceneView.scene.rootNode.addChildNode(objectNode)
         
-        // Store a reference to the last added object
+        // Store reference
         lastAddedObject = objectNode
         
+        print("Object created successfully at position: \(position)")
     }
     
     //Set the model name
