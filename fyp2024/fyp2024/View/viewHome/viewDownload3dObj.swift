@@ -87,6 +87,7 @@ struct viewDownload3dObj: View {
                                                         Spacer()
                                                         Button(action: {
                                                             print("Delete button tapped")
+                                                            deleteFile(fileName: downloadLink)
                                                         }) {
                                                             Image(systemName: "trash")
                                                                 .resizable()
@@ -215,6 +216,25 @@ func checkValid(fileName: String) -> Bool {
     exists = FileManager.default.fileExists(atPath: fileURL.path)
     
     return exists
+}
+
+//Delete file
+func deleteFile(fileName: String) -> Bool {
+    var deleted = false
+    guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+        return deleted
+    }
+    let folderURL = documentsDirectory.appendingPathComponent("model")
+    let fileURL = folderURL.appendingPathComponent(fileName)
+    
+    do {
+        try FileManager.default.removeItem(at: fileURL)
+        deleted = true
+    } catch {
+        print("Error deleting file: \(error.localizedDescription)")
+    }
+    
+    return deleted
 }
 
 
