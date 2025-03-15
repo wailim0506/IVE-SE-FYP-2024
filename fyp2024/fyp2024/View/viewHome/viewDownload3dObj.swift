@@ -109,7 +109,7 @@ struct viewDownload3dObj: View {
 
 //Download file to 3D -> application/document/model, IMG -> application/document/model/img
 func downloadFile(downloadLink: String, completion: @escaping (Bool) -> Void){
-    guard let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/uploads/Model/Model/\(downloadLink)") else {
+    guard let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/uploads/Model/Model/forIOS/\(downloadLink)") else {
         completion(false)
         return
     }
