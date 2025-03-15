@@ -26,9 +26,9 @@ class hotSpotController
         }
     }
 
-    public function editHotSpot($id, $name, $location)
+    public function editHotSpot($id, $name)
     {
-        if ($this->hotSpotModel->editHotSpot($id, $name, $location)) {
+        if ($this->hotSpotModel->editHotSpot($id, $name)) {
             echo "<script>console.log('Tourist place updated successfully!');</script>";
             echo "<script>location.href='hotSpot.php?alert=editSuccess&id={$id}';</script>";
         } else {
@@ -42,10 +42,10 @@ class hotSpotController
         return "H" . str_pad($newID, 5, "0", STR_PAD_LEFT);
     }
 
-    public function addHotSpot($imageName, $tmp_name, $addImageName, $name, $location, $description)
+    public function addHotSpot($imageName, $tmp_name, $addImageName, $name, $description)
     {
         $newID = $this->getNewID();
-        if ($this->hotSpotModel->addHotSpot($newID, $imageName, $tmp_name, $addImageName, $name, $location, $description)) {
+        if ($this->hotSpotModel->addHotSpot($newID, $imageName, $tmp_name, $addImageName, $name, $description)) {
             echo "<script>console.log('Hot Spot added successfully!');</script>";
             echo "<script>location.href='hotSpot.php?alert=addSuccess&id={$newID}';</script>";
         } else {
