@@ -88,20 +88,20 @@ struct viewDiscover: View {
             
         }.onAppear{
             location.getHotSpot()
-            //Load old Pins
-            if(location.fileExists()){
-               if let loadedHotSpots = location.readLocalData(){
-                    hotSpots = loadedHotSpots}
+            // Load old Pins
+            if location.fileExists() {
+                if let loadedHotSpots = location.readLocalData() {
+                    hotSpots = loadedHotSpots.filter { $0.status == "active" }
+                }
             }
-            
-            //Update Pins
+
+            // Update Pins
             DispatchQueue.main.asyncAfter(deadline: .now() + 15.0) {
                 if let loadedHotSpots = location.readLocalData() {
-                    hotSpots = loadedHotSpots
+                    hotSpots = loadedHotSpots.filter { $0.status == "active" }
                 }
             }
         }
-        
     }
     
     private func updateLoc() {

@@ -19,6 +19,7 @@ struct mapPin: Identifiable, Codable {
     let name: String
     let latitude: String
     let longitude: String
+    let status: String
     
     var coordinate: CLLocationCoordinate2D {
         guard let lat = Double(latitude), let lon = Double(longitude) else {
@@ -31,5 +32,6 @@ struct mapPin: Identifiable, Codable {
         case name = "Name"
         case latitude
         case longitude
+        case status = "Status"
     }
 }
