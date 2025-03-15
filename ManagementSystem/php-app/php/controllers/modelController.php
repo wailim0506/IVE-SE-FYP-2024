@@ -25,7 +25,7 @@ class modelController
                 echo "<td class='id align-middle text-center'>" . $row['ModelID'] . "</td>";
                 echo "<td class='align-middle text-center name'>" . $row['ModelName'] . "</td>";
                 echo "<td class='preview text-center'><img style='height: 90px' src='../uploads/Model/Preview/" . $row['PreviewImgName'] . "'></td>";
-                echo "<td class='align-middle text-center description'>" . $row['Description'] . "</td>";
+                echo "<td class='align-middle text-center description'>" . $row['description'] . "</td>";
                 echo "<td class='align-middle text-center'>";
                 echo "<div class='action-buttons'>";
                 echo "<button class='btn btn-warning btn-sm editBtn' data-bs-toggle='modal' data-bs-target='#EditModal'>Edit<i class='material-icons'>edit</i></button>";
