@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: db:3306
--- Generation Time: Mar 15, 2025 at 07:39 AM
+-- Generation Time: Mar 15, 2025 at 08:37 AM
 -- Server version: 9.1.0
 -- PHP Version: 8.2.8
 
@@ -107,6 +107,7 @@ CREATE TABLE `model` (
   `ModelID` char(6) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `ModelName` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `ModelFileName` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `ModelFileNameForIos` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
   `PreviewImgName` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `description` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `Status` enum('active','deleted') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL
@@ -116,14 +117,14 @@ CREATE TABLE `model` (
 -- Dumping data for table `model`
 --
 
-INSERT INTO `model` (`ModelID`, `ModelName`, `ModelFileName`, `PreviewImgName`, `description`, `Status`) VALUES
-('M00001', 'Balloon', 'M00001_Balloon.glb', 'M00001_Balloon.png', 'Colorful inflatable balloon with string and shiny surface.', 'active'),
-('M00002', 'AeroBoat', 'M00002_AeroBoat.glb', 'M00002_AeroBoat.png', 'Sleek futuristic boat with aerodynamic design and advanced features.', 'active'),
-('M00003', 'test001', 'M00003_test001.glb', 'M00003_test001.png', 'This is testing', 'deleted'),
-('M00004', 'Jumbo Kingdom(Night)', 'jumbo_ship_night.glb', 'JumboFloatingRestaurant.jpg', 'Rediscover the Jumbo Kingdom at night !', 'active'),
-('M00005', 'Jumbo Kingdom(Day)', 'jumbo_ship_day.glb', 'JumboFloatingRestaurant.jpg', 'Jumbo Kingdom in daytimes.', 'active'),
-('M00006', 'Star Ferry', 'M00006_Star Ferry.glb', 'M00006_Star Ferry.png', 'Iconic green and white ferry with double decks.', 'active'),
-('M00007', 'Neon Sign', 'M00007_Neon Sign.glb', 'M00007_Neon Sign.png', 'Colorful glowing 3D neon sign design.', 'active');
+INSERT INTO `model` (`ModelID`, `ModelName`, `ModelFileName`, `ModelFileNameForIos`, `PreviewImgName`, `description`, `Status`) VALUES
+('M00001', 'Balloon', 'M00001_Balloon.glb', NULL, 'M00001_Balloon.png', 'Colorful inflatable balloon with string and shiny surface.', 'active'),
+('M00002', 'AeroBoat', 'M00002_AeroBoat.glb', NULL, 'M00002_AeroBoat.png', 'Sleek futuristic boat with aerodynamic design and advanced features.', 'active'),
+('M00003', 'test001', 'M00003_test001.glb', NULL, 'M00003_test001.png', 'This is testing', 'deleted'),
+('M00004', 'Jumbo Kingdom(Night)', 'jumbo_ship_night.glb', NULL, 'JumboFloatingRestaurant.jpg', 'Rediscover the Jumbo Kingdom at night !', 'active'),
+('M00005', 'Jumbo Kingdom(Day)', 'jumbo_ship_day.glb', NULL, 'JumboFloatingRestaurant.jpg', 'Jumbo Kingdom in daytimes.', 'active'),
+('M00006', 'Star Ferry', 'M00006_Star Ferry.glb', NULL, 'M00006_Star Ferry.png', 'Iconic green and white ferry with double decks.', 'active'),
+('M00007', 'Neon Sign', 'M00007_Neon Sign.glb', NULL, 'M00007_Neon Sign.png', 'Colorful glowing 3D neon sign design.', 'active');
 
 -- --------------------------------------------------------
 
