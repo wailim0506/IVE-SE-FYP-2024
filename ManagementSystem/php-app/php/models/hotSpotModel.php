@@ -22,12 +22,12 @@ class hotSpotModel
         }
     }
 
-    public function editHotSpot($id, $name, $location): bool
+    public function editHotSpot($id, $name): bool
     {
-        $sql = "UPDATE hot_spot SET Name=?, Location=? WHERE HotSpotID=?";
+        $sql = "UPDATE hot_spot SET Name=? WHERE HotSpotID=?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, 'sss', $name, $location, $id);
+            mysqli_stmt_bind_param($stmt, 'ss', $name, $id);
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
@@ -49,7 +49,7 @@ class hotSpotModel
         return $row['total'];
     }
 
-    public function addHotSpot($newID, $imageName, $tmp_name, $addImageName, $name, $location, $description)
+    public function addHotSpot($newID, $imageName, $tmp_name, $addImageName, $name,$description)
     {
         $uploads_dir = '../uploads/HotSpot';
         $file_name = "";
@@ -64,10 +64,10 @@ class hotSpotModel
             echo "<script>console.log('Error: " . print_r($_FILES['addImage']['error'], true) . "');</script>";
         }
 
-        $sql = "INSERT INTO hot_spot (HotSpotID, name, location, description, coverImage) VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO hot_spot (HotSpotID, name, description, coverImage) VALUES (?, ?, ?, ?, ?)";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, 'sssss', $newID, $name, $location, $description, $file_name);
+            mysqli_stmt_bind_param($stmt, 'ssss', $newID, $name, $description, $file_name);
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;

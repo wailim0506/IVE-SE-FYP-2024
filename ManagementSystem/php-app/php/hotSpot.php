@@ -15,18 +15,18 @@ $hotSpotController = new hotSpotController($conn);
 ?>
 
 <?php
-if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['addDescription']) && isset($_FILES['addImage'])) {
+if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES['addImage'])) {
     $name = $_POST['addName'];
-    $location = $_POST['addLocation'];
+    //$location = $_POST['addLocation'];
     $description = $_POST['addDescription'];
 
-    $hotSpotController->addHotSpot($_FILES['addImage']['name'], $_FILES['addImage']['tmp_name'], $_POST['addImageName'], $name, $location, $description);
-} elseif (isset($_POST['editID']) && isset($_POST['editName']) && isset($_POST['editLocation'])) {
+    $hotSpotController->addHotSpot($_FILES['addImage']['name'], $_FILES['addImage']['tmp_name'], $_POST['addImageName'], $name,$description);
+} elseif (isset($_POST['editID']) && isset($_POST['editName']) ) {
     $id = $_POST['editID'];
     $name = $_POST['editName'];
-    $location = $_POST['editLocation'];
+    //$location = $_POST['editLocation'];
 
-    $hotSpotController->editHotSpot($id, $name, $location);
+    $hotSpotController->editHotSpot($id, $name);
 } else if (isset($_GET['del'])) {
     $id = $_GET['del'];
 
@@ -165,9 +165,22 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                                     <input type="text" class="form-control" id="addName" name="addName" required>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="addLocation" class="form-label">Location:</label>
-                                    <input type="text" class="form-control" id="addLocation" name="addLocation"
-                                           required>
+                                    <div class="w-100 d-flex justify-content-between">
+                                        <label for="addLatitude" class="form-label text-start">Coordinates:</label>
+                                        <div class="text-end">
+                                            <button type="button" class="btn btn-secondary btn-sm mb-1" id="getCoordinateBtn">
+                                                Get Coordinate
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="input-group mb-2">
+                                        <span class="input-group-text" style="width: 100px;">Latitude</span>
+                                        <input type="number" step="any" class="form-control" id="addLatitude" name="addLatitude" placeholder="e.g., 22.3193" required>
+                                    </div>
+                                    <div class="input-group mb-2">
+                                        <span class="input-group-text" style="width: 100px;">Longitude</span>
+                                        <input type="number" step="any" class="form-control" id="addLongitude" name="addLongitude" placeholder="e.g., 114.1694" required>
+                                    </div>
                                 </div>
                                 <div class="mb-3">
                                     <div class="w-100 d-flex justify-content-between">
@@ -244,11 +257,11 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                                     <label for="editName" class="form-label">Hot Spot Name</label>
                                     <input type="text" class="form-control" id="editName" name="editName" required>
                                 </div>
-                                <div class="mb-3">
+                                <!-- <div class="mb-3">
                                     <label for="editLocation" class="form-label">Location</label>
                                     <input type="text" class="form-control" id="editLocation" name="editLocation"
                                            required>
-                                </div>
+                                </div> -->
                                 <div class="d-flex justify-content-end">
                                     <button type="submit" class="btn btn-primary">Save Changes</button>
                                 </div>
