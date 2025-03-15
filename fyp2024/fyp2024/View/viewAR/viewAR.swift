@@ -18,7 +18,7 @@ struct viewAR: View {
     
     init(ObjectName: String) {
         self.ObjectName = ObjectName
-        setObject() // Call the setObject method upon initialization
+        arViewController.setObject(name: ObjectName)
     }
     
     var body: some View {
@@ -102,7 +102,7 @@ struct viewAR: View {
                         }
                     }
                 }
-                .frame(width: .infinity)
+                .frame(width: 300, height: 100)
             }
         }.onReceive(NotificationCenter.default.publisher(for: UIDevice.orientationDidChangeNotification)) { _ in
             
@@ -121,11 +121,6 @@ struct viewAR: View {
     //If value chagne call the method and update data
     func sliderValueChanged(_ value: Double) {
         arViewController.setSize(size: value)
-    }
-    
-    //Set the ObjectModel
-    func setObject(){
-        arViewController.setObject(name:self.ObjectName)
     }
 }
 

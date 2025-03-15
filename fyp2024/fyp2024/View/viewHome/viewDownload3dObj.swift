@@ -16,6 +16,7 @@ struct viewDownload3dObj: View {
     
     @State private var needsRefresh = false
     @State private var downloadedFileURL: URL?
+    @State private var isARViewPresented = false
 //    @State private var showDocumentPicker = false
     
     var body: some View {
@@ -59,20 +60,10 @@ struct viewDownload3dObj: View {
                                             }
                                         }else{
                                             print("View button tapped")
-                                            
+                                            isARViewPresented.toggle()
                                         }
-//                                        downloadFile(from: "http://\(ApiConfig.shared.baseURL):8000/uploads/Model/Model/\(downloadLink)") { url in
-//                                            if let url = url {
-//                                                DispatchQueue.main.async {
-//                                                    print("Download completed, showing document picker")
-//                                                    self.downloadedFileURL = url
-//                                                    self.showDocumentPicker = true
-//                                                }
-//                                            } else {
-//                                                print("Download failed")
-//                                            }
-//                                        }
-                                    }) {
+                                    })
+                                    {
                                         RoundedRectangle(cornerRadius: 10)
                                             .foregroundStyle(Color.colorDarkLofiPink)
                                             .opacity(0.9)
@@ -125,19 +116,15 @@ struct viewDownload3dObj: View {
                                                     }
                                                 }
                                             }
-                                        
                                     }
-                                    
-//                                    if let downloadedFileURL = downloadedFileURL {
-//                                        Text("File downloaded to: \(downloadedFileURL.path)")
-//                                            .foregroundStyle(.secondary)
-//                                            .font(.footnote)
-//                                    }
                                 }
                             }
                             .padding(.vertical, 4)
                             .padding(.horizontal, 12)
-
+                        }
+                        //Open AR when "View" clicked
+                        .fullScreenCover(isPresented: $isARViewPresented) {
+                            viewAR(ObjectName: downloadLink)
                         }
                 } placeholder: {
                     ProgressView()
@@ -145,11 +132,6 @@ struct viewDownload3dObj: View {
             }
         }
         .id(needsRefresh)
-//        .sheet(isPresented: $showDocumentPicker) {
-//            if let downloadedFileURL = downloadedFileURL {
-//                DocumentPicker(fileURL: downloadedFileURL)
-//            }
-//        }
     }
 }
 
