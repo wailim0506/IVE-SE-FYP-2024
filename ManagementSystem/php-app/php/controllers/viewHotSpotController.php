@@ -38,4 +38,24 @@ class viewHotSpotController
     {
         return $this->hotSpotModel->getOneHotSpot($id);
     }
+
+    public function renameHotSpot($id, $name)
+    {
+        if ($this->hotSpotModel->updateName($id, $name)) {
+            echo "<script>location.href='viewHotSpot.php?id={$id}&alert=name';</script>";
+        } else {
+            echo "<script>alert('Error updating name')</script>";
+        }
+    }
+
+    public function updateCoordinate($id, $latitude, $longitude)
+    {
+        $latitude = (string) $latitude;
+        $longitude = (string) $longitude;
+        if ($this->hotSpotModel->updateCoor($id, $latitude, $longitude)) {
+            echo "<script>location.href='viewHotSpot.php?id={$id}&alert=coor';</script>";
+        } else {
+            echo "<script>alert('Error updating coordinate')</script>";
+        }
+    }
 }

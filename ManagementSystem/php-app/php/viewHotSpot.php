@@ -74,11 +74,40 @@ if (isset($_GET['id'])) {
         $viewHotSpotController->updateDesc($id, $desc);
     }
 
+    if (isset($_POST['editName'])) {
+        $name = $_POST['editName'];
+        $viewHotSpotController->renameHotSpot($id, $name);
+    }
+
+    if (isset($_POST['editLat']) && isset($_POST['editLong'])) {
+        $latitude = $_POST['editLat'];
+        $longitude = $_POST['editLong'];
+        $viewHotSpotController->updateCoordinate($id, $latitude, $longitude);
+    }
+
     if (isset($_GET['alert'])) {
         $alert = $_GET['alert'];
         if ($alert == 'desc') {
             echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
             echo " Description updated successfully!";
+            echo "</div>";
+            echo "<script>
+                setTimeout(function() {
+                    document.querySelector('.alert').classList.remove('show');
+                }, 2000);
+            </script>";
+        }elseif ($alert == 'name') {
+            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo " Name updated successfully!";
+            echo "</div>";
+            echo "<script>
+                setTimeout(function() {
+                    document.querySelector('.alert').classList.remove('show');
+                }, 2000);
+            </script>";
+        }elseif ($alert == 'coor') {
+            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo " Coordinate updated successfully!";
             echo "</div>";
             echo "<script>
                 setTimeout(function() {
@@ -181,11 +210,16 @@ if (isset($_GET['id'])) {
                         <h5>Hot Spot ID</h5>
                         <p><?php echo $place['HotSpotID']; ?></p>
 
-                        <h5>Name</h5>
+                        <h5>Name
+                            <i class='material-icons ms-2' style='font-size:inherit;cursor:pointer'
+                               data-bs-toggle="modal" data-bs-target="#EditNameModal">edit</i></h5>
                         <p><?php echo $place['Name']; ?></p>
 
-                        <!-- <h5>Location</h5> -->
-                        <!-- <p><?php //echo $place['Location']; ?></p> -->
+                        <h5>Coordinate
+                            <i class='material-icons ms-2' style='font-size:inherit;cursor:pointer'
+                               data-bs-toggle="modal" data-bs-target="#EditCoorModal">edit</i>
+                        </h5>
+                        <p><?php echo $place['latitude']; ?>, <?php echo $place['longitude']; ?></p>
 
                         <h5>
                             Description
@@ -356,6 +390,88 @@ if (isset($_GET['id'])) {
     </div>
 </div>
 
+<!-- Edit Name Modal -->
+<div class="modal fade" id="EditNameModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Name of <?php echo htmlspecialchars($place['Name']); ?></h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <!-- Modal body -->
+            <div class="modal-body text-center">
+                <?php
+                echo "<form action='viewHotSpot.php?id={$id}' method='post'>";
+                ?>
+                <input type="hidden" name="id" value="<?php echo $id; ?>">
+
+                <div class="mb-3">
+                    <div class="w-100 d-flex justify-content-between">
+                        <label for="editName" class="form-label text-start">Name:</label>
+                    </div>
+                    <div class="position-relative">
+                        <input class="form-control" id="editName" name="editName" value="<?php echo htmlspecialchars($place['Name']); ?>"
+                               required>
+                    </div>
+                </div>
+
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Edit Coordinate Modal -->
+<div class="modal fade" id="EditCoorModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Coordinate of <?php echo htmlspecialchars($place['Name']); ?></h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <!-- Modal body -->
+            <div class="modal-body text-center">
+                <?php
+                echo "<form action='viewHotSpot.php?id={$id}' method='post'>";
+                ?>
+                <input type="hidden" name="id" value="<?php echo $id; ?>">
+
+                <div class="mb-3">
+                    <div class="w-100 d-flex justify-content-between">
+                        <label for="editLat" class="form-label text-start">Latitude:</label>
+                    </div>
+                    <div class="position-relative">
+                        <input class="form-control" id="editLat" type="number" step="any" name="editLat" value="<?php echo htmlspecialchars($place['latitude']); ?>"
+                               required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="w-100 d-flex justify-content-between">
+                        <label for="editLong" class="form-label text-start">Longitude:</label>
+                    </div>
+                    <div class="position-relative">
+                        <input class="form-control" type="number" step="any" id="editLong" name="editLong" value="<?php echo htmlspecialchars($place['longitude']); ?>"
+                               required>
+                    </div>
+                </div>
+
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 <style>
     .dot-flashing {
         position: relative;
