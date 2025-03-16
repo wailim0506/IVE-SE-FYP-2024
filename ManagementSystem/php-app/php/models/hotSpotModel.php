@@ -49,7 +49,7 @@ class hotSpotModel
         return $row['total'];
     }
 
-    public function addHotSpot($newID, $imageName, $tmp_name, $addImageName, $name,$description, $latitude, $longitude): bool
+    public function addHotSpot($newID, $imageName, $tmp_name, $addImageName, $name, $description, $latitude, $longitude): bool
     {
         $uploads_dir = '../uploads/HotSpot';
         $file_name = "";
@@ -186,5 +186,16 @@ class hotSpotModel
         } else {
             return false;
         }
+    }
+
+    public function getAllHotSpotLatLng(): array
+    {
+        $sql = "SELECT HotSpotID, Name, latitude, longitude FROM hot_spot WHERE status='active'";
+        $result = mysqli_query($this->conn, $sql);
+        $hotSpots = [];
+        while ($row = mysqli_fetch_assoc($result)) {
+            $hotSpots[] = $row;
+        }
+        return $hotSpots;
     }
 }

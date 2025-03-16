@@ -12,6 +12,14 @@ if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
     exit();
 }
 $hotSpotController = new hotSpotController($conn);
+$list = json_decode($hotSpotController->getAllHotSpotLatLng(), true);
+//foreach ($list as $hotSpot) {
+//    $name = $hotSpot['Name'];
+//    $latitude = $hotSpot['latitude'];
+//    $longitude = $hotSpot['longitude'];
+//
+//    echo "Name: $name, Latitude: $latitude, Longitude: $longitude\n";
+//}
 ?>
 
 <?php
@@ -75,6 +83,117 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
     <link rel="stylesheet" href="../css/hotSpot.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <script src="../js/tooltip.js"></script>
+    <style>
+        #map {
+            height: 400px;
+        }
+
+        .price-tag {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .pin-label {
+            background-color: white;
+            color: black;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 3px;
+            margin-bottom: 3px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+            border: 1px solid #ccc;
+        }
+
+        .map-pin {
+            width: 0;
+            height: 0;
+            background: transparent;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 24px solid #E52E2E;
+            position: relative;
+        }
+
+        .map-pin::before {
+            content: "";
+            position: absolute;
+            top: -32px;
+            left: -10px;
+            width: 20px;
+            height: 20px;
+            background-color: #E52E2E;
+            border-radius: 50%;
+        }
+
+        .map-pin::after {
+            content: "";
+            position: absolute;
+            top: -28px;
+            left: -6px;
+            width: 12px;
+            height: 12px;
+            background-color: white;
+            border-radius: 50%;
+        }
+    </style>
+    <script>
+        $(document).ready(function () {
+            let map;
+
+            async function initMap() {
+                const { Map } = await google.maps.importLibrary("maps");
+                const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
+                map = new Map(document.getElementById("map"), {
+                    center: { lat: 22.360418551886752, lng: 114.15750544081983 },
+                    
+                    mapId: "4504f8b37365c3d0",
+                    disableDefaultUI: true,
+                    zoom: 10.7,
+                })
+
+
+                <?php
+                        echo "var locations = [];";
+                        foreach ($list as $hotSpot) {  //$list at top of this file
+                            $name = $hotSpot['Name'];
+                            $latitude = $hotSpot['latitude'];
+                            $longitude = $hotSpot['longitude'];
+                            echo "locations.push({ lat: $latitude, lng: $longitude, name: '$name' });";
+                        }
+                    ?>
+
+
+                locations.forEach(location => {
+                    const markerElement = document.createElement("div");
+                    markerElement.className = "price-tag";
+                    
+                    const label = document.createElement("div");
+                    label.className = "pin-label";
+                    label.textContent = location.name;
+                    
+                    const pin = document.createElement("div");
+                    pin.className = "map-pin";
+                    
+                    markerElement.appendChild(label);
+                    markerElement.appendChild(pin);
+                    
+                    new AdvancedMarkerElement({
+                        map,
+                        position: { lat: location.lat, lng: location.lng },
+                        title: location.name,
+                        content: markerElement
+                    });
+                });
+
+            }
+
+            initMap();
+        });
+    </script>
 
 </head>
 
@@ -111,6 +230,13 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
                         </div>
                     </div>
                     <div class="card-body">
+                        <div id="map"></div>
+
+                        <!-- prettier-ignore -->
+                        <script
+                                src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAp6s5-r-447AdmXd1qHWEYmz1iaMizPEg&callback=initMap&v=weekly&language=en&region=HK"
+                                defer
+                        ></script>
                         <div>
                             <table class="table table-striped">
                                 <thead>

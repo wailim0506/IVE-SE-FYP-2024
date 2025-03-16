@@ -114,4 +114,18 @@ class hotSpotController
             echo "<tr><td colspan='5' class='text-center'>No data found</td></tr>";
         }
     }
+
+    public function getAllHotSpotLatLng()
+    {
+        $hotSpots = $this->hotSpotModel->getAllHotSpotLatLng();
+        $resultCheck = count($hotSpots);
+        echo "<script>console.log($resultCheck);</script>";
+        $result = $hotSpots;
+
+        if ($resultCheck > 0) {
+            return json_encode($result);
+        } else {
+            return "No data found";
+        }
+    }
 }
