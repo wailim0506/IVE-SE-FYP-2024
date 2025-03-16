@@ -86,7 +86,7 @@ struct viewDownload3dObj: View {
                                                         Spacer()
                                                         Button(action: {
                                                             print("Delete button tapped")
-                                                            if(deleteFile(fileName: downloadLink)){
+                                                            if(deleteFile(fileName: downloadLink, imgFile: img)){
                                                                 DispatchQueue.main.async {
                                                                     needsRefresh.toggle()
                                                                 }
@@ -255,19 +255,34 @@ func checkValid(fileName: String) -> Bool {
 }
 
 //Delete file
-func deleteFile(fileName: String) -> Bool {
+func deleteFile(fileName: String, imgFile: String) -> Bool {
     var deleted = false
     guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
         return deleted
     }
-    let folderURL = documentsDirectory.appendingPathComponent("model")
-    let fileURL = folderURL.appendingPathComponent(fileName)
+    
+    let modelFolderURL = documentsDirectory.appendingPathComponent("model")
+    let fileURL = modelFolderURL.appendingPathComponent(fileName)
+    
+    let imgFolderURL = modelFolderURL.appendingPathComponent("img")
+    let imgFileURL = imgFolderURL.appendingPathComponent(imgFile)
     
     do {
-        try FileManager.default.removeItem(at: fileURL)
-        deleted = true
+        //Model
+        if FileManager.default.fileExists(atPath: fileURL.path) {
+            try FileManager.default.removeItem(at: fileURL)
+            deleted = true
+        }
+        
+        //IMG
+        if FileManager.default.fileExists(atPath: imgFileURL.path) {
+            try FileManager.default.removeItem(at: imgFileURL)
+            deleted = true
+        }
+        
     } catch {
         print("Error deleting file: \(error.localizedDescription)")
+        deleted = false
     }
     
     return deleted
