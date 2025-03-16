@@ -29,4 +29,49 @@ $(document).ready(function () {
         }).join(', ');
         $('#fileNames').text(`Selected File: ${fileNames}`);
     });
+
+    $('#getCoordinateBtn').click(async function () {
+        var place = $('#addName').val();
+
+        if (place === '') {
+            alert('Please enter a place name');
+        } else {
+            try {
+                const coordinates = await geocodeAddress(place);
+                if (coordinates) {
+                    $('#addLatitude').val(coordinates.lat);
+                    $('#addLongitude').val(coordinates.lon);
+
+                } else {
+                    console.log("No results found for the given place.");
+                }
+            } catch (error) {
+                console.error("Error fetching coordinates:", error);
+            }
+        }
+    });
+
+    async function geocodeAddress(address) {
+        const url = `https://geocode.maps.co/search?q=${address}&api_key=67d5b4de82adb390148517pahdfb5bd`;
+
+        try {
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            if (data && data.length > 0) {
+                return { lat: data[0]['lat'], lon: data[0]['lon'] };
+            } else {
+                return null;
+            }
+        } catch (error) {
+            console.error("Fetching error:", error);
+            return null; 
+        }
+    }
+
+
 });
