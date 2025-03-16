@@ -10,12 +10,22 @@ import ARKit
 
 class ARViewController: UIViewController, ARSCNViewDelegate {
     var sceneView: ARSCNView!
-    var objNo: Int = 1;
     var objectSize = 0.01;
     var objectName = "";
     
     // Store a reference to the last added object
     var lastAddedObject: SCNNode?
+    
+    //For call in viewDownload3dObj
+    init(objectName: String) {
+        self.objectName = objectName
+        super.init(nibName: nil, bundle: nil)
+    }
+        
+    required init?(coder aDecoder: NSCoder) {
+        self.objectName = ""
+        super.init(coder: aDecoder)
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -82,7 +92,7 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
         
         let fileURL = documentsDirectory
             .appendingPathComponent("model")
-            .appendingPathComponent("jumbo_ship_night.scn")
+            .appendingPathComponent(objectName)
         
         guard FileManager.default.fileExists(atPath: fileURL.path) else {
             print("File doesn't exist at: \(fileURL.path)")
@@ -93,9 +103,6 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
             print("Failed to load scene from: \(fileURL.path)")
             return
         }
-        
-        // Increment object counter
-        objNo = (objNo < 3) ? (objNo + 1) : 1
         
         // Clone the root node
         let objectNode = objectScene.rootNode.clone()

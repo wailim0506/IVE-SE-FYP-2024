@@ -50,7 +50,7 @@ struct viewIntroNObjPage: View {
                     Text("Error: \(error.localizedDescription)")
                 } else {
                     ForEach(models) { model in
-                        viewDownload3dObj(name: model.modelName, image: model.previewImgName, description: model.description, downloadLink: model.modelFileName)
+                        viewDownload3dObj(name: model.modelName, img: model.previewImgName, description: model.description, downloadLink: model.modelFileName)
                     }
                 }
                 

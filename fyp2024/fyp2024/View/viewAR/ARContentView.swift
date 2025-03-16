@@ -9,7 +9,7 @@ import SwiftUI
 import ARKit
 
 struct ARContentView: UIViewControllerRepresentable {
-    @State private var arViewController = ARViewController()
+    @State private var arViewController = ARViewController(objectName:"null")
     
     func makeUIViewController(context: Context) -> ARViewController {
             return arViewController
