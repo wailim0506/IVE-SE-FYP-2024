@@ -91,18 +91,20 @@ struct viewAR: View {
                     }
                     
                     Spacer()
+                    Spacer()
+                    Spacer()
                     
-                    Button(action: {
-                        isDocumentPickerPresented = true
-                    }) {
-                        Image(systemName: "folder")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 50, height: 50)
-                            .foregroundColor(.indigo)
-                            .rotationEffect(.degrees(rotationAngle))
-                            .animation(.easeInOut(duration: 0.5), value: rotationAngle)
-                    }
+//                    Button(action: {
+//                        isDocumentPickerPresented = true
+//                    }) {
+//                        Image(systemName: "folder")
+//                            .resizable()
+//                            .scaledToFit()
+//                            .frame(width: 50, height: 50)
+//                            .foregroundColor(.indigo)
+//                            .rotationEffect(.degrees(rotationAngle))
+//                            .animation(.easeInOut(duration: 0.5), value: rotationAngle)
+//                    }
 //                    .fileImporter(
 //                        isPresented: $isDocumentPickerPresented,
 //                        allowedContentTypes: [.usdz, .init(filenameExtension: "glb")!],

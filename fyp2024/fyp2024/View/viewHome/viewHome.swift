@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct viewHome: View {
-    @State private var isARViewPresented = false
+//    @State private var isARViewPresented = false
     @State private var navigationViewPresented = false
     var body: some View {
         NavigationStack {
@@ -70,12 +70,12 @@ struct viewHome: View {
                                 }
                                 .padding(.leading, 15)
                             }
-                            .onTapGesture {
-                                isARViewPresented = true
-                            }
-                            .fullScreenCover(isPresented: $isARViewPresented) {
-                                viewAR(ObjectName: "Null", IMGName: "Null")
-                            }
+//                            .onTapGesture {
+//                                isARViewPresented = true
+//                            }
+//                            .fullScreenCover(isPresented: $isARViewPresented) {
+//                                viewAR(ObjectName: "Null", IMGName: "Null")
+//                            }
                             
                     Spacer()
                     
