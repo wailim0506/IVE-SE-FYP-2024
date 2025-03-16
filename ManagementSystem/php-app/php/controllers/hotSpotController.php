@@ -42,10 +42,10 @@ class hotSpotController
         return "H" . str_pad($newID, 5, "0", STR_PAD_LEFT);
     }
 
-    public function addHotSpot($imageName, $tmp_name, $addImageName, $name, $description)
+    public function addHotSpot($imageName, $tmp_name, $addImageName, $name, $description, $latitude, $longitude)
     {
         $newID = $this->getNewID();
-        if ($this->hotSpotModel->addHotSpot($newID, $imageName, $tmp_name, $addImageName, $name, $description)) {
+        if ($this->hotSpotModel->addHotSpot($newID, $imageName, $tmp_name, $addImageName, $name, $description, $latitude, $longitude)) {
             echo "<script>console.log('Hot Spot added successfully!');</script>";
             echo "<script>location.href='hotSpot.php?alert=addSuccess&id={$newID}';</script>";
         } else {

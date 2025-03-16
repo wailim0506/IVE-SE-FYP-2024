@@ -44,14 +44,17 @@ $(document).ready(function () {
 
                 } else {
                     console.log("No results found for the given place.");
+                    alert("Please revise the place name.");
                 }
             } catch (error) {
                 console.error("Error fetching coordinates:", error);
+                alert("Please try again.");
             }
         }
     });
 
     async function geocodeAddress(address) {
+        address += ' Hong Kong';
         const url = `https://geocode.maps.co/search?q=${address}&api_key=67d5b4de82adb390148517pahdfb5bd`;
 
         try {
@@ -69,7 +72,7 @@ $(document).ready(function () {
             }
         } catch (error) {
             console.error("Fetching error:", error);
-            return null; 
+            return null;
         }
     }
 

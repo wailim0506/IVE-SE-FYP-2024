@@ -15,12 +15,14 @@ $hotSpotController = new hotSpotController($conn);
 ?>
 
 <?php
-if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES['addImage'])) {
+if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES['addImage']) && isset($_POST['addLatitude']) && isset($_POST['addLongitude'])) {
     $name = $_POST['addName'];
     //$location = $_POST['addLocation'];
     $description = $_POST['addDescription'];
+    $latitude = $_POST['addLatitude'];
+    $longitude = $_POST['addLongitude'];
 
-    $hotSpotController->addHotSpot($_FILES['addImage']['name'], $_FILES['addImage']['tmp_name'], $_POST['addImageName'], $name,$description);
+    $hotSpotController->addHotSpot($_FILES['addImage']['name'], $_FILES['addImage']['tmp_name'], $_POST['addImageName'], $name,$description, $latitude, $longitude);
 } elseif (isset($_POST['editID']) && isset($_POST['editName']) ) {
     $id = $_POST['editID'];
     $name = $_POST['editName'];

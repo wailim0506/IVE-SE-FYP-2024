@@ -49,7 +49,7 @@ class hotSpotModel
         return $row['total'];
     }
 
-    public function addHotSpot($newID, $imageName, $tmp_name, $addImageName, $name,$description)
+    public function addHotSpot($newID, $imageName, $tmp_name, $addImageName, $name,$description, $latitude, $longitude): bool
     {
         $uploads_dir = '../uploads/HotSpot';
         $file_name = "";
@@ -64,10 +64,10 @@ class hotSpotModel
             echo "<script>console.log('Error: " . print_r($_FILES['addImage']['error'], true) . "');</script>";
         }
 
-        $sql = "INSERT INTO hot_spot (HotSpotID, name, description, coverImage) VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO hot_spot (HotSpotID, name, description, coverImage,latitude,longitude,altitude) VALUES (?, ?, ?, ?, ?, ?, 0)";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, 'ssss', $newID, $name, $description, $file_name);
+            mysqli_stmt_bind_param($stmt, 'ssssss', $newID, $name, $description, $file_name, $latitude, $longitude);
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
