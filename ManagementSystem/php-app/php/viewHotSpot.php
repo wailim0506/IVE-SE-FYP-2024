@@ -450,7 +450,7 @@ if (isset($_GET['id'])) {
         Paragraph 4 (Practical Info): Include best time to visit, entry fees, and travel tips.
 
         Paragraph 5 (Call to Action): End with a persuasive reason to visit and a memorable closing line."
-        no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, the max output token is 8K, write as long as possibe but dont exceed it (8K max token output)`;
+        no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, write 250 - 300 words in total`;
 
         const api1Payload = {
             method: 'POST',
