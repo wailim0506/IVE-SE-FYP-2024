@@ -154,15 +154,15 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
                     disableDefaultUI: true,
                     zoom: 10.7,
                 })
-
-
+                
                 <?php
                         echo "var locations = [];";
                         foreach ($list as $hotSpot) {  //$list at top of this file
                             $name = $hotSpot['Name'];
                             $latitude = $hotSpot['latitude'];
                             $longitude = $hotSpot['longitude'];
-                            echo "locations.push({ lat: $latitude, lng: $longitude, name: '$name' });";
+                            $radius = $hotSpot['Scope'];
+                            echo "locations.push({ lat: $latitude, lng: $longitude, name: '$name' , radius: '$radius'});";
                         }
                     ?>
 
@@ -186,6 +186,18 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
                         position: { lat: location.lat, lng: location.lng },
                         title: location.name,
                         content: markerElement
+                    });
+
+                    // Draw circle
+                    const cityCircle = new google.maps.Circle({
+                        strokeColor: "#FF0000",
+                        strokeOpacity: 0.8,
+                        strokeWeight: 2,
+                        fillColor: "#FF0000",
+                        fillOpacity: 0.35,
+                        map: map,  // Explicitly set map
+                        center: { lat: location.lat, lng: location.lng },
+                        radius: Number(location.radius) // Ensure radius is a number in meters
                     });
                 });
 

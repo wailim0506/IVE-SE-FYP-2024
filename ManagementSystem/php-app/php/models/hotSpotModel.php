@@ -190,7 +190,7 @@ class hotSpotModel
 
     public function getAllHotSpotLatLng(): array
     {
-        $sql = "SELECT HotSpotID, Name, latitude, longitude FROM hot_spot WHERE status='active'";
+        $sql = "SELECT HotSpotID, Name, latitude, longitude, Scope FROM hot_spot WHERE status='active'";
         $result = mysqli_query($this->conn, $sql);
         $hotSpots = [];
         while ($row = mysqli_fetch_assoc($result)) {
