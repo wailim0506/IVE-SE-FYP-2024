@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.2
 -- https://www.phpmyadmin.net/
 --
--- Host: db:3306
--- Generation Time: Mar 16, 2025 at 07:39 AM
--- Server version: 9.1.0
--- PHP Version: 8.2.8
+-- 主机： db:3306
+-- 生成日期： 2025-03-22 15:55:47
+-- 服务器版本： 9.2.0
+-- PHP 版本： 8.2.27
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `fyp2024`
+-- 数据库： `fyp2024`
 --
 CREATE DATABASE IF NOT EXISTS `fyp2024` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE `fyp2024`;
@@ -26,7 +26,7 @@ USE `fyp2024`;
 -- --------------------------------------------------------
 
 --
--- Table structure for table `admin`
+-- 表的结构 `admin`
 --
 
 CREATE TABLE `admin` (
@@ -37,17 +37,16 @@ CREATE TABLE `admin` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `admin`
+-- 转存表中的数据 `admin`
 --
 
 INSERT INTO `admin` (`AdminID`, `UserName`, `Email`, `Password`) VALUES
-('A00001', 'Admin_1', 'admin1@example.com', 'vakwi2P4Fdx7oYBe6tE7kEN0I+hLJLJf4wnjBj/FtO0NnpvsDJIcOqCkAI6wHB3YI4Y='),
-('A00002', 'Admin_2', 'admin2@example.com', 'bP2fSEsrK5gSjU112W7zdRb4QSXg7q/d5PrWIsjoTuFiBrfg1H11qMjztIukZMC7a6I=');
+('A00001', 'Admin_1', 'admin1@example.com', 'vakwi2P4Fdx7oYBe6tE7kEN0I+hLJLJf4wnjBj/FtO0NnpvsDJIcOqCkAI6wHB3YI4Y=');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `audio`
+-- 表的结构 `audio`
 --
 
 CREATE TABLE `audio` (
@@ -61,7 +60,7 @@ CREATE TABLE `audio` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `audio`
+-- 转存表中的数据 `audio`
 --
 
 INSERT INTO `audio` (`AudioID`, `Title`, `FileName`, `FileSize`, `Duration`, `UploadDate`, `Description`) VALUES
@@ -71,7 +70,7 @@ INSERT INTO `audio` (`AudioID`, `Title`, `FileName`, `FileSize`, `Duration`, `Up
 -- --------------------------------------------------------
 
 --
--- Table structure for table `hot_spot`
+-- 表的结构 `hot_spot`
 --
 
 CREATE TABLE `hot_spot` (
@@ -82,55 +81,57 @@ CREATE TABLE `hot_spot` (
   `Status` enum('active','deleted') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `latitude` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `longitude` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `altitude` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL
+  `altitude` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `Scope` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `hot_spot`
+-- 转存表中的数据 `hot_spot`
 --
 
-INSERT INTO `hot_spot` (`HotSpotID`, `Name`, `Description`, `CoverImage`, `Status`, `latitude`, `longitude`, `altitude`) VALUES
-('H00001', 'Hong Kong Disneyland', 'Nestled on Lantau Island, Hong Kong Disneyland is a magical escape where dreams come to life. As the first Disneyland in China, it holds a special place in the hearts of both locals and international visitors. Its iconic Sleeping Beauty Castle, surrounded by lush greenery and the sparkling waters of the South China Sea, creates a fairy-tale setting that captivates visitors of all ages. This enchanting theme park is not just a destination but an experience that brings Disney’s timeless stories to the vibrant heart of Asia.<br />\n<br />\nThree must-see attractions make Hong Kong Disneyland unforgettable. First, the newly reimagined Castle of Magical Dreams stands as a symbol of hope and imagination, featuring stunning architecture inspired by 13 beloved Disney princesses and heroines. Second, Mystic Manor offers a thrilling ride through a mysterious mansion filled with enchanted artifacts and whimsical surprises. Lastly, the Iron Man Experience, a one-of-a-kind Marvel-themed ride, lets you team up with Iron Man to save Hong Kong, blending cutting-edge technology with Disney storytelling.<br />\n<br />\nBeyond the rides, the park offers a variety of activities and experiences. Meet-and-greets with beloved Disney characters, live performances like the “Mickey and the Wondrous Book” stage show, and the dazzling “Disney in the Stars” fireworks display ensure there’s never a dull moment. Seasonal events, such as Halloween and Christmas celebrations, add extra magic to your visit, making each trip unique.<br />\n<br />\nThe best time to visit is during weekdays in autumn (October to December) when the weather is pleasant and crowds are smaller. Tickets start at around HK$639 for adults and HK$475 for children, with discounts available for multi-day passes. To avoid long queues, arrive early and use the Disneyland app to check wait times and show schedules.<br />\n<br />\nStep into a world where fantasy meets reality at Hong Kong Disneyland. Whether you’re reliving childhood memories or creating new ones, this magical kingdom promises an unforgettable adventure. Don’t just dream it—live it!', 'H00001_cover.jpg', 'active', '22.3129715', '114.0387016', '17'),
-('H00002', 'Victoria Peak', 'Victoria Peak, or simply The Peak, is Hong Kongs most iconic landmark, offering breathtaking panoramic views of the city’s skyline, Victoria Harbour, and lush green hills. Rising 552 meters above sea level, this historic site has been a favorite destination since the colonial era, blending natural beauty with urban sophistication. Located on the western half of Hong Kong Island, The Peak is a must-visit for anyone seeking to experience the city’s unique blend of nature and modernity.  <br />\r\n<br />\r\nThe Peak Tower is the centerpiece of the area, housing shops, restaurants, and the world-famous Sky Terrace 428, the highest viewing platform in Hong Kong. Another must-see is the Lion’s Pavilion, a classic viewing spot offering postcard-worthy vistas of the harbor. For nature lovers, the Peak Circle Walk is a scenic trail that winds around the mountain, providing serene views of the surrounding greenery and cityscape.  <br />\r\n<br />\r\nVisitors can enjoy a range of activities, from leisurely strolls along the Peak Trail to immersive guided tours that delve into the area’s history. The Peak Tram, a historic funicular railway, is an experience in itself, offering a steep and thrilling ride to the top. Families can explore Madame Tussauds Hong Kong, located in the Peak Tower, while photography enthusiasts will find endless opportunities to capture the city’s beauty, especially at sunset.  <br />\r\n<br />\r\nThe best time to visit Victoria Peak is during autumn or spring, when the weather is mild and the skies are clear. While access to The Peak is free, the Sky Terrace 428 requires a ticket, and the Peak Tram ride comes with a fee. To avoid crowds, visit early in the morning or late in the evening. Public transportation, including buses and taxis, is readily available for easy access.  <br />\r\n<br />\r\nVictoria Peak is more than just a viewpoint—it’s a gateway to Hong Kong’s soul, where nature and urban life harmoniously collide. Don’t miss the chance to witness the city’s magic from its highest vantage point. Come for the views, stay for the memories.', 'H00002_cover.jpg', 'active', '22.2759027', '114.1352323', '15'),
-('H00003', 'Avenue of Stars', 'The Avenue of Stars in Hong Kong is a glittering tribute to the city’s vibrant film industry and its legendary stars. Nestled along the Victoria Harbour waterfront in Tsim Sha Tsui, this iconic promenade offers breathtaking views of the Hong Kong skyline and serves as a celebration of the city’s cultural heritage. Inspired by Hollywood’s Walk of Fame, it honors icons like Bruce Lee and Jackie Chan, making it a must-visit for movie enthusiasts and tourists alike.<br />\r\n<br />\r\nAmong the top attractions, the Bruce Lee statue stands out as a symbol of martial arts excellence, drawing fans from around the world. The handprint plaques of famous Hong Kong film stars line the walkway, offering a chance to connect with cinematic history. Meanwhile, the Symphony of Lights show, a dazzling multimedia display across the harbor, transforms the avenue into a spectacle of light and sound every evening.<br />\r\n<br />\r\nVisitors can enjoy a leisurely stroll along the waterfront, take photos with the iconic star plaques, or join a guided tour to learn about Hong Kong’s film industry. The avenue often hosts cultural events and exhibitions, adding a dynamic touch to the experience. For a unique perspective, hop on the Star Ferry for a short ride across the harbor, offering stunning views of the skyline and the avenue itself.<br />\r\n<br />\r\nThe best time to visit is during the cooler months from October to March, when the weather is pleasant for outdoor activities. Entry to the Avenue of Stars is free, making it an accessible attraction for all. Arrive in the late afternoon to enjoy the sunset and stay for the Symphony of Lights, which begins at 8 PM. Public transportation, including the MTR and buses, makes reaching the venue easy.<br />\r\n<br />\r\nDon’t miss the chance to walk in the footsteps of cinematic legends and soak in the vibrant energy of Hong Kong’s cultural heart. Whether you’re a film buff or simply seeking a memorable experience, the Avenue of Stars promises an unforgettable journey through the city’s glittering past and present.', 'H00003_cover.jpg', 'active', '22.2930095', '114.1715768', '17.65'),
-('H00004', 'Ocean Park', 'Nestled between the lush hills of southern Hong Kong Island and the sparkling South China Sea, Ocean Park Hong Kong is a world-renowned marine-themed park that seamlessly blends natural beauty with thrilling entertainment. Since its opening in 1977, it has become an iconic destination, offering visitors a unique mix of education, conservation, and adventure. Its stunning waterfront location and breathtaking views make it a must-visit for travelers seeking an unforgettable experience.<br />\r\n<br />\r\nThe park boasts several must-see attractions, starting with the Grand Aquarium, home to over 5,000 fish and showcasing the wonders of the underwater world. Another highlight is the iconic cable car ride, which offers panoramic views of the park and the surrounding sea. For thrill-seekers, the Hair Raiser roller coaster, perched on a cliffside, delivers adrenaline-pumping excitement with a backdrop of ocean vistas.<br />\r\n<br />\r\nOcean Park is not just about sightseeing; it’s packed with activities for all ages. Animal lovers can enjoy up-close encounters with pandas, penguins, and dolphins, while interactive exhibits educate visitors on marine conservation. Families can participate in seasonal festivals, live shows, and hands-on workshops, ensuring there’s always something new to discover.<br />\r\n<br />\r\nThe best time to visit is during weekdays or off-peak seasons to avoid crowds. Tickets cost around HK$498 for adults and HK$249 for children, with discounts available online. The park is easily accessible by MTR or bus, and arriving early ensures you make the most of your day. Don’t forget to wear comfortable shoes and bring sunscreen!<br />\r\n<br />\r\nOcean Park Hong Kong is more than just a theme park—it’s a celebration of nature, wildlife, and adventure. Whether you’re seeking thrills, relaxation, or a deeper connection with marine life, this iconic destination promises an experience like no other. Come and create memories that will last a lifetime at Ocean Park!', 'H00004_cover.jpg', 'active', '22.2393915', '114.1665905', '16'),
-('H00005', 'Ngong Ping 360', 'Soaring above the lush landscapes of Lantau Island, Ngong Ping 360 offers a breathtaking journey into the heart of Hong Kong’s natural and cultural wonders. This iconic destination is renowned for its 5.7-kilometer cable car ride, providing panoramic views of the South China Sea, verdant mountains, and the majestic Tian Tan Buddha. Located near Tung Chung, Ngong Ping 360 is not just a scenic attraction but a gateway to Hong Kong’s spiritual and historical heritage, making it a must-visit for travelers seeking both adventure and tranquility.<br />\r\n<br />\r\nThe highlights of Ngong Ping 360 include three must-see spots: the awe-inspiring Tian Tan Buddha, a 34-meter-tall bronze statue that symbolizes harmony between man and nature; the serene Po Lin Monastery, a spiritual haven with intricate architecture and tranquil gardens; and the Ngong Ping Village, a cultural hub featuring themed shops, eateries, and interactive exhibits. Each of these attractions offers a unique glimpse into the region’s Buddhist traditions and natural beauty.<br />\r\n<br />\r\nVisitors can immerse themselves in a variety of activities, from scenic hiking trails like the Wisdom Path, which winds through lush forests and features towering wooden columns inscribed with prayers, to cultural performances at Ngong Ping Village. The cable car ride itself is an unforgettable experience, with options like the Crystal Cabin, featuring a glass floor for thrilling views of the terrain below.<br />\r\n<br />\r\nThe best time to visit is during autumn (October to December) when the weather is cool and clear, offering optimal visibility. Tickets for the cable car start at around HK$235 for a standard round trip, with discounts available for seniors and children. Arrive early to avoid crowds, and consider booking online to skip the queues.<br />\r\n<br />\r\nNgong Ping 360 is more than just a destination—it’s an experience that blends natural beauty, cultural richness, and spiritual serenity. Don’t miss the chance to elevate your Hong Kong adventure with this unforgettable journey. Come for the views, stay for the memories.', 'H00005_cover.jpg', 'active', '22.271331', '113.8989441', '14'),
-('H00006', 'Wong Tai Sin Temple', 'Nestled in the bustling heart of Hong Kong, Wong Tai Sin Temple stands as a serene oasis of spirituality and tradition. This iconic Taoist temple, located in Kowloon, is renowned for its vibrant architecture, rich history, and the belief that it grants every wish made within its sacred grounds. Dedicated to the Great Immortal Wong, a legendary healer, the temple has been a beacon of hope and faith for locals and visitors alike since its establishment in 1921.<br />\r\n<br />\r\nThe temple complex boasts several must-see attractions. The Main Hall, with its striking red pillars and golden roof, is the spiritual centerpiece, housing the revered statue of Wong Tai Sin. The Good Wish Garden, a tranquil space adorned with traditional Chinese pavilions and koi ponds, offers a peaceful retreat. Don’t miss the Three Saints Hall, where statues of Confucius, Buddha, and Lao Tzu symbolize the harmonious coexistence of Taoism, Buddhism, and Confucianism.<br />\r\n<br />\r\nVisitors can immerse themselves in the temple’s vibrant culture by participating in fortune-telling rituals, where Kau Cim sticks are used to seek divine guidance. The temple also hosts lively celebrations during Chinese New Year and Wong Tai Sin’s birthday, featuring lion dances and traditional performances. For a deeper understanding, guided tours provide insights into the temple’s history and spiritual significance.<br />\r\n<br />\r\nThe best time to visit is during weekdays or early mornings to avoid crowds. Entry to the temple is free, though donations are appreciated. Travelers can easily reach the temple via the MTR, alighting at Wong Tai Sin Station. Wear comfortable shoes and dress modestly to respect the sacred atmosphere.<br />\r\n<br />\r\nWong Tai Sin Temple is more than a religious site—it’s a cultural gem that offers a glimpse into Hong Kong’s spiritual soul. Whether you’re seeking blessings, tranquility, or a deeper connection to tradition, this temple promises an unforgettable experience. Let its timeless charm leave a lasting impression on your journey.', 'H00006_cover.jpg', 'active', '22.3419685', '114.1913873', '17'),
-('H00007', 'Jumbo Kingdom', 'Step aboard the legendary Jumbo Kingdom, a floating wonder that has defined Hong Kong’s skyline since 1976. Nestled in the bustling Aberdeen Harbour, this iconic landmark is not just a restaurant but a cultural symbol, blending traditional Chinese architecture with modern luxury. Known as the world’s largest floating restaurant, Jumbo Kingdom offers a unique blend of history, culture, and breathtaking views, making it a must-visit destination for travelers.<br />\r\n<br />\r\nThe first must-see spot is the grand main dining hall, adorned with intricate carvings, golden dragons, and ornate chandeliers. Next, head to the observation deck for panoramic views of the harbor and the surrounding fishing village. Finally, don’t miss the Jumbo Kingdom’s aquarium, where you can marvel at exotic marine life and learn about Hong Kong’s maritime heritage.<br />\r\n<br />\r\nVisitors can enjoy a variety of activities, from savoring authentic Cantonese cuisine to taking a traditional sampan boat ride around the harbor. For a deeper cultural experience, join a guided tour to learn about the restaurant’s history and its role in Hong Kong’s fishing community. In the evening, the illuminated Jumbo Kingdom offers a magical backdrop for photography and relaxation.<br />\r\n<br />\r\nThe best time to visit is during the cooler months from October to March, when the weather is pleasant. While there’s no entry fee, dining at Jumbo Kingdom can be pricey, so budget accordingly. To reach the restaurant, take a shuttle boat from Aberdeen Promenade, which operates frequently and offers stunning views of the harbor.<br />\r\n<br />\r\nJumbo Kingdom is more than just a meal—it’s an unforgettable experience that captures the essence of Hong Kong’s vibrant culture and history. Don’t miss the chance to dine in this floating palace and create memories that will last a lifetime. Come for the food, stay for the magic.', 'H00007_co.jpg', 'active', '22.2434774', '114.1591441', '17');
+INSERT INTO `hot_spot` (`HotSpotID`, `Name`, `Description`, `CoverImage`, `Status`, `latitude`, `longitude`, `altitude`, `Scope`) VALUES
+('H00001', 'Hong Kong Disneyland', 'd', 'H00001_cover.jpg', 'active', '22.3129715', '114.0387016', '17', '100'),
+('H00002', 'Victoria Peak', 'Victoria Peak, often simply referred to as The Peak, is one of Hong Kongs most iconic and must-visit destinations. Located on the western half of Hong Kong Island, this majestic mountain stands at 552 meters (1,811 feet) above sea level, offering breathtaking panoramic views of the citys skyline, Victoria Harbour, and the surrounding islands. It is not only a natural wonder but also a symbol of Hong Kongs vibrant energy and cosmopolitan charm.<br />\r\n<br />\r\nThe journey to Victoria Peak is an experience in itself. The most popular way to reach the summit is by taking the historic Peak Tram, which has been in operation since 1888. This funicular railway is one of the oldest and steepest in the world, providing a thrilling ride as it ascends through lush greenery and towering skyscrapers. The tram ride offers a unique perspective of Hong Kongs urban landscape, blending nature and modernity seamlessly. Alternatively, visitors can opt for a scenic hike, drive, or take a bus to reach the top.<br />\r\n<br />\r\nOnce at the summit, visitors are greeted by the Peak Tower, a striking architectural landmark that houses a variety of attractions, dining options, and shopping outlets. The towers unique wok-shaped design is inspired by the Chinese cooking utensil, symbolizing the fusion of tradition and innovation. Inside, youll find the Sky Terrace 428, the highest viewing platform in Hong Kong. Standing at 428 meters above sea level, it provides unparalleled 360-degree views of the city, harbor, and beyond. On a clear day, you can see as far as the New Territories and even parts of mainland China.<br />\r\n<br />\r\nThe Peak is not just about the views; it is also a hub of activity and entertainment. The Peak Galleria, located adjacent to the Peak Tower, offers a range of shops, restaurants, and cafes where visitors can relax and enjoy a meal while soaking in the stunning scenery. For those interested in history, the Peak Tram Historical Gallery provides fascinating insights into the trams century-old legacy and its role in shaping Hong Kongs development.<br />\r\n<br />\r\nNature enthusiasts will appreciate the lush surroundings of Victoria Peak. The Peak Circle Walk, also known as the Lugard Road and Harlech Road loop, is a leisurely 3.5-kilometer trail that encircles the summit. This scenic walk takes you through shaded pathways, offering glimpses of Hong Kongs diverse flora and fauna. Along the way, youll encounter several lookout points, each providing a different perspective of the city and its natural beauty. The trail is suitable for all fitness levels and is a great way to escape the hustle and bustle of urban life.<br />\r\n<br />\r\nVictoria Peak is also steeped in history. During the colonial era, it was a prestigious residential area for British expatriates, who sought refuge from the summer heat in its cooler climate. Many of the grand mansions and colonial-style buildings from that era still stand today, adding a touch of old-world charm to the area. The Peak also played a strategic role during World War II, serving as a lookout point for military operations.<br />\r\n<br />\r\nFor photography enthusiasts, Victoria Peak is a paradise. The interplay of light and shadow, especially during sunrise and sunset, creates a magical atmosphere that is perfect for capturing stunning images. The citys skyline, illuminated by millions of lights at night, is particularly mesmerizing and has been featured in countless postcards and travel magazines.<br />\r\n<br />\r\nIn addition to its natural and historical attractions, Victoria Peak hosts various events and festivals throughout the year. From seasonal celebrations to cultural performances, there is always something happening at The Peak that adds to its vibrant atmosphere.<br />\r\n<br />\r\nWhether youre a first-time visitor or a seasoned traveler, Victoria Peak offers something for everyone. Its combination of natural beauty, historical significance, and modern amenities makes it a quintessential Hong Kong experience. A visit to The Peak is not just about seeing the city from above; its about immersing yourself in the essence of Hong Kong and creating memories that will last a lifetime. So, when in Hong Kong, dont miss the chance to ascend to Victoria Peak and witness the city in all its glory.', 'H00002_cover.jpg', 'active', '22.2759027', '114.1352323', '15', '100'),
+('H00003', 'Avenue of Stars', 'Nestled along the vibrant Victoria Harbour waterfront in Tsim Sha Tsui, Hong Kong, the Avenue of Stars is a tribute to the citys century-old cinematic history. This iconic promenade, inspired by the Hollywood Walk of Fame, is a testament to Hong Kongs reputation as the Hollywood of the East. Its a place where the glitz and glamour of the silver screen come alive, offering visitors a unique opportunity to immerse themselves in the world of Hong Kong cinema.<br />\r\n<br />\r\nThe Avenue of Stars is home to several key attractions that are a must-see for any visitor. The first is the collection of over 100 commemorative plaques embedded in the promenade, each bearing the handprints and autographs of Hong Kongs film legends such as Jackie Chan, Bruce Lee, and Jet Li. The second attraction is the life-sized statue of Bruce Lee, a beloved icon of Hong Kong cinema. This bronze statue is a popular spot for photo ops. Lastly, dont miss the spectacular Symphony of Lights show, a Guinness World Record holder for the Worlds Largest Permanent Light and Sound Show. This nightly spectacle involves more than 40 buildings on both sides of the harbour, creating a stunning visual performance that is best viewed from the Avenue of Stars.<br />\r\n<br />\r\nVisiting the Avenue of Stars is not just about sightseeing; its about experiencing the rich cinematic culture of Hong Kong. You can take a leisurely stroll along the promenade, soaking in the breathtaking views of Victoria Harbour and the Hong Kong skyline. You can also participate in the various cultural events held here, such as film festivals and live performances. For movie buffs, there are guided tours that delve into the history of Hong Kong cinema, offering fascinating insights into the lives and works of the stars commemorated here.<br />\r\n<br />\r\nThe Avenue of Stars is open to the public 24 hours a day, seven days a week, and entry is free. The best time to visit is in the evening when the Symphony of Lights show takes place. This show starts at 8 pm every night and lasts for about 15 minutes. As for travel tips, wear comfortable shoes as youll be doing a lot of walking. Also, bring a camera to capture the stunning views and memorable moments.<br />\r\n<br />\r\nIn conclusion, the Avenue of Stars is more than just a tourist attraction; its a celebration of Hong Kongs cinematic heritage. It offers a unique blend of culture, history, and entertainment, all set against the stunning backdrop of Victoria Harbour. So, whether youre a movie buff, a culture enthusiast, or simply a traveler looking for a unique experience, the Avenue of Stars is a must-visit destination on your Hong Kong itinerary. As the saying goes, In Hong Kong, every day is a premiere. So, come and experience the magic of Hong Kong cinema at the Avenue of Stars.', 'H00003_cover.jpg', 'active', '22.2930095', '114.1715768', '17.65', '100'),
+('H00004', 'Ocean Park', 'Ocean Park Hong Kong is one of the most iconic and beloved attractions in the city, offering a perfect blend of thrilling rides, captivating animal exhibits, and breathtaking ocean views. Nestled on the southern side of Hong Kong Island, this world-class marine-themed park spans over 915,000 square meters and is divided into two main areas: The Waterfront and The Summit. These areas are connected by a scenic cable car ride and a funicular railway, both of which provide stunning panoramic views of the South China Sea and the lush green mountains surrounding the park.<br />\r\n<br />\r\nThe Waterfront is the park’s main entrance area and is home to a variety of family-friendly attractions. Here, you’ll find the Grand Aquarium, one of the largest aquariums in Asia, housing over 5,000 fish from 400 species. The aquarium features a massive viewing dome and a 13-meter-wide viewing panel, allowing visitors to get up close with mesmerizing marine life, including sharks, rays, and colorful tropical fish. Nearby, the Amazing Asian Animals exhibit showcases some of Asia’s most unique wildlife, such as giant pandas, red pandas, and Chinese alligators. The Panda Village is a must-visit, where you can observe the adorable giant pandas in a habitat designed to mimic their natural environment.<br />\r\n<br />\r\nFor those seeking a more interactive experience, the Whiskers Theatre offers daily shows featuring sea lions and seals, while the Symbio! show combines water, fire, and light effects to create a dazzling performance. The Waterfront also features the Old Hong Kong street, a nostalgic recreation of the city’s streets from the 1950s to 1970s, complete with traditional shops, street food, and vintage decorations. It’s a great spot to take a break and immerse yourself in the city’s rich cultural heritage.<br />\r\n<br />\r\nThe Summit, located on the higher ground of the park, is where the adrenaline-pumping rides and attractions are concentrated. The Hair Raiser, a floorless roller coaster, is a favorite among thrill-seekers, offering heart-stopping drops and loops with stunning ocean views. The Abyss Turbo Drop is another exhilarating ride that plunges riders from a height of 62 meters at high speed. For a more relaxed experience, the Ferris wheel at The Summit provides a gentle ride with unparalleled views of the park and the surrounding seascape.<br />\r\n<br />\r\nAnimal lovers will be delighted by the South Pole Spectacular and the North Pole Encounter, two exhibits that bring you face-to-face with penguins, walruses, and Arctic foxes. The South Pole Spectacular features a massive indoor habitat for king and gentoo penguins, complete with a snow-covered landscape and a viewing tunnel that allows you to watch the penguins swim gracefully underwater. The North Pole Encounter, on the other hand, is home to playful Pacific walruses and Arctic foxes, offering a glimpse into the lives of these fascinating creatures.<br />\r\n<br />\r\nOne of the park’s most unique attractions is the Ocean Express, a funicular railway that transports visitors between The Waterfront and The Summit in just a few minutes. The train is designed to mimic a submarine, with porthole-style windows and special effects that create the illusion of diving underwater. It’s a fun and convenient way to travel between the two areas while enjoying a themed experience.<br />\r\n<br />\r\nOcean Park also places a strong emphasis on conservation and education. The park is actively involved in various wildlife conservation projects, including the protection of endangered species such as giant pandas, sea turtles, and sharks. The Hong Kong Marine Life Stranding and Education Centre, located within the park, is dedicated to rescuing and rehabilitating stranded marine animals, as well as educating the public about marine conservation. Throughout the park, you’ll find informative exhibits and interactive displays that highlight the importance of protecting our oceans and the creatures that inhabit them.<br />\r\n<br />\r\nDining options at Ocean Park are diverse, ranging from casual eateries to themed restaurants. The Neptune’s Restaurant, located next to the Grand Aquarium, offers a unique dining experience with floor-to-ceiling aquarium views, allowing you to enjoy your meal while surrounded by marine life. For a quick bite, there are numerous food stalls and kiosks serving everything from traditional Hong Kong street food to international favorites.<br />\r\n<br />\r\nShopping enthusiasts will find plenty to explore at the park’s various gift shops, which offer a wide range of souvenirs, including plush toys, clothing, and accessories featuring the park’s mascots and marine animals. The Ocean Park Official Shop is the largest and most comprehensive, offering exclusive merchandise that you won’t find anywhere else.<br />\r\n<br />\r\nOcean Park Hong Kong is more than just an amusement park; it’s a destination that combines entertainment, education, and conservation in a way that appeals to visitors of all ages. Whether you’re seeking thrilling rides, close encounters with exotic animals, or simply a day of fun and relaxation by the sea, Ocean Park has something for everyone. Its stunning', 'H00004_cover.jpg', 'active', '22.2393915', '114.1665905', '16', '100'),
+('H00005', 'Ngong Ping 360', 'Ngong Ping 360 is one of Hong Kongs most iconic and breathtaking attractions, offering visitors a unique and unforgettable experience that combines natural beauty, cultural heritage, and modern engineering. Located on Lantau Island, this world-class cable car ride and cultural village provide a perfect blend of adventure, relaxation, and exploration for travelers of all ages.<br />\r\n<br />\r\nThe journey begins at the Tung Chung Cable Car Terminal, where you board the Ngong Ping 360 cable car. As you ascend, you are immediately treated to panoramic views of the lush green landscapes of Lantau Island, the sparkling waters of the South China Sea, and the majestic peaks of the surrounding mountains. The 25-minute ride is a feast for the senses, offering a birds-eye view of Hong Kongs natural beauty that is rarely seen from the ground. On a clear day, you can even catch a glimpse of the Hong Kong International Airport and the iconic Tian Tan Buddha statue in the distance.<br />\r\n<br />\r\nThe cable car ride itself is an engineering marvel, spanning 5.7 kilometers and reaching heights of up to 580 meters above sea level. You can choose between the standard cabin or the Crystal Cabin, which features a glass bottom for an even more thrilling experience. As you glide smoothly through the air, youll feel a sense of tranquility and awe, making it a perfect way to escape the hustle and bustle of the city.<br />\r\n<br />\r\nUpon arriving at Ngong Ping Village, you are greeted by a charming cultural and entertainment hub designed to reflect the traditional architecture and heritage of the region. The village is a gateway to several key attractions, including the Tian Tan Buddha, Po Lin Monastery, and the Wisdom Path. Stroll through the villages cobblestone streets, where youll find a variety of shops, restaurants, and interactive exhibits that showcase the rich history and culture of Lantau Island.<br />\r\n<br />\r\nOne of the highlights of Ngong Ping 360 is the Tian Tan Buddha, also known as the Big Buddha. This colossal bronze statue stands at 34 meters tall and is one of the largest seated Buddha statues in the world. To reach the statue, youll need to climb 268 steps, but the effort is well worth it. At the top, youll be rewarded with stunning views of the surrounding mountains and the South China Sea. The serene atmosphere and spiritual significance of the site make it a must-visit for anyone seeking a moment of reflection and peace.<br />\r\n<br />\r\nAdjacent to the Big Buddha is the Po Lin Monastery, a sacred Buddhist site that has been a place of worship and pilgrimage for over a century. The monasterys ornate architecture, intricate carvings, and beautiful gardens provide a glimpse into the spiritual heart of Hong Kong. Inside, you can admire the grand Hall of the Ten Thousand Buddhas, which houses a collection of precious Buddhist relics and artifacts. The monastery also offers vegetarian meals prepared by the resident monks, providing a unique opportunity to savor traditional Buddhist cuisine.<br />\r\n<br />\r\nFor those interested in exploring further, the Wisdom Path is a short walk from the village. This outdoor attraction features a series of 38 wooden steles arranged in a figure-eight pattern, symbolizing infinity. Each stele is inscribed with verses from the Heart Sutra, one of the most well-known Buddhist scriptures. The path is a peaceful and contemplative space, perfect for meditation and quiet reflection.<br />\r\n<br />\r\nNgong Ping 360 also offers a range of interactive and educational experiences. The Ngong Ping Tea House provides an opportunity to learn about the art of Chinese tea-making and enjoy a traditional tea ceremony. The Motion 360 theater offers a 3D cinematic experience that takes you on a virtual journey through the history and culture of Lantau Island. Additionally, the VR 360 Experience allows you to immerse yourself in a virtual reality adventure, exploring the islands natural wonders and cultural landmarks in a whole new way.<br />\r\n<br />\r\nFor families and thrill-seekers, the Ngong Ping Adventureland is a fun-filled area with activities such as archery, a climbing wall, and a mini-golf course. Its a great place for kids to burn off some energy while parents relax and enjoy the scenic surroundings.<br />\r\n<br />\r\nAs the day comes to an end, dont miss the chance to witness the stunning sunset over Lantau Island. The changing colors of the sky, combined with the tranquil atmosphere of Ngong Ping, create a magical and unforgettable experience. Whether youre a nature lover, a history enthusiast, or simply looking for a unique adventure, Ngong Ping 360 offers something for everyone.<br />\r\n<br />\r\nIn summary, Ngong Ping 360 is more than just a cable car ride; its a journey into the heart of Hong Kongs natural and cultural heritage. From the awe-inspiring views of the cable car to the spiritual serenity of the Big Buddha and Po Lin Monastery, every moment spent here is a testament to the beauty and diversity of Lantau Island. Whether youre visiting for a day or just a few hours, Ngong Ping 360 promises an', 'H00005_cover.jpg', 'active', '22.271331', '113.8989441', '14', '100'),
+('H00006', 'Wong Tai Sin Temple', 'Nestled amidst the bustling cityscape of Hong Kong, the Wong Tai Sin Temple stands as a beacon of tranquility and spiritual solace. Located in the Kowloon district, this iconic temple is a testament to the citys rich cultural heritage and religious diversity. Known for its stunning architecture and the belief that every prayer gets answered here, the temple is a must-visit for anyone seeking to experience the spiritual side of Hong Kong.<br /><br />\r\n<br /><br />\r\nThe Wong Tai Sin Temple is home to several key attractions that captivate visitors with their beauty and significance. The first is the main altar, dedicated to Wong Tai Sin, a Taoist deity known for his healing powers. The altar is a vibrant spectacle of intricate carvings and colorful murals. The second must-see spot is the Good Wish Garden, a serene space filled with bonsai trees, babbling brooks, and traditional Chinese pavilions. Lastly, dont miss the Nine Dragon Wall, a replica of the famous wall in Beijing, adorned with beautifully painted dragons that symbolize power and good fortune in Chinese culture.<br /<br />\r\n<br /><br />\r\nVisiting the Wong Tai Sin Temple is not just about sightseeing, its about immersing yourself in a unique cultural experience. Participate in the age-old tradition of Kau Cim, where you shake a bamboo cylinder until a stick (each with a unique number) falls out. This stick is then exchanged for a piece of paper bearing the same number, which contains a fortune. During the Lunar New Year, the temple hosts vibrant celebrations filled with lion dances, dragon parades, and fireworks. For a deeper understanding of the temples history and significance, guided tours are available.<br /><br />\r\n<br /><br />\r\nThe best time to visit the Wong Tai Sin Temple is during the early morning hours when the temple is less crowded, and you can enjoy the serene ambiance. The temple is open all year round from 7:00 AM to 5:30 PM, and entry is free. However, donations are appreciated. As a sign of respect, visitors are advised to dress modestly. Also, while photography is allowed in most areas, there are certain sections where its prohibited, so keep an eye out for signs.<br /><br />\r\n<br /><br />\r\nVisiting the Wong Tai Sin Temple is a journey into the heart of Hong Kongs spiritual and cultural heritage. Its a place where you can find peace amidst the citys hustle and bustle, seek blessings, and gain insights into the rich tapestry of Chinese traditions. So, whether youre a spiritual seeker, a culture enthusiast, or a traveler looking for unique experiences, the Wong Tai Sin Temple awaits you with its timeless charm and divine tranquility. Remember, in the sacred halls of Wong Tai Sin, every prayer under the sun gets an answer.', 'H00006_cover.jpg', 'active', '22.3419685', '114.1913873', '17', '100'),
+('H00007', 'Jumbo Kingdom', 'Jumbo Kingdom, an iconic floating restaurant in Hong Kong, is a culinary and cultural landmark that has captivated both locals and tourists since its opening in 1976. Nestled in the picturesque Aberdeen Harbour, this strikingly ornate vessel showcases traditional Chinese architecture, adorned with intricate carvings and vibrant decorations, offering a unique dining experience on water.\n\nWith a capacity to accommodate over 2,300 guests, Jumbo Kingdom serves a diverse array of Cantonese cuisine, celebrated for its exquisite dim sum, fresh seafood, and sumptuous banquets. The restaurant\'s opulent interior and outdoor terraces provide stunning views of the harbor,\n        making it a perfect venue for special occasions or a leisurely meal.\n\nIn addition to its gastronomic offerings,\n        Jumbo Kingdom is a testament to Hong Kong\'s rich maritime history and cultural heritage. Visitors can explore its vibrant surroundings, where traditional fishing boats and local markets create a lively ambiance. \n\nThough Jumbo Kingdom faced challenges and temporary closures in recent years, it remains a beloved symbol of Hong Kong\'s culinary landscape. A visit to this enchanting floating restaurant promises an unforgettable blend of tradition,\n        taste, and stunning scenery, embodying the charm of this dynamic city.', 'H00006_cover.jpg', 'active', '22.2434774', '114.1591441', '17', '100'),
+('H00008', 'ST IVE', 'ST IVE', 'H00008_IVE.jpg', 'active', '22.390263', '114.198219', '17', '85');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `model`
+-- 表的结构 `model`
 --
 
 CREATE TABLE `model` (
   `ModelID` char(6) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `ModelName` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `ModelFileName` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `ModelFileNameForIos` varchar(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `ModelFileNameForIos` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `PreviewImgName` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `description` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `Status` enum('active','deleted') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `model`
+-- 转存表中的数据 `model`
 --
 
 INSERT INTO `model` (`ModelID`, `ModelName`, `ModelFileName`, `ModelFileNameForIos`, `PreviewImgName`, `description`, `Status`) VALUES
-('M00001', 'Balloon', 'M00001_Balloon.glb', NULL, 'M00001_Balloon.png', 'Colorful inflatable balloon with string and shiny surface.', 'active'),
-('M00002', 'AeroBoat', 'M00002_AeroBoat.glb', NULL, 'M00002_AeroBoat.png', 'Sleek futuristic boat with aerodynamic design and advanced features.', 'active'),
-('M00003', 'test001', 'M00003_test001.glb', NULL, 'M00003_test001.png', 'This is testing', 'deleted'),
-('M00004', 'Jumbo Kingdom(Night)', 'jumbo_ship_night.glb', NULL, 'JumboFloatingRestaurant.jpg', 'Rediscover the Jumbo Kingdom at night !', 'active'),
-('M00005', 'Jumbo Kingdom(Day)', 'jumbo_ship_day.glb', NULL, 'JumboFloatingRestaurant.jpg', 'Jumbo Kingdom in daytimes.', 'active'),
-('M00006', 'Star Ferry', 'M00006_Star Ferry.glb', NULL, 'M00006_Star Ferry.png', 'Iconic green and white ferry with double decks.', 'active'),
-('M00007', 'Neon Sign', 'M00007_Neon Sign.glb', NULL, 'M00007_Neon Sign.png', 'Colorful glowing 3D neon sign design.', 'active');
+('M00001', 'Balloon', 'M00001_Balloon.glb', 'M00001_Balloon.dae', 'M00001_Balloon.png', 'Colorful inflatable balloon with string and shiny surface.', 'active'),
+('M00002', 'AeroBoat', 'M00002_AeroBoat.glb', 'M00002_AeroBoat.dae', 'M00002_AeroBoat.png', 'Sleek futuristic boat with aerodynamic design and advanced features.', 'active'),
+('M00003', 'test001', 'M00003_test001.glb', 'M00003_test001.dae', 'M00003_test001.png', 'This is testing', 'deleted'),
+('M00004', 'Jumbo Kingdom(Night)', 'jumbo_ship_night.glb', 'jumbo_ship_night.scn', 'JumboFloatingRestaurant.png', 'Rediscover the Jumbo Kingdom at night !', 'active'),
+('M00005', 'Jumbo Kingdom(Day)', 'jumbo_ship_day.glb', 'jumbo_ship_day.dae', 'JumboFloatingRestaurant.jpg', 'Jumbo Kingdom in daytimes.', 'active'),
+('M00006', 'Star Ferry', 'M00006_Star Ferry.glb', 'M00006_Star Ferry.dae', 'M00006_Star Ferry.png', 'Iconic green and white ferry with double decks.', 'active'),
+('M00007', 'Neon Sign', 'M00007_Neon Sign.glb', 'M00007_Neon Sign.dae', 'M00007_Neon Sign.png', 'Colorful glowing 3D neon sign design.', 'active');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `model_anchor`
+-- 表的结构 `model_anchor`
 --
 
 CREATE TABLE `model_anchor` (
@@ -148,7 +149,7 @@ CREATE TABLE `model_anchor` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `model_anchor`
+-- 转存表中的数据 `model_anchor`
 --
 
 INSERT INTO `model_anchor` (`ModelAnchorID`, `ModelID`, `HotSpotID`, `AudioID`, `Status`, `Latitude`, `Longitude`, `Altitude`, `Tilt`, `Roll`, `Scale`) VALUES
@@ -166,7 +167,7 @@ INSERT INTO `model_anchor` (`ModelAnchorID`, `ModelID`, `HotSpotID`, `AudioID`, 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `user`
+-- 表的结构 `user`
 --
 
 CREATE TABLE `user` (
@@ -179,7 +180,7 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `user`
+-- 转存表中的数据 `user`
 --
 
 INSERT INTO `user` (`UserID`, `UserName`, `Email`, `Password`, `JoinDate`, `Status`) VALUES
@@ -197,7 +198,7 @@ INSERT INTO `user` (`UserID`, `UserName`, `Email`, `Password`, `JoinDate`, `Stat
 -- --------------------------------------------------------
 
 --
--- Table structure for table `user_visit_history`
+-- 表的结构 `user_visit_history`
 --
 
 CREATE TABLE `user_visit_history` (
@@ -209,7 +210,7 @@ CREATE TABLE `user_visit_history` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `user_visit_history`
+-- 转存表中的数据 `user_visit_history`
 --
 
 INSERT INTO `user_visit_history` (`RecordID`, `UserID`, `ModelAnchorID`, `VisitDate`, `VisitTime`) VALUES
@@ -445,35 +446,35 @@ INSERT INTO `user_visit_history` (`RecordID`, `UserID`, `ModelAnchorID`, `VisitD
 ('V00230', 'U00003', 'MA00008', '2025-02-01', '13:00');
 
 --
--- Indexes for dumped tables
+-- 转储表的索引
 --
 
 --
--- Indexes for table `admin`
+-- 表的索引 `admin`
 --
 ALTER TABLE `admin`
   ADD PRIMARY KEY (`AdminID`);
 
 --
--- Indexes for table `audio`
+-- 表的索引 `audio`
 --
 ALTER TABLE `audio`
   ADD PRIMARY KEY (`AudioID`);
 
 --
--- Indexes for table `hot_spot`
+-- 表的索引 `hot_spot`
 --
 ALTER TABLE `hot_spot`
   ADD PRIMARY KEY (`HotSpotID`);
 
 --
--- Indexes for table `model`
+-- 表的索引 `model`
 --
 ALTER TABLE `model`
   ADD PRIMARY KEY (`ModelID`);
 
 --
--- Indexes for table `model_anchor`
+-- 表的索引 `model_anchor`
 --
 ALTER TABLE `model_anchor`
   ADD PRIMARY KEY (`ModelAnchorID`),
@@ -482,13 +483,13 @@ ALTER TABLE `model_anchor`
   ADD KEY `fk_audioID` (`AudioID`);
 
 --
--- Indexes for table `user`
+-- 表的索引 `user`
 --
 ALTER TABLE `user`
   ADD PRIMARY KEY (`UserID`);
 
 --
--- Indexes for table `user_visit_history`
+-- 表的索引 `user_visit_history`
 --
 ALTER TABLE `user_visit_history`
   ADD PRIMARY KEY (`RecordID`),
@@ -496,11 +497,11 @@ ALTER TABLE `user_visit_history`
   ADD KEY `ma_fk` (`ModelAnchorID`);
 
 --
--- Constraints for dumped tables
+-- 限制导出的表
 --
 
 --
--- Constraints for table `model_anchor`
+-- 限制表 `model_anchor`
 --
 ALTER TABLE `model_anchor`
   ADD CONSTRAINT `fk_audioID` FOREIGN KEY (`AudioID`) REFERENCES `audio` (`AudioID`) ON DELETE RESTRICT ON UPDATE RESTRICT,
@@ -508,7 +509,7 @@ ALTER TABLE `model_anchor`
   ADD CONSTRAINT `fk_model` FOREIGN KEY (`ModelID`) REFERENCES `model` (`ModelID`);
 
 --
--- Constraints for table `user_visit_history`
+-- 限制表 `user_visit_history`
 --
 ALTER TABLE `user_visit_history`
   ADD CONSTRAINT `ma_fk` FOREIGN KEY (`ModelAnchorID`) REFERENCES `model_anchor` (`ModelAnchorID`),
