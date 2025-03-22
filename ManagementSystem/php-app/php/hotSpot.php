@@ -190,10 +190,10 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
 
                     // Draw circle
                     const cityCircle = new google.maps.Circle({
-                        strokeColor: "#FF0000",
+                        strokeColor: "#75f05a",
                         strokeOpacity: 0.8,
                         strokeWeight: 2,
-                        fillColor: "#FF0000",
+                        fillColor: "#75f05a",
                         fillOpacity: 0.35,
                         map: map,  // Explicitly set map
                         center: { lat: location.lat, lng: location.lng },
