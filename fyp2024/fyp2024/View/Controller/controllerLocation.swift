@@ -159,4 +159,17 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
         return nil
     }
     
+    //Check whether the point in a circle scope
+    func isPointInCircularScope(centerLatitude: CLLocationDegrees,
+                               centerLongitude: CLLocationDegrees,
+                               radiusInMeters: CLLocationDistance) -> Bool {
+        let coords = getCoordinates()   //Get current loc
+        let currentLocation = CLLocation(latitude: coords.latitude, longitude: coords.longitude)
+        let centerLocation = CLLocation(latitude: centerLatitude, longitude: centerLongitude)
+        
+        let distance = currentLocation.distance(from: centerLocation)
+        
+        return distance <= radiusInMeters
+    }
+    
 }

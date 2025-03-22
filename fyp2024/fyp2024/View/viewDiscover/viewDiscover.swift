@@ -119,7 +119,6 @@ struct viewDiscover: View {
             }
             
         }.onAppear{
-            updateLoc()
             location.getHotSpot()
             // Load old Pins
             if location.fileExists() {

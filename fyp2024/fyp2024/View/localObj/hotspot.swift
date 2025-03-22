@@ -14,6 +14,7 @@ struct HotSpot: Identifiable, Codable {
     var latitude: String
     var longitude: String
     var altitude: String
+    var scope: String
 
     enum CodingKeys: String, CodingKey {
         case id = "HotSpotID"
@@ -24,5 +25,6 @@ struct HotSpot: Identifiable, Codable {
         case latitude = "latitude"
         case longitude = "longitude"
         case altitude = "altitude"
+        case scope = "Scope"
     }
 }
