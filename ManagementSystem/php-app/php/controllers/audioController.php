@@ -91,4 +91,14 @@ class audioController
             }
         }
     }
+
+    public function addTTSAudio($audioContent, $audioTitle, $description)
+    {
+        $newID = $this->getNewAudioID();
+        if ($this->audioModel->addTTSAudio($newID, $audioContent, $audioTitle, $description)) {
+            return $newID;
+        } else {
+            return false;
+        }
+    }
 }

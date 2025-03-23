@@ -18,6 +18,7 @@ $viewHotSpotController = new viewHotSpotController($conn);
 <?php
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
+    echo "<script>localStorage.setItem('hotSpotID', " . json_encode($id) . ");</script>";
     $place = $viewHotSpotController->getOneHotSpot($id);
     if (isset($_GET['del'])) {
         $del = $_GET['del'];
@@ -225,8 +226,13 @@ if (isset($_GET['id'])) {
                             Description
                             <i class='material-icons ms-2' style='font-size:inherit;cursor:pointer'
                                data-bs-toggle="modal" data-bs-target="#EditDescModal">edit</i>
+                            <button id="convertToAudioBtn" class="btn btn-secondary btn-sm ms-3">Convert to Audio</button>
                         </h5>
-                        <p><?php echo $place['Description']; ?></p>
+                        <p id="ddd"><?php echo $place['Description']; ?></p>
+                        <?php
+                            echo "<script>localStorage.setItem('desc', " . json_encode(str_replace(array("\r", "\n"), '', str_replace('<br />', '', $place['Description']))) . ");</script>";
+                            echo "<script>localStorage.setItem('placeName', " . json_encode($place['Name']) . ");</script>";
+                        ?>
                     </div>
                 </div>
             </div>
