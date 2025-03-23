@@ -140,42 +140,47 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
     //Capture and save the img
     func capScreen(){
         flashAnimation()
-        UIImageWriteToSavedPhotosAlbum(sceneView.snapshot(), nil, nil, nil)
-        print("Captured!")
-        //----------------------------------------------------------------------------------------
-        print(modelID)
-        print(locManager.getHotSpotCoords(modelID: modelID))
+        //UIImageWriteToSavedPhotosAlbum(sceneView.snapshot(), nil, nil, nil)   //Delete after development
+        print("Captured!")    //Delete after development
         
         //Get hotspot latitude, longitude and scoperadius
         let (latitude, longitude, scopeRadius) = locManager.getHotSpotCoords(modelID: modelID)
-        storeRecord()
+        
+        
+        
+        storeRecord()   //Delete after development
+        
         
         //If in scope store img to file and store the locaiton.
         if(locManager.isPointInCircularScope(centerLatitude: latitude, centerLongitude: longitude, radiusInMeters: scopeRadius)){
-            
+            //storeRecord()
+            print("Captured! In scope")
+        } else {
+            //UIImageWriteToSavedPhotosAlbum(sceneView.snapshot(), nil, nil, nil)
+            print("Captured! Not in scope")
         }
     }
     
     //Flash amination when capture
     func flashAnimation() {
-            let flashView = UIView(frame: self.view.bounds)
-            flashView.backgroundColor = UIColor.black.withAlphaComponent(0.7)
-            flashView.alpha = 0
-            self.view.addSubview(flashView)
+        let flashView = UIView(frame: self.view.bounds)
+        flashView.backgroundColor = UIColor.black.withAlphaComponent(0.7)
+        flashView.alpha = 0
+        self.view.addSubview(flashView)
 
+        UIView.animate(withDuration: 0.1,
+                animations: {
+                    flashView.alpha = 1
+                },
+                       completion: { _ in
             UIView.animate(withDuration: 0.1,
-                    animations: {
-                        flashView.alpha = 1
-                    },
-                    completion: { _ in
-                        UIView.animate(withDuration: 0.1,
-                            animations: {
-                                flashView.alpha = 0
-                            },
-                            completion: { _ in
-                                flashView.removeFromSuperview()
-                            })
-                    })
+                           animations: {
+                flashView.alpha = 0
+            },
+                           completion: { _ in
+                flashView.removeFromSuperview()
+            })
+        })
     }
     
     func storeRecord() -> Bool{
@@ -194,23 +199,51 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
                 print("Folders created successfully (ARViewController: records)")
             }
                 // Create date formatter for DDMMYYHHMMSS format
-                let dateFormatter = DateFormatter()
-                dateFormatter.dateFormat = "ddMMyyHHmmss"
+            let dateFormatter = DateFormatter()
+            dateFormatter.dateFormat = "ddMMyyHHmmss"
             
-                let currentDate = Date()
-                let dateString = dateFormatter.string(from: currentDate)
-                let folderName = "\(dateString)"
-                let newFolderURL = modelFolderURL.appendingPathComponent(folderName)
+            let currentDate = Date()
+            let dateString = dateFormatter.string(from: currentDate)
+            let folderName = "\(dateString)"
+            let newFolderURL = modelFolderURL.appendingPathComponent(folderName)
                         
-                try FileManager.default.createDirectory(at: newFolderURL, withIntermediateDirectories: true)
-                print("Timestamped folder created successfully at: \(newFolderURL.path)")
+            try FileManager.default.createDirectory(at: newFolderURL, withIntermediateDirectories: true)
+            
+            let snapshot = sceneView.snapshot()
+            UIImageWriteToSavedPhotosAlbum(snapshot, nil, nil, nil)
+                    
+            //Save snapshot to the timestamped folder
+            let imageFileName = "IMG.png"
+            let imageFileURL = newFolderURL.appendingPathComponent(imageFileName)
+                    
+            if let imageData = snapshot.pngData() {
+                try imageData.write(to: imageFileURL)
+                print("Snapshot saved successfully")
                 stored = true
+            } else {
+                print("Failed to convert snapshot to PNG data")
+            }
+
+            // Create and save JSON file with visit info
+            let coords = locManager.getCoordinates()
+            let visitInfo = [
+                "latitude": coords.latitude,
+                "longitude": coords.longitude,
+                "timestamp": dateString
+            ] as [String: Any]
+                    
+            let jsonFileName = "visitInfo.json"
+            let jsonFileURL = newFolderURL.appendingPathComponent(jsonFileName)
+                
+            let jsonData = try JSONSerialization.data(withJSONObject: visitInfo, options: .prettyPrinted)
+            try jsonData.write(to: jsonFileURL)
+            
+            print("Timestamped folder created successfully at: \(newFolderURL.path)")
+            stored = true
         } catch {
             print("Error creating folders: \(error.localizedDescription) (ARViewController: records)")
             return stored
         }
-        
-        
         return stored
     }
     

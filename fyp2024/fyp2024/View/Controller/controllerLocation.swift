@@ -20,6 +20,7 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyBest
         manager.distanceFilter = kCLDistanceFilterNone
+        self.requestLocation()
     }
 
     //Get current latitude and longitude
@@ -53,9 +54,14 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
     
     //Return current coordinates
     func getCoordinates() -> (latitude: Double, longitude: Double) {
-        if(latitude != 0 && longitude != 0){
+        if latitude != 0 && longitude != 0 {
             return (latitude, longitude)
-        }else{
+        } else {
+            // Wait for 10 seconds
+            Thread.sleep(forTimeInterval: 10)
+            if latitude != 0 && longitude != 0 {
+                return (latitude, longitude)
+            }
             print("Time out")
             return (0, 0)
         }

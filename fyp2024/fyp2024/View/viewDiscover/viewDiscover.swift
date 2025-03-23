@@ -13,7 +13,6 @@ struct viewDiscover: View {
     @State private var text = ""
     @State private var firstTime = true
     @State private var showingAlert = false
-    @State private var isLocating = false
     @State private var hotSpots: [mapPin] = []
     @State private var cameraPosition: MapCameraPosition = .region(
             MKCoordinateRegion(
@@ -74,12 +73,6 @@ struct viewDiscover: View {
                 }
             }
             
-            if isLocating {
-                    ProgressView()
-                        .progressViewStyle(CircularProgressViewStyle())
-                        .scaleEffect(3.0)
-                }
-            
             VStack{
                 ViewTextField(width: 350, hintText:  "Enter to Search" , text: $text)
                     .padding(.horizontal)
@@ -120,7 +113,6 @@ struct viewDiscover: View {
             
         }.onAppear{
             location.getHotSpot()
-            location.getModelAnchor()
             // Load old Pins
             if location.fileExists() {
                 if let loadedHotSpots = location.readLocalData() {
@@ -139,23 +131,16 @@ struct viewDiscover: View {
     
     private func updateLoc() {
         location.requestLocation()
-        self.isLocating = true
-        
-        //Delay to ensure current loc is got
-        DispatchQueue.main.asyncAfter(deadline: .now() + 10.0) {
-            self.isLocating = false
+        print("located");
             
-            print("located");
+        let coords = location.getCoordinates()
+        let coordinate = CLLocationCoordinate2D(latitude: coords.latitude, longitude: coords.longitude)
+        let span = MKCoordinateSpan(latitudeDelta: 0.007, longitudeDelta: 0.007)
+        let loc = MKCoordinateRegion(center: coordinate, span: span)
             
-            let coords = location.getCoordinates()
-            let coordinate = CLLocationCoordinate2D(latitude: coords.latitude, longitude: coords.longitude)
-            let span = MKCoordinateSpan(latitudeDelta: 0.007, longitudeDelta: 0.007)
-            let loc = MKCoordinateRegion(center: coordinate, span: span)
-            
-            self.cameraPosition = .region(loc)
-            //Current loc pin
-            self.currentLocation = coordinate
-        }
+        self.cameraPosition = .region(loc)
+        //Current loc pin
+        self.currentLocation = coordinate
     }
     
     private func search() {
