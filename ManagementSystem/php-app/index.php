@@ -1,9 +1,13 @@
 <?php
+global $conn;
 ob_start();
 session_start();
 
 include './php/databaseConnection.php';
 include './php/Tool/aes_gcm_utils.php';
+include './php/controllers/indexController.php';
+
+$indexController = new controllers\indexController($conn);
 
 if (isset($_GET['action']) && $_GET['action'] == 'logout') {
     session_destroy();
@@ -18,32 +22,24 @@ if (isset($_GET['action']) && $_GET['action'] == 'logout') {
 if (isset($_POST['username_email']) && isset($_POST['password'])) {
     $uname = $_POST['username_email'];
     $pw = $_POST['password'];
-
-    $sql = "SELECT Password FROM admin WHERE UserName = '$uname'";
-
-    $result = mysqli_query($conn, $sql);
-    if (mysqli_num_rows($result) > 0) {
-        $row = mysqli_fetch_assoc($result);
-        $encrypted_pw = $row['Password'];
-        $decrypted_pw = decryptData('key', $encrypted_pw);
-        if ($decrypted_pw === $pw) {
-            $_SESSION['uname'] = $uname;
-            $_SESSION['authenticated'] = true;
-            $_SESSION['last_activity'] = time();
-            
-            header("Location: ./php/home.php");
-            ob_end_flush();
-            exit();
-        } else {
-            header("Location: index.php?alert=error&type=pw");
-            ob_end_flush();
-            exit();
-        }
-    } else {
-        header("Location: index.php?alert=error&type=user");
+    $result = json_decode($indexController->verifyLoginPassword($uname, $pw));
+    if ($result->status === 'success') {
+        $_SESSION['uname'] = $uname;
+        $_SESSION['authenticated'] = true;
+        $_SESSION['last_activity'] = time();
+        header("Location: ./php/home.php");
         ob_end_flush();
         exit();
+    } else {
+        $alert = $result->type;
+        if ($alert == 'user') {
+            header('Location: index.php?alert=error&type=user');
+        } else {
+            header('Location: index.php?alert=error&type=pw');
+        }
     }
+    ob_end_flush();
+    exit();
 }
 
 if (isset($logoutScript)) {
