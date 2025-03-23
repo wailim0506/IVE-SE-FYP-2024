@@ -17,11 +17,15 @@ struct viewAR: View {
     
     var ObjectName: String
     var IMGName: String
+    var mId: String
     
-    init(ObjectName: String, IMGName: String) {
+    //ObjectName: Model's file name, mId: Model's Id in database
+    init(ObjectName: String, IMGName: String, mId: String) {
         self.ObjectName = ObjectName
         self.IMGName = IMGName
+        self.mId = mId
         arViewController.setObject(name: ObjectName)
+        arViewController.setModelID(mId: mId)
     }
     
     var body: some View {
@@ -166,6 +170,6 @@ struct viewAR: View {
 }
 
 #Preview {
-    viewAR(ObjectName: "Null", IMGName: "Null")
+    viewAR(ObjectName: "Null", IMGName: "Null", mId: "Null")
 }
 

@@ -12,7 +12,7 @@ struct ARContentView: UIViewControllerRepresentable {
     @State private var arViewController = ARViewController(objectName:"null")
     
     func makeUIViewController(context: Context) -> ARViewController {
-            return arViewController
+        return arViewController
     }
     
     //Capture the img
@@ -28,6 +28,11 @@ struct ARContentView: UIViewControllerRepresentable {
     //Set the model name
     func setObject(name: String){
         arViewController.setObjectName(objectName: name)
+    }
+    
+    //Set model ID
+    func setModelID(mId: String){
+        arViewController.setModelId(modelID: mId)
     }
 
     func updateUIViewController(_ uiViewController: ARViewController, context: Context) {

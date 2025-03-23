@@ -4,6 +4,12 @@
 //
 //  Created by Delta Lamda on 9/2/2025.
 //
+//Remove outter JSON
+struct HSJSON: Codable {
+    var status: String
+    var data: [HotSpot]
+}
+
 
 struct HotSpot: Identifiable, Codable {
     var id: String

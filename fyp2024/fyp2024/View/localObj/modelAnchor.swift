@@ -4,6 +4,12 @@
 //
 //  Created by HwH on 3/23/25.
 //
+import Foundation
+
+struct ModelAnchorJSON: Codable {
+    var status: String
+    var data: [modelAnchor]
+}
 
 struct modelAnchor: Identifiable, Codable {
     var id: String
@@ -15,7 +21,7 @@ struct modelAnchor: Identifiable, Codable {
     var Longitude: String
     var Altitude: String
     var Tilt: String
-    var Rol: String
+    var Roll: String
     var Scale: String
     
     enum CodingKeys: String, CodingKey {
@@ -28,7 +34,7 @@ struct modelAnchor: Identifiable, Codable {
         case Longitude = "Longitude"
         case Altitude = "Altitude"
         case Tilt = "Tilt"
-        case Rol = "Rol"
+        case Roll = "Roll"
         case Scale = "Scale"
     }
 }

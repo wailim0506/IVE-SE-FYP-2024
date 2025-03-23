@@ -13,6 +13,7 @@ struct viewDownload3dObj: View {
     var img: String
     var description: String
     var downloadLink: String
+    var modelId: String
     
     @State private var needsRefresh = false
     @State private var downloadedFileURL: URL?
@@ -124,7 +125,7 @@ struct viewDownload3dObj: View {
                         }
                         //Open AR when "View" clicked
                         .fullScreenCover(isPresented: $isARViewPresented) {
-                            viewAR(ObjectName: downloadLink, IMGName: img)
+                            viewAR(ObjectName: downloadLink, IMGName: img, mId: modelId)
                         }
                 } placeholder: {
                     ProgressView()
@@ -355,5 +356,5 @@ func deleteFile(fileName: String, imgFile: String) -> Bool {
 //}
 
 #Preview {
-    viewDownload3dObj(name:"123", img:"JumboFloatingRestaurant.jpg", description:"123", downloadLink: "jumbo_ship_day.glb")
+    viewDownload3dObj(name:"123", img:"JumboFloatingRestaurant.jpg", description:"123", downloadLink: "jumbo_ship_day.glb", modelId: "M00001")
 }

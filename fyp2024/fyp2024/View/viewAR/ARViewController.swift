@@ -12,6 +12,8 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
     var sceneView: ARSCNView!
     var objectSize = 0.01;
     var objectName = "";
+    var modelID = "";
+    var locManager = controllerLocation()
     
     // Store a reference to the last added object
     var lastAddedObject: SCNNode?
@@ -130,11 +132,19 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
         self.objectSize = objectSize
     }
     
+    //Set modelID
+    func setModelId(modelID: String){
+        self.modelID = modelID
+    }
+    
     //Capture and save the img
     func capScreen(){
         flashAnimation()
         UIImageWriteToSavedPhotosAlbum(sceneView.snapshot(), nil, nil, nil)
         print("Captured!")
+        //----------------------------------------------------------------------------------------
+        print(modelID)
+        print(locManager.getHotSpotCoords(modelID: modelID))
     }
     
     //Flash amination when capture
