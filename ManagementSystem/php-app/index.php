@@ -3,7 +3,7 @@ ob_start();
 session_start();
 
 include './php/databaseConnection.php';
-include './php/aes_gcm_utils.php';
+include './php/Tool/aes_gcm_utils.php';
 
 if (isset($_GET['action']) && $_GET['action'] == 'logout') {
     session_destroy();

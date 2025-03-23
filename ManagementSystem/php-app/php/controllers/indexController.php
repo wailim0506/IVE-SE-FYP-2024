@@ -6,7 +6,7 @@ use models\adminModel;
 
 require_once __DIR__ . '/../models/adminModel.php';
 require_once __DIR__ . '/../databaseConnection.php';
-require_once __DIR__ . '/../aes_gcm_utils.php';
+require_once __DIR__ . '/../Tool/aes_gcm_utils.php';
 
 class indexController
 {

@@ -1,10 +1,10 @@
 <?php
-// Start session at the beginning
+use controllers\userController;
 session_start();
-
 global $conn;
 include 'databaseConnection.php';
-include 'aes_gcm_utils.php';
+include './Tool/aes_gcm_utils.php';
+include 'controllers/userController.php';
 
 // Check if user is logged in
 if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
@@ -12,6 +12,9 @@ if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
     exit();
 }
 
+$userController = new userController($conn);
+?>
+<?php
 if (isset($_POST['action'])) {
     $action = $_POST['action'];
     if ($action == 'updatePassword') {
@@ -19,80 +22,13 @@ if (isset($_POST['action'])) {
         $newPassword = $_POST['newPassword'];
         $confirmPassword = $_POST['confirmPassword'];
         $username = $_SESSION['uname'];
-
-        $sql = "SELECT Password FROM admin WHERE UserName = ?";
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param('s', $username);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        
-        if ($result->num_rows > 0) {
-            $row = $result->fetch_assoc();
-            $password = $row['Password'];
-
-            if (decryptData('key', $password) === $currentPassword) {
-                if ($newPassword === $confirmPassword) {
-                    $hashedPassword = encryptData('key', $newPassword);
-                    $updateSql = "UPDATE admin SET Password = ? WHERE UserName = ?";
-                    $updateStmt = $conn->prepare($updateSql);
-                    $updateStmt->bind_param('ss', $hashedPassword, $username);
-                    $updateStmt->execute();
-                    header('Location: accountSetting.php?alert=success');
-                    exit();
-                } else {
-                    header('Location: accountSetting.php?alert=error&type=match');
-                    exit();
-                }
-            } else {
-                header('Location: accountSetting.php?alert=error&type=current');
-                exit();
-            }
-        } else {
-            header('Location: accountSetting.php?alert=error&type=user');
-            exit();
-        }
+        $userController->updatePassword($username, $currentPassword, $newPassword, $confirmPassword);
     } else if ($action == 'addAdmin') {
         $newAdminUsername = $_POST['newAdminUsername'];
         $adminEmail = $_POST['adminEmail'];
         $adminPassword = $_POST['adminPassword'];
         $confirmAdminPassword = $_POST['confirmAdminPassword'];
-        
-        if ($adminPassword === $confirmAdminPassword) {
-            // Check if username already exists
-            $checkSql = "SELECT * FROM admin WHERE UserName = ? OR Email = ?";
-            $checkStmt = $conn->prepare($checkSql);
-            $checkStmt->bind_param('ss', $newAdminUsername, $adminEmail);
-            $checkStmt->execute();
-            $checkResult = $checkStmt->get_result();
-            
-            if ($checkResult->num_rows == 0) {
-                // Get the next AdminID
-                $idSql = "SELECT AdminID FROM admin ORDER BY AdminID DESC LIMIT 1";
-                $idResult = $conn->query($idSql);
-                
-                if ($idResult->num_rows > 0) {
-                    $lastId = $idResult->fetch_assoc()['AdminID'];
-                    $numPart = intval(substr($lastId, 1));
-                    $nextId = 'A' . str_pad($numPart + 1, 5, '0', STR_PAD_LEFT);
-                } else {
-                    $nextId = 'A00001';
-                }
-                
-                $hashedPassword = encryptData('key', $adminPassword);
-                $addSql = "INSERT INTO admin (AdminID, UserName, Email, Password) VALUES (?, ?, ?, ?)";
-                $addStmt = $conn->prepare($addSql);
-                $addStmt->bind_param('ssss', $nextId, $newAdminUsername, $adminEmail, $hashedPassword);
-                $addStmt->execute();
-                header('Location: accountSetting.php?alert=success&type=adminadded');
-                exit();
-            } else {
-                header('Location: accountSetting.php?alert=error&type=userexists');
-                exit();
-            }
-        } else {
-            header('Location: accountSetting.php?alert=error&type=match');
-            exit();
-        }
+        $userController->addAdmin($newAdminUsername, $adminEmail, $adminPassword, $confirmAdminPassword);
     }
 }
 

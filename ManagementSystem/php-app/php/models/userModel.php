@@ -1,6 +1,7 @@
 <?php
 
 namespace models;
+require_once __DIR__ . '/../Tool/aes_gcm_utils.php';
 
 class userModel
 {
@@ -87,5 +88,80 @@ class userModel
             $users[] = $row;
         }
         return $users;
+    }
+
+    public function updatePassword($username, $currentPassword, $newPassword, $confirmPassword)
+    {
+        $sql = "SELECT Password FROM admin WHERE UserName = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param('s', $username);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($result->num_rows > 0) {
+            $row = $result->fetch_assoc();
+            $password = $row['Password'];
+
+            if (decryptData('key', $password) === $currentPassword) {
+                if ($newPassword === $confirmPassword) {
+                    $hashedPassword = encryptData('key', $newPassword);
+                    $updateSql = "UPDATE admin SET Password = ? WHERE UserName = ?";
+                    $updateStmt = $this->conn->prepare($updateSql);
+                    $updateStmt->bind_param('ss', $hashedPassword, $username);
+                    $updateStmt->execute();
+                    $result = ['status' => 'success'];
+                    return json_encode($result);
+                } else {
+                    $result = ['status' => 'error', 'type' => 'match'];
+                    return json_encode($result);
+                }
+            } else {
+                $result = ['status' => 'error', 'type' => 'current'];
+                return json_encode($result);
+            }
+        } else {
+            $result = ['status' => 'error', 'type' => 'user'];
+            return json_encode($result);
+        }
+    }
+
+    public function addAdmin($newAdminUsername, $adminEmail, $adminPassword, $confirmAdminPassword)
+    {
+        if ($adminPassword === $confirmAdminPassword) {
+            // Check if username already exists
+            $checkSql = "SELECT * FROM admin WHERE UserName = ? OR Email = ?";
+            $checkStmt = $this->conn->prepare($checkSql);
+            $checkStmt->bind_param('ss', $newAdminUsername, $adminEmail);
+            $checkStmt->execute();
+            $checkResult = $checkStmt->get_result();
+
+            if ($checkResult->num_rows == 0) {
+                // Get the next AdminID
+                $idSql = "SELECT AdminID FROM admin ORDER BY AdminID DESC LIMIT 1";
+                $idResult = $this->conn->query($idSql);
+
+                if ($idResult->num_rows > 0) {
+                    $lastId = $idResult->fetch_assoc()['AdminID'];
+                    $numPart = intval(substr($lastId, 1));
+                    $nextId = 'A' . str_pad($numPart + 1, 5, '0', STR_PAD_LEFT);
+                } else {
+                    $nextId = 'A00001';
+                }
+
+                $hashedPassword = encryptData('key', $adminPassword);
+                $addSql = "INSERT INTO admin (AdminID, UserName, Email, Password) VALUES (?, ?, ?, ?)";
+                $addStmt = $this->conn->prepare($addSql);
+                $addStmt->bind_param('ssss', $nextId, $newAdminUsername, $adminEmail, $hashedPassword);
+                $addStmt->execute();
+                $result = ['status' => 'success', 'type' => 'adminadded'];
+                return json_encode($result);
+            } else {
+                $result = ['status' => 'error', 'type' => 'userexists'];
+                return json_encode($result);
+            }
+        } else {
+            $result = ['status' => 'error', 'type' => 'match'];
+            return json_encode($result);
+        }
     }
 }

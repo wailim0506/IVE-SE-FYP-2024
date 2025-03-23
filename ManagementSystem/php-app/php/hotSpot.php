@@ -13,13 +13,6 @@ if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
 }
 $hotSpotController = new hotSpotController($conn);
 $list = json_decode($hotSpotController->getAllHotSpotLatLng(), true);
-//foreach ($list as $hotSpot) {
-//    $name = $hotSpot['Name'];
-//    $latitude = $hotSpot['latitude'];
-//    $longitude = $hotSpot['longitude'];
-//
-//    echo "Name: $name, Latitude: $latitude, Longitude: $longitude\n";
-//}
 ?>
 
 <?php
@@ -29,17 +22,14 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
     $description = $_POST['addDescription'];
     $latitude = $_POST['addLatitude'];
     $longitude = $_POST['addLongitude'];
-
     $hotSpotController->addHotSpot($_FILES['addImage']['name'], $_FILES['addImage']['tmp_name'], $_POST['addImageName'], $name,$description, $latitude, $longitude);
 } elseif (isset($_POST['editID']) && isset($_POST['editName']) ) {
     $id = $_POST['editID'];
     $name = $_POST['editName'];
     //$location = $_POST['editLocation'];
-
     $hotSpotController->editHotSpot($id, $name);
 } else if (isset($_GET['del'])) {
     $id = $_GET['del'];
-
     $hotSpotController->delHotSpot($id);
 } else if (isset($_GET['alert'])) {
     $alert = $_GET['alert'];
