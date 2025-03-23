@@ -274,18 +274,19 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
     }
     
     //Get hotspot latitude and longitude by model id
-    func getHotSpotCoords(modelID: String) -> (latitude: CLLocationDegrees, longitude: CLLocationDegrees) {
+    func getHotSpotCoords(modelID: String) -> (latitude: CLLocationDegrees, longitude: CLLocationDegrees, scopeRadius: CLLocationDegrees) {
         let (modelAnchors, hotSpots) = loadData()
         
         guard let anchor = modelAnchors.first(where: { $0.ModelID == modelID }),
               let hotSpot = hotSpots.first(where: { $0.id == anchor.HotSpotID }) else {
-            return (latitude: 0.0, longitude: 0.0)
+            return (latitude: 0.0, longitude: 0.0, scopeRadius: 0.0)
         }
         
         let latitude = Double(hotSpot.latitude) ?? 0.0
         let longitude = Double(hotSpot.longitude) ?? 0.0
+        let scopeRadius = Double(hotSpot.scope) ?? 0
         
-        return (latitude: latitude, longitude: longitude)
+        return (latitude: latitude, longitude: longitude, scopeRadius: scopeRadius)
     }
     
     //Check whether the point in a circle scope

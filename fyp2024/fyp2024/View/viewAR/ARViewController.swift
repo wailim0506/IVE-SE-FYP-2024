@@ -145,6 +145,15 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
         //----------------------------------------------------------------------------------------
         print(modelID)
         print(locManager.getHotSpotCoords(modelID: modelID))
+        
+        //Get hotspot latitude, longitude and scoperadius
+        let (latitude, longitude, scopeRadius) = locManager.getHotSpotCoords(modelID: modelID)
+        storeRecord()
+        
+        //If in scope store img to file and store the locaiton.
+        if(locManager.isPointInCircularScope(centerLatitude: latitude, centerLongitude: longitude, radiusInMeters: scopeRadius)){
+            
+        }
     }
     
     //Flash amination when capture
@@ -167,6 +176,42 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
                                 flashView.removeFromSuperview()
                             })
                     })
+    }
+    
+    func storeRecord() -> Bool{
+        var stored = false
+        guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+            return stored
+        }
+        
+        //Open FS -> document
+        let modelFolderURL = documentsDirectory.appendingPathComponent("records")
+        // Create directories if they don't exist
+        do {
+            if !FileManager.default.fileExists(atPath: modelFolderURL.path) {
+                //Create folder ../records
+                try FileManager.default.createDirectory(at: modelFolderURL, withIntermediateDirectories: true)
+                print("Folders created successfully (ARViewController: records)")
+            }
+                // Create date formatter for DDMMYYHHMMSS format
+                let dateFormatter = DateFormatter()
+                dateFormatter.dateFormat = "ddMMyyHHmmss"
+            
+                let currentDate = Date()
+                let dateString = dateFormatter.string(from: currentDate)
+                let folderName = "\(dateString)"
+                let newFolderURL = modelFolderURL.appendingPathComponent(folderName)
+                        
+                try FileManager.default.createDirectory(at: newFolderURL, withIntermediateDirectories: true)
+                print("Timestamped folder created successfully at: \(newFolderURL.path)")
+                stored = true
+        } catch {
+            print("Error creating folders: \(error.localizedDescription) (ARViewController: records)")
+            return stored
+        }
+        
+        
+        return stored
     }
     
     override func viewWillDisappear(_ animated: Bool) {
