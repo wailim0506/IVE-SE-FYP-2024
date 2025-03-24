@@ -97,7 +97,7 @@ if (isset($_GET['id'])) {
                     document.querySelector('.alert').classList.remove('show');
                 }, 2000);
             </script>";
-        }elseif ($alert == 'name') {
+        } elseif ($alert == 'name') {
             echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
             echo " Name updated successfully!";
             echo "</div>";
@@ -106,7 +106,7 @@ if (isset($_GET['id'])) {
                     document.querySelector('.alert').classList.remove('show');
                 }, 2000);
             </script>";
-        }elseif ($alert == 'coor') {
+        } elseif ($alert == 'coor') {
             echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
             echo " Coordinate updated successfully!";
             echo "</div>";
@@ -226,12 +226,13 @@ if (isset($_GET['id'])) {
                             Description
                             <i class='material-icons ms-2' style='font-size:inherit;cursor:pointer'
                                data-bs-toggle="modal" data-bs-target="#EditDescModal">edit</i>
-                            <button id="convertToAudioBtn" class="btn btn-secondary btn-sm ms-3">Convert to Audio</button>
+                            <button id="convertToAudioBtn" class="btn btn-secondary btn-sm ms-3">Convert to Audio
+                            </button>
                         </h5>
                         <p id="ddd"><?php echo $place['Description']; ?></p>
                         <?php
-                            echo "<script>localStorage.setItem('desc', " . json_encode(str_replace(array("\r", "\n"), '', str_replace('<br />', '', $place['Description']))) . ");</script>";
-                            echo "<script>localStorage.setItem('placeName', " . json_encode($place['Name']) . ");</script>";
+                        echo "<script>localStorage.setItem('desc', " . json_encode(str_replace(array("\r", "\n"), '', str_replace('<br />', '', $place['Description']))) . ");</script>";
+                        echo "<script>localStorage.setItem('placeName', " . json_encode($place['Name']) . ");</script>";
                         ?>
                     </div>
                 </div>
@@ -417,7 +418,8 @@ if (isset($_GET['id'])) {
                         <label for="editName" class="form-label text-start">Name:</label>
                     </div>
                     <div class="position-relative">
-                        <input class="form-control" id="editName" name="editName" value="<?php echo htmlspecialchars($place['Name']); ?>"
+                        <input class="form-control" id="editName" name="editName"
+                               value="<?php echo htmlspecialchars($place['Name']); ?>"
                                required>
                     </div>
                 </div>
@@ -454,7 +456,8 @@ if (isset($_GET['id'])) {
                         <label for="editLat" class="form-label text-start">Latitude:</label>
                     </div>
                     <div class="position-relative">
-                        <input class="form-control" id="editLat" type="number" step="any" name="editLat" value="<?php echo htmlspecialchars($place['latitude']); ?>"
+                        <input class="form-control" id="editLat" type="number" step="any" name="editLat"
+                               value="<?php echo htmlspecialchars($place['latitude']); ?>"
                                required>
                     </div>
                 </div>
@@ -464,7 +467,8 @@ if (isset($_GET['id'])) {
                         <label for="editLong" class="form-label text-start">Longitude:</label>
                     </div>
                     <div class="position-relative">
-                        <input class="form-control" type="number" step="any" id="editLong" name="editLong" value="<?php echo htmlspecialchars($place['longitude']); ?>"
+                        <input class="form-control" type="number" step="any" id="editLong" name="editLong"
+                               value="<?php echo htmlspecialchars($place['longitude']); ?>"
                                required>
                     </div>
                 </div>
@@ -558,8 +562,8 @@ if (isset($_GET['id'])) {
 
         const placeName = "<?php echo htmlspecialchars($place['Name']); ?>";
 
-        const api1Url = 'http://localhost:3000/api/chat';
-        const api2Url = 'ai.php';
+        const api1Url = 'http://localhost:8000/php/Tool/deepseek_api.php';
+        const api2Url = 'http://localhost:8000/php/Tool/backUp_ai_api.php';
 
         const commonMessage = `You are a tour guide, write a 5-paragraph description for ${placeName} in Hong Kong. Follow this structure:
 

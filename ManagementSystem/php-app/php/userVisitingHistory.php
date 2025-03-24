@@ -99,9 +99,9 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                                     <option value="all">All Model Locations</option>
                                     <?php
                                     foreach ($userVisitingHistoryController->getModelLocationForSelectMenu() as $anchorRow) {
-                                        echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>" 
-                                             . $anchorRow['Name'] . " - " . $anchorRow['ModelName'] 
-                                             . "</option>";
+                                        echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>"
+                                            . $anchorRow['Name'] . " - " . $anchorRow['ModelName']
+                                            . "</option>";
                                     }
                                     ?>
                                 </select>
@@ -158,12 +158,13 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                             <div class="filter-controls">
                                 <div class="input-group input-group-sm">
                                     <span class="input-group-text">From</span>
-                                    <input type="date" class="form-control" id="tableStartDate" 
-                                           data-bs-toggle="tooltip" data-bs-placement="top" title="Start date" value="2025-01-01">
+                                    <input type="date" class="form-control" id="tableStartDate"
+                                           data-bs-toggle="tooltip" data-bs-placement="top" title="Start date"
+                                           value="2025-01-01">
                                 </div>
                                 <div class="input-group input-group-sm">
                                     <span class="input-group-text">To</span>
-                                    <input type="date" class="form-control" id="tableEndDate" 
+                                    <input type="date" class="form-control" id="tableEndDate"
                                            data-bs-toggle="tooltip" data-bs-placement="top" title="End date">
                                 </div>
                                 <select class="form-select form-select-sm" id="modelAnchorSelect" style="width: 270px;"
@@ -172,9 +173,9 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                                     <?php
 
                                     foreach ($userVisitingHistoryController->getModelLocationForSelectMenu() as $anchorRow) {
-                                        echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>" 
-                                             . $anchorRow['Name'] . " - " . $anchorRow['ModelName'] 
-                                             . "</option>";
+                                        echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>"
+                                            . $anchorRow['Name'] . " - " . $anchorRow['ModelName']
+                                            . "</option>";
                                     }
                                     ?>
                                 </select>
@@ -190,11 +191,16 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                             <table class="table table-hover" id="visitingHistoryTable">
                                 <thead>
                                 <tr>
-                                    <th class="text-center sortable" data-column="0">Record ID <i class="material-icons sort-icon">arrow_upward</i></th>
-                                    <th class="text-center sortable td.user-id-col " data-column="1">User ID <i class="material-icons sort-icon">arrow_upward</i></th>
-                                    <th class="sortable" data-column="2">Model Location <i class="material-icons sort-icon">arrow_upward</i></th>
-                                    <th class="text-center sortable" data-column="3">Visit Date <i class="material-icons sort-icon">arrow_upward</i></th>
-                                    <th class="text-center sortable" data-column="4">Visit Time <i class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="text-center sortable" data-column="0">Record ID <i
+                                                class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="text-center sortable td.user-id-col " data-column="1">User ID <i
+                                                class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="sortable" data-column="2">Model Location <i
+                                                class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="text-center sortable" data-column="3">Visit Date <i
+                                                class="material-icons sort-icon">arrow_upward</i></th>
+                                    <th class="text-center sortable" data-column="4">Visit Time <i
+                                                class="material-icons sort-icon">arrow_upward</i></th>
                                 </tr>
                                 </thead>
                                 <tbody id="visitingHistoryList">
@@ -203,7 +209,7 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                                     echo "<tr>";
                                     echo "<td class='text-center'>" . $row['RecordID'] . "</td>";
                                     echo "<td class='text-center'>" . $row['UserID'] . "</td>";
-                                    echo "<td>" . $row['Name'] ." - ". $row['ModelName']. "</td>";
+                                    echo "<td>" . $row['Name'] . " - " . $row['ModelName'] . "</td>";
                                     echo "<td class='text-center'>" . $row['VisitDate'] . "</td>";
                                     echo "<td class='text-center'>" . $row['VisitTime'] . "</td>";
                                     echo "</tr>";

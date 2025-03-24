@@ -4,7 +4,7 @@ include '../php/databaseConnection.php';
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    $sql = "SELECT * FROM model_anchor" ;
+    $sql = "SELECT * FROM model_anchor";
     $result = mysqli_query($conn, $sql);
 
     $data = [];

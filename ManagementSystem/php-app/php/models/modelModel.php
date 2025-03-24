@@ -34,7 +34,7 @@ class modelModel
 
     public function addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName, $description): bool
     {
-        $uploads_dir = '../uploads/Model/Model';
+        $uploads_dir = '../uploads/Model/Model/forIOS';
         $file_name = "";
         //$tmp_name = $_FILES['addModel']['tmp_name'][0];
         $file_extension = pathinfo($modelName, PATHINFO_EXTENSION);
