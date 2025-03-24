@@ -170,6 +170,25 @@ class hotSpotModel
         }
     }
 
+    public function updateScope($id, $name): bool
+    {
+        $sql = "UPDATE hot_spot SET Scope = ? WHERE HotSpotId = ?";
+        $stmt = mysqli_prepare($this->conn, $sql);
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, 'ss', $name, $id);
+            if (mysqli_stmt_execute($stmt)) {
+                mysqli_stmt_close($stmt);
+                return true;
+            } else {
+                mysqli_stmt_close($stmt);
+                return false;
+            }
+
+        } else {
+            return false;
+        }
+    }
+
     public function updateCoor($id, $latitude, $longitude)
     {
         $sql = "UPDATE hot_spot SET latitude = ?, longitude = ? WHERE HotSpotId = ?";

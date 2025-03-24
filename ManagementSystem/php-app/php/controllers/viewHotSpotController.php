@@ -48,6 +48,16 @@ class viewHotSpotController
         }
     }
 
+    public function editHotSpotScope ($id, $scope)
+    {
+        if ($this->hotSpotModel->updateScope($id, $scope)) {
+            echo "<script>location.href='viewHotSpot.php?id={$id}&alert=scope';</script>";
+        } else {
+            echo "<script>alert('Error updating scope')</script>";
+        }
+    }
+
+
     public function updateCoordinate($id, $latitude, $longitude)
     {
         $latitude = (string)$latitude;

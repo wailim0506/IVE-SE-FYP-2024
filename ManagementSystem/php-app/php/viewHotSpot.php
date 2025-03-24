@@ -80,6 +80,16 @@ if (isset($_GET['id'])) {
         $viewHotSpotController->renameHotSpot($id, $name);
     }
 
+    if (isset($_POST['editName'])) {
+        $name = $_POST['editName'];
+        $viewHotSpotController->renameHotSpot($id, $name);
+    }
+
+    if (isset($_POST['editScope'])) {
+        $scope = $_POST['editScope'];
+        $viewHotSpotController->editHotSpotScope($id, $scope);
+    }
+
     if (isset($_POST['editLat']) && isset($_POST['editLong'])) {
         $latitude = $_POST['editLat'];
         $longitude = $_POST['editLong'];
@@ -221,6 +231,12 @@ if (isset($_GET['id'])) {
                                data-bs-toggle="modal" data-bs-target="#EditCoorModal">edit</i>
                         </h5>
                         <p><?php echo $place['latitude']; ?>, <?php echo $place['longitude']; ?></p>
+
+                        <h5>Scope
+                            <i class='material-icons ms-2' style='font-size:inherit;cursor:pointer'
+                               data-bs-toggle="modal" data-bs-target="#EditScopeModal">edit</i>
+                        </h5>
+                        <p><?php echo $place['Scope']; ?></p>
 
                         <h5>
                             Description
@@ -421,6 +437,43 @@ if (isset($_GET['id'])) {
                         <input class="form-control" id="editName" name="editName"
                                value="<?php echo htmlspecialchars($place['Name']); ?>"
                                required>
+                    </div>
+                </div>
+
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Scope Modal -->
+<div class="modal fade" id="EditScopeModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Scope of <?php echo htmlspecialchars($place['Name']); ?></h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <!-- Modal body -->
+            <div class="modal-body text-center">
+                <?php
+                echo "<form action='viewHotSpot.php?id={$id}' method='post'>";
+                ?>
+                <input type="hidden" name="id" value="<?php echo $id; ?>">
+
+                <div class="mb-3">
+                    <div class="w-100 d-flex justify-content-between">
+                        <label for="editScope" class="form-label text-start">Scope:</label>
+                    </div>
+                    <div class="position-relative">
+                        <input class="form-control" id="editScope" name="editScope"
+                               value="<?php echo htmlspecialchars($place['Scope']); ?>"
+                               required type="number">
                     </div>
                 </div>
 
