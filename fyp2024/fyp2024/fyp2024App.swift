@@ -19,12 +19,14 @@ struct fyp2024App: App {
         GMSPlacesClient.provideAPIKey("AIzaSyDcAvzEYUcByG9DFSflyE6jsbmplelEZ_Y")
     }
     @StateObject private var userModel = UserModel()
+    private var locManager = controllerLocation()
 
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environmentObject(userModel)
+                .environmentObject(locManager)
         }
     }
 }

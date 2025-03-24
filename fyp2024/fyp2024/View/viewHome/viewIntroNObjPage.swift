@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct viewIntroNObjPage: View {
+    @EnvironmentObject var locManager: controllerLocation
     var name: String
     var image: String
     var description: String
@@ -51,6 +52,7 @@ struct viewIntroNObjPage: View {
                 } else {
                     ForEach(models) { model in
                         viewDownload3dObj(name: model.modelName, img: model.previewImgName, description: model.description, downloadLink: model.modelFileName, modelId: model.id)
+                            .environmentObject(locManager)
                     }
                 }
                 

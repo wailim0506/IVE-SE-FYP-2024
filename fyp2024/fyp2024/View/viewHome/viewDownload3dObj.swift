@@ -9,6 +9,7 @@ import SwiftUI
 import UIKit
 
 struct viewDownload3dObj: View {
+    @EnvironmentObject var locManager: controllerLocation
     var name: String
     var img: String
     var description: String
@@ -125,7 +126,7 @@ struct viewDownload3dObj: View {
                         }
                         //Open AR when "View" clicked
                         .fullScreenCover(isPresented: $isARViewPresented) {
-                            viewAR(ObjectName: downloadLink, IMGName: img, mId: modelId)
+                            viewAR(ObjectName: downloadLink, IMGName: img, mId: modelId, locManager: locManager)
                         }
                 } placeholder: {
                     ProgressView()

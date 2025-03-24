@@ -137,6 +137,10 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
         self.modelID = modelID
     }
     
+    func setLocManager(locManager:controllerLocation){
+        self.locManager = locManager
+    }
+    
     //Capture and save the img
     func capScreen(){
         flashAnimation()
