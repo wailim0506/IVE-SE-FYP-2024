@@ -1,11 +1,12 @@
 <?php
-include 'databaseConnection.php';
+global $conn;
+include '../databaseConnection.php';
 
 header('Content-Type: application/json');
 
-$modelAnchor = $_GET['modelAnchor'] ?? 'all';
-$startDate = $_GET['startDate'] ?? null;
-$endDate = $_GET['endDate'] ?? null;
+$modelAnchor = $_REQUEST['modelAnchor'] ?? 'all';
+$startDate = $_REQUEST['startDate'] ?? null;
+$endDate = $_REQUEST['endDate'] ?? null;
 
 // Validate inputs
 if (!$startDate || !$endDate) {
@@ -58,7 +59,9 @@ $dateData = [
 ];
 
 $timeData = [
-    'labels' => array_map(function($i) { return sprintf('%02d:00', $i); }, range(0, 23)),
+    'labels' => array_map(function ($i) {
+        return sprintf('%02d:00', $i);
+    }, range(0, 23)),
     'visits' => array_fill(0, 24, 0)
 ];
 

@@ -50,8 +50,8 @@ class viewHotSpotController
 
     public function updateCoordinate($id, $latitude, $longitude)
     {
-        $latitude = (string) $latitude;
-        $longitude = (string) $longitude;
+        $latitude = (string)$latitude;
+        $longitude = (string)$longitude;
         if ($this->hotSpotModel->updateCoor($id, $latitude, $longitude)) {
             echo "<script>location.href='viewHotSpot.php?id={$id}&alert=coor';</script>";
         } else {

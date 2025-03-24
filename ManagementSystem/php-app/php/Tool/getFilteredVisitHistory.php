@@ -1,9 +1,10 @@
 <?php
-include 'databaseConnection.php';
+global $conn;
+include '../databaseConnection.php';
 
-$startDate = isset($_GET['startDate']) ? $_GET['startDate'] : '';
-$endDate = isset($_GET['endDate']) ? $_GET['endDate'] : date('Y-m-d');
-$modelAnchorId = isset($_GET['modelAnchorId']) ? $_GET['modelAnchorId'] : 'all';
+$startDate = isset($_REQUEST['startDate']) ? $_REQUEST['startDate'] : '';
+$endDate = isset($_REQUEST['endDate']) ? $_REQUEST['endDate'] : date('Y-m-d');
+$modelAnchorId = isset($_REQUEST['modelAnchorId']) ? $_REQUEST['modelAnchorId'] : 'all';
 
 $sql = "SELECT x.RecordID, x.UserID, x.VisitDate, x.VisitTime, z.Name, a.ModelName 
         FROM user_visit_history x 

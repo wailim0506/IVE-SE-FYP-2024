@@ -22,8 +22,8 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
     $description = $_POST['addDescription'];
     $latitude = $_POST['addLatitude'];
     $longitude = $_POST['addLongitude'];
-    $hotSpotController->addHotSpot($_FILES['addImage']['name'], $_FILES['addImage']['tmp_name'], $_POST['addImageName'], $name,$description, $latitude, $longitude);
-} elseif (isset($_POST['editID']) && isset($_POST['editName']) ) {
+    $hotSpotController->addHotSpot($_FILES['addImage']['name'], $_FILES['addImage']['tmp_name'], $_POST['addImageName'], $name, $description, $latitude, $longitude);
+} elseif (isset($_POST['editID']) && isset($_POST['editName'])) {
     $id = $_POST['editID'];
     $name = $_POST['editName'];
     //$location = $_POST['editLocation'];
@@ -135,45 +135,45 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
             let map;
 
             async function initMap() {
-                const { Map } = await google.maps.importLibrary("maps");
-                const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
+                const {Map} = await google.maps.importLibrary("maps");
+                const {AdvancedMarkerElement} = await google.maps.importLibrary("marker");
                 map = new Map(document.getElementById("map"), {
-                    center: { lat: 22.360418551886752, lng: 114.15750544081983 },
-                    
+                    center: {lat: 22.360418551886752, lng: 114.15750544081983},
+
                     mapId: "4504f8b37365c3d0",
                     disableDefaultUI: true,
                     zoom: 10.7,
                 })
-                
+
                 <?php
-                        echo "var locations = [];";
-                        foreach ($list as $hotSpot) {  //$list at top of this file
-                            $name = $hotSpot['Name'];
-                            $latitude = $hotSpot['latitude'];
-                            $longitude = $hotSpot['longitude'];
-                            $radius = $hotSpot['Scope'];
-                            echo "locations.push({ lat: $latitude, lng: $longitude, name: '$name' , radius: '$radius'});";
-                        }
-                    ?>
+                echo "var locations = [];";
+                foreach ($list as $hotSpot) {  //$list at top of this file
+                    $name = $hotSpot['Name'];
+                    $latitude = $hotSpot['latitude'];
+                    $longitude = $hotSpot['longitude'];
+                    $radius = $hotSpot['Scope'];
+                    echo "locations.push({ lat: $latitude, lng: $longitude, name: '$name' , radius: '$radius'});";
+                }
+                ?>
 
 
                 locations.forEach(location => {
                     const markerElement = document.createElement("div");
                     markerElement.className = "price-tag";
-                    
+
                     const label = document.createElement("div");
                     label.className = "pin-label";
                     label.textContent = location.name;
-                    
+
                     const pin = document.createElement("div");
                     pin.className = "map-pin";
-                    
+
                     markerElement.appendChild(label);
                     markerElement.appendChild(pin);
-                    
+
                     new AdvancedMarkerElement({
                         map,
-                        position: { lat: location.lat, lng: location.lng },
+                        position: {lat: location.lat, lng: location.lng},
                         title: location.name,
                         content: markerElement
                     });
@@ -186,7 +186,7 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
                         fillColor: "#75f05a",
                         fillOpacity: 0.35,
                         map: map,  // Explicitly set map
-                        center: { lat: location.lat, lng: location.lng },
+                        center: {lat: location.lat, lng: location.lng},
                         radius: Number(location.radius) // Ensure radius is a number in meters
                     });
                 });
@@ -298,18 +298,21 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
                                     <div class="w-100 d-flex justify-content-between">
                                         <label for="addLatitude" class="form-label text-start">Coordinates:</label>
                                         <div class="text-end">
-                                            <button type="button" class="btn btn-secondary btn-sm mb-1" id="getCoordinateBtn">
+                                            <button type="button" class="btn btn-secondary btn-sm mb-1"
+                                                    id="getCoordinateBtn">
                                                 Get Coordinate
                                             </button>
                                         </div>
                                     </div>
                                     <div class="input-group mb-2">
                                         <span class="input-group-text" style="width: 100px;">Latitude</span>
-                                        <input type="number" step="any" class="form-control" id="addLatitude" name="addLatitude" placeholder="e.g., 22.3193" required>
+                                        <input type="number" step="any" class="form-control" id="addLatitude"
+                                               name="addLatitude" placeholder="e.g., 22.3193" required>
                                     </div>
                                     <div class="input-group mb-2">
                                         <span class="input-group-text" style="width: 100px;">Longitude</span>
-                                        <input type="number" step="any" class="form-control" id="addLongitude" name="addLongitude" placeholder="e.g., 114.1694" required>
+                                        <input type="number" step="any" class="form-control" id="addLongitude"
+                                               name="addLongitude" placeholder="e.g., 114.1694" required>
                                     </div>
                                 </div>
                                 <div class="mb-3">
@@ -444,7 +447,7 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
         loadingOverlay.classList.remove('d-none');
 
         const api1Url = 'http://localhost:8000/php/Tool/deepseek_api.php';
-        const api2Url = 'ai.php';
+        const api2Url = 'http://localhost:8000/php/Tool/backUp_ai_api.php';
 
         const commonMessage = `You are a tour guide, write a 5-paragraph description for ${placeName} in Hong Kong. Follow this structure:
 

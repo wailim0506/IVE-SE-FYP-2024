@@ -69,39 +69,39 @@ class audioModel
     {
         // Set up file paths and names using absolute path
         $uploads_dir = dirname(dirname(__DIR__)) . '/uploads/Audio';
-        
+
         // Make sure the directory exists
         if (!is_dir($uploads_dir)) {
             if (!mkdir($uploads_dir, 0755, true)) {
                 return false;
             }
         }
-        
+
         $file_extension = 'mp3'; // TTS always produces MP3
         $file_name = $newID . "_" . $audioTitle . "." . $file_extension;
         $target_path = "$uploads_dir/$file_name";
-        
+
         // Write audio content to file
         if (file_put_contents($target_path, $audioContent)) {
             // Initialize getID3 class
             $getID3 = new getID3();
-            
+
             // Analyze file to get duration
             $fileInfo = $getID3->analyze($target_path);
-            
+
             // Get duration in seconds
             $duration = isset($fileInfo['playtime_seconds']) ? round($fileInfo['playtime_seconds']) : 0;
-            
+
             // Escape strings for database
             $title = mysqli_real_escape_string($this->conn, $audioTitle);
             $description = mysqli_real_escape_string($this->conn, $description);
             $fileSize = filesize($target_path);
-            
+
             // Insert into database
             $sql = "INSERT INTO audio (AudioID, Title, FileName, FileSize, Duration, Description, UploadDate) 
                     VALUES (?, ?, ?, ?, ?, ?, NOW())";
             $stmt = mysqli_prepare($this->conn, $sql);
-            
+
             if ($stmt) {
                 mysqli_stmt_bind_param($stmt, 'ssssss', $newID, $title, $file_name, $fileSize, $duration, $description);
                 if (mysqli_stmt_execute($stmt)) {

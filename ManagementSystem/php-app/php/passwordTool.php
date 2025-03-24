@@ -33,14 +33,14 @@ include 'Tool/aes_gcm_utils.php';
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         if (!empty($_POST['password'])) {
             $password = $_POST['password'];
-            $encrypted = encryptData('key',$password);
+            $encrypted = encryptData('key', $password);
             echo "<div class='mt-4'>";
             echo "<h4>Results:</h4>";
             echo "<p><strong>Encrypted:</strong> $encrypted</p>";
             echo "</div>";
         } elseif (!empty($_POST['dpassword'])) {
             $dpassword = $_POST['dpassword'];
-            $decrypted = decryptData('key',$dpassword);
+            $decrypted = decryptData('key', $dpassword);
             echo "<div class='mt-4'>";
             echo "<h4>Results:</h4>";
             echo "<p><strong>Decrypted:</strong> $decrypted</p>";

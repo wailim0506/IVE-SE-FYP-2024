@@ -173,7 +173,8 @@ if (isset($_GET['id'])) {
                 <i class="material-icons close-hint" onclick="document.getElementById('mapHint').style.display='none'">close</i>
             </div>
             <div class="coordinate-display" id="coordinateDisplay">
-                <div class="coordinate-content" style="display: flex; align-items: center; justify-content: center; width: 100%;">
+                <div class="coordinate-content"
+                     style="display: flex; align-items: center; justify-content: center; width: 100%;">
                     <i class="material-icons me-2">location_on</i>
                     <span class="coordinate-text" id="coordinateText"></span>
                 </div>
@@ -287,18 +288,18 @@ if (isset($_GET['id'])) {
     let currentModel; // Add this line to store model reference
 
     async function initEdit3DMap(lat, lng, alt, tilt, roll, scale, name) {
-        const {Map3DElement,MapMode, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
+        const {Map3DElement, MapMode, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
         const {PinElement} = await google.maps.importLibrary("marker");
 
         // Only create new map if it doesn't exist
         if (!currentMap) {
             currentMap = new Map3DElement({
-            center: {lat: lat, lng: lng, altitude: alt},
-            //heading: 110,
-            tilt: 50.5,
-            range: 2000,
-            mode: MapMode.HYBRID
-        });
+                center: {lat: lat, lng: lng, altitude: alt},
+                //heading: 110,
+                tilt: 50.5,
+                range: 2000,
+                mode: MapMode.HYBRID
+            });
 
             currentMarker = new Marker3DElement({
                 position: {lat: lat, lng: lng},

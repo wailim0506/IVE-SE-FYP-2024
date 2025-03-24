@@ -112,7 +112,7 @@ else if (isset($_GET['del'])) {
                                     <th class="text-center">Audio ID</th>
                                     <th class="text-center">Title</th>
                                     <th class="text-center">Duration</th>
-<!--                                    <th class="text-center">Upload Date</th>-->
+                                    <!--                                    <th class="text-center">Upload Date</th>-->
                                     <th class="text-center">Size</th>
                                     <th class="text-center">Description</th>
                                     <th class="text-center">Actions</th>
@@ -153,7 +153,8 @@ else if (isset($_GET['del'])) {
                     </div>
                     <div class="mb-3">
                         <label for="audioDescription" class="form-label">Description</label>
-                        <textarea class="form-control" id="audioDescription" name="audioDescription" rows="3"></textarea>
+                        <textarea class="form-control" id="audioDescription" name="audioDescription"
+                                  rows="3"></textarea>
                     </div>
                     <div class="d-flex justify-content-end">
                         <button type="submit" class="btn btn-primary">Upload Audio</button>
@@ -191,7 +192,8 @@ else if (isset($_GET['del'])) {
                     </div>
                     <div class="mb-3">
                         <label for="editAudioDescription" class="form-label">Description</label>
-                        <textarea class="form-control" id="editAudioDescription" name="editAudioDescription" rows="3"></textarea>
+                        <textarea class="form-control" id="editAudioDescription" name="editAudioDescription"
+                                  rows="3"></textarea>
                     </div>
                     <div class="d-flex justify-content-end">
                         <button type="submit" class="btn btn-primary">Save Changes</button>

@@ -15,7 +15,8 @@ if (isset($_REQUEST['text']) && isset($_REQUEST['placeName'])) {
     $placeName = str_replace(' ', '', $_REQUEST['placeName']);
     $hotSpotID = $_REQUEST['id'];
 }
-function base64url_encode($data) {
+function base64url_encode($data)
+{
     return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
 }
 

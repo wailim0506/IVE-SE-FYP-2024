@@ -10,16 +10,19 @@ require_once __DIR__ . '/../databaseConnection.php';
 class userVisitingHistoryController
 {
     private $userVisitingHistoryModel;
+
     public function __construct($conn)
     {
         $this->userVisitingHistoryModel = new userVisitingHistoryModel($conn);
     }
 
-    public function getTotalVisit(){
+    public function getTotalVisit()
+    {
         return $this->userVisitingHistoryModel->getTotalVisit();
     }
 
-    public function getUniqueUserNumber(){
+    public function getUniqueUserNumber()
+    {
         return $this->userVisitingHistoryModel->getUniqueUserNumber();
     }
 

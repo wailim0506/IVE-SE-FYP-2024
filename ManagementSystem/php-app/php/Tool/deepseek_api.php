@@ -73,8 +73,7 @@ if ($response === false) {
         header('Content-Type: application/json');
         http_response_code(500);
         echo json_encode(["error" => $responseData['error']['message']]);
-    }
-    // Check for valid response
+    } // Check for valid response
     elseif (isset($responseData['choices'][0]['message']['content'])) {
         $content = $responseData['choices'][0]['message']['content'];
         $usage = $responseData['usage'] ?? null;
@@ -83,8 +82,7 @@ if ($response === false) {
             "response" => $content,
             "usage" => $usage
         ]);
-    }
-    // Handle invalid response format
+    } // Handle invalid response format
     else {
         header('Content-Type: application/json');
         http_response_code(500);

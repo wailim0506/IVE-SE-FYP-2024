@@ -98,7 +98,7 @@ function refreshTable() {
     const endDate = document.getElementById('tableEndDate').value;
     const modelAnchorId = document.getElementById('modelAnchorSelect').value;
 
-    fetch(`getFilteredVisitHistory.php?startDate=${startDate}&endDate=${endDate}&modelAnchorId=${modelAnchorId}`)
+    fetch(`http://localhost:8000/php/Tool/getFilteredVisitHistory.php?startDate=${startDate}&endDate=${endDate}&modelAnchorId=${modelAnchorId}`)
         .then(response => response.json())
         .then(data => {
             const tbody = document.getElementById('visitingHistoryList');
@@ -136,7 +136,7 @@ function initializeCharts() {
     // Initialize visitsByDateChart
     visitsByDateChart = new Chart(document.getElementById('visitsByDateChart'), {
         type: 'line',
-        data: { datasets: [] },
+        data: {datasets: []},
         options: {
             responsive: true,
             plugins: {
@@ -151,10 +151,10 @@ function initializeCharts() {
             scales: {
                 y: {
                     beginAtZero: true,
-                    ticks: { stepSize: 1 }
+                    ticks: {stepSize: 1}
                 },
                 x: {
-                    grid: { display: false }
+                    grid: {display: false}
                 }
             }
         }
@@ -163,7 +163,7 @@ function initializeCharts() {
     // Initialize visitsByTimeChart
     visitsByTimeChart = new Chart(document.getElementById('visitsByTimeChart'), {
         type: 'bar',
-        data: { datasets: [] },
+        data: {datasets: []},
         options: {
             responsive: true,
             plugins: {
@@ -178,10 +178,10 @@ function initializeCharts() {
             scales: {
                 y: {
                     beginAtZero: true,
-                    ticks: { stepSize: 1 }
+                    ticks: {stepSize: 1}
                 },
                 x: {
-                    grid: { display: false }
+                    grid: {display: false}
                 }
             }
         }
@@ -209,7 +209,7 @@ function updateCharts() {
     // Show loading state
     $('#visitsByDateChart, #visitsByTimeChart').css('opacity', '0.5');
 
-    $.get('../php/getChartData.php', {
+    $.get('http://localhost:8000/php/Tool/getChartData.php', {
         modelAnchor: modelAnchor,
         startDate: startDate,
         endDate: endDate
@@ -237,14 +237,14 @@ function updateDateChart(data) {
             borderWidth: 1,
             tension: 0.4
         },
-        {
-            label: 'Unique Users',
-            data: data.uniqueUsers,
-            backgroundColor: 'rgba(255, 99, 132, 0.2)',
-            borderColor: 'rgba(255, 99, 132, 1)',
-            borderWidth: 1,
-            tension: 0.4
-        }]
+            {
+                label: 'Unique Users',
+                data: data.uniqueUsers,
+                backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                borderColor: 'rgba(255, 99, 132, 1)',
+                borderWidth: 1,
+                tension: 0.4
+            }]
     };
     visitsByDateChart.update();
 }

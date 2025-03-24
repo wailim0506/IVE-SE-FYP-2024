@@ -231,7 +231,7 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
         var zoom = isZoom;
         var flyLat = parseFloat(flyLat);
         var flyLng = parseFloat(flyLng);
-        const {Map3DElement,MapMode, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
+        const {Map3DElement, MapMode, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
         const {PinElement} = await google.maps.importLibrary("marker");
 
 
@@ -278,7 +278,7 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
 
         <?php
         $i = 0;
-        foreach($modelAnchorController->displayModelOnMap() as $row){
+        foreach ($modelAnchorController->displayModelOnMap() as $row) {
             echo "const model_{$row['ModelID']}_{$i} = new Model3DElement({
                 src: '../uploads/Model/Model/{$row['ModelFileName']}',
                 position: {lat: {$row['Latitude']}, lng: {$row['Longitude']}, altitude: {$row['Altitude']},

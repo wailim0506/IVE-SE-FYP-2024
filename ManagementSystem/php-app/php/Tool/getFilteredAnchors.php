@@ -1,5 +1,5 @@
 <?php
-include 'databaseConnection.php';
+include '../databaseConnection.php';
 
 $modelId = isset($_GET['modelId']) ? $_GET['modelId'] : 'all';
 

@@ -13,7 +13,7 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <script>
         // Initialize theme before page loads to prevent flash
-        (function() {
+        (function () {
             const savedTheme = localStorage.getItem('theme') || 'light';
             document.documentElement.setAttribute('data-bs-theme', savedTheme);
         })();

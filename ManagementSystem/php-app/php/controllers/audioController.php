@@ -42,7 +42,7 @@ class audioController
 
     public function renameAudio($id, $title, $description)
     {
-        if ($this->audioModel->renameAudio($id, $title,$description)) {
+        if ($this->audioModel->renameAudio($id, $title, $description)) {
             echo "<script>location.href='audio.php?alert=editSuccess&id={$id}';</script>";
         } else {
             echo "<script>alert('Failed to update audio!');</script>";

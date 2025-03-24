@@ -60,7 +60,7 @@ $(document).ready(function () {
 
         // Fetch filtered data
         $.ajax({
-            url: '../php/getFilteredAnchors.php',
+            url: 'http://localhost:8000/php/Tool/getFilteredAnchors.php',
             method: 'GET',
             data: {modelId: selectedModelId},
             success: function (response) {

@@ -1,6 +1,7 @@
 <?php
 // Function to convert and save the file
-function convertFile($inputFilePath, $outputDir, $fromFormat, $toFormat, $token) {
+function convertFile($inputFilePath, $outputDir, $fromFormat, $toFormat, $token)
+{
     // Generate a unique output file name using the original name and a timestamp
     $originalName = basename($inputFilePath);
     $outputFileName = pathinfo($originalName, PATHINFO_FILENAME) . '_' . time() . '.glb';

@@ -28,10 +28,11 @@
                     <a class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) == 'hotSpot.php' || basename($_SERVER['PHP_SELF']) == 'viewHotSpot.php') ? 'active' : ''; ?>"
                        href="hotSpot.php">Hot Spot</a>
                 </li>
-<!--                <li class="nav-item">-->
-<!--                    <a class="nav-link --><?php //echo basename($_SERVER['PHP_SELF']) == 'user.php' ? 'active' : ''; ?><!--"-->
-<!--                       href="user.php">User</a>-->
-<!--                </li>-->
+                <!--                <li class="nav-item">-->
+                <!--                    <a class="nav-link -->
+                <?php //echo basename($_SERVER['PHP_SELF']) == 'user.php' ? 'active' : ''; ?><!--"-->
+                <!--                       href="user.php">User</a>-->
+                <!--                </li>-->
                 <li class="nav-item">
                     <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'userVisitingHistory.php' ? 'active' : ''; ?>"
                        href="userVisitingHistory.php">Visit Data Analysis</a>

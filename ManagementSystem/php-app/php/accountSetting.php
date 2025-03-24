@@ -1,5 +1,7 @@
 <?php
+
 use controllers\userController;
+
 session_start();
 global $conn;
 include 'databaseConnection.php';
@@ -89,10 +91,12 @@ if (isset($_GET['alert'])) {
             border: 1px solid rgba(255, 255, 255, 0.18);
             margin-top: 2rem;
         }
+
         .nav-pills .nav-link.active {
             background-color: #0d6efd;
             color: white;
         }
+
         .nav-pills .nav-link {
             color: #0d6efd;
         }
@@ -108,26 +112,33 @@ if (isset($_GET['alert'])) {
             <div class="col-md-3">
                 <div class="settings-card">
                     <div class="nav flex-column nav-pills" role="tablist">
-                        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#security">Change Password</button>
-                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#preferences">Preferences</button>
-                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#addAdmin">Add Admin Account</button>
+                        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#security">Change
+                            Password
+                        </button>
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#preferences">Preferences
+                        </button>
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#addAdmin">Add Admin Account
+                        </button>
                     </div>
                 </div>
             </div>
-            
+
             <div class="col-md-9">
                 <div class="tab-content">
                     <!-- Security Tab -->
                     <div class="tab-pane fade show active" id="security">
                         <div class="settings-card">
                             <h4 class="mb-4">Change Password</h4>
-                            <form id="passwordForm" method="POST" action="accountSetting.php" onsubmit="return validateForm()">
+                            <form id="passwordForm" method="POST" action="accountSetting.php"
+                                  onsubmit="return validateForm()">
                                 <input type="hidden" name="action" value="updatePassword">
                                 <div class="mb-3">
                                     <label for="currentPassword" class="form-label">Current Password</label>
                                     <div class="input-group">
-                                        <input type="password" class="form-control" id="currentPassword" name="currentPassword" required>
-                                        <span class="input-group-text password-toggle" onclick="togglePassword('currentPassword')">
+                                        <input type="password" class="form-control" id="currentPassword"
+                                               name="currentPassword" required>
+                                        <span class="input-group-text password-toggle"
+                                              onclick="togglePassword('currentPassword')">
                                             <i class="material-icons">visibility_off</i>
                                         </span>
                                     </div>
@@ -135,8 +146,10 @@ if (isset($_GET['alert'])) {
                                 <div class="mb-3">
                                     <label for="newPassword" class="form-label">New Password</label>
                                     <div class="input-group">
-                                        <input type="password" class="form-control" id="newPassword" name="newPassword" required>
-                                        <span class="input-group-text password-toggle" onclick="togglePassword('newPassword')">
+                                        <input type="password" class="form-control" id="newPassword" name="newPassword"
+                                               required>
+                                        <span class="input-group-text password-toggle"
+                                              onclick="togglePassword('newPassword')">
                                             <i class="material-icons">visibility_off</i>
                                         </span>
                                     </div>
@@ -144,8 +157,10 @@ if (isset($_GET['alert'])) {
                                 <div class="mb-4">
                                     <label for="confirmPassword" class="form-label">Confirm New Password</label>
                                     <div class="input-group">
-                                        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
-                                        <span class="input-group-text password-toggle" onclick="togglePassword('confirmPassword')">
+                                        <input type="password" class="form-control" id="confirmPassword"
+                                               name="confirmPassword" required>
+                                        <span class="input-group-text password-toggle"
+                                              onclick="togglePassword('confirmPassword')">
                                             <i class="material-icons">visibility_off</i>
                                         </span>
                                     </div>
@@ -183,7 +198,8 @@ if (isset($_GET['alert'])) {
                                 <input type="hidden" name="action" value="addAdmin">
                                 <div class="mb-3">
                                     <label for="newAdminUsername" class="form-label">Username</label>
-                                    <input type="text" class="form-control" id="newAdminUsername" name="newAdminUsername" required>
+                                    <input type="text" class="form-control" id="newAdminUsername"
+                                           name="newAdminUsername" required>
                                 </div>
                                 <div class="mb-3">
                                     <label for="adminEmail" class="form-label">Email</label>
@@ -192,8 +208,10 @@ if (isset($_GET['alert'])) {
                                 <div class="mb-3">
                                     <label for="adminPassword" class="form-label">Password</label>
                                     <div class="input-group">
-                                        <input type="password" class="form-control" id="adminPassword" name="adminPassword" required>
-                                        <span class="input-group-text password-toggle" onclick="togglePassword('adminPassword')">
+                                        <input type="password" class="form-control" id="adminPassword"
+                                               name="adminPassword" required>
+                                        <span class="input-group-text password-toggle"
+                                              onclick="togglePassword('adminPassword')">
                                             <i class="material-icons">visibility_off</i>
                                         </span>
                                     </div>
@@ -201,8 +219,10 @@ if (isset($_GET['alert'])) {
                                 <div class="mb-4">
                                     <label for="confirmAdminPassword" class="form-label">Confirm Password</label>
                                     <div class="input-group">
-                                        <input type="password" class="form-control" id="confirmAdminPassword" name="confirmAdminPassword" required>
-                                        <span class="input-group-text password-toggle" onclick="togglePassword('confirmAdminPassword')">
+                                        <input type="password" class="form-control" id="confirmAdminPassword"
+                                               name="confirmAdminPassword" required>
+                                        <span class="input-group-text password-toggle"
+                                              onclick="togglePassword('confirmAdminPassword')">
                                             <i class="material-icons">visibility_off</i>
                                         </span>
                                     </div>
@@ -222,74 +242,74 @@ if (isset($_GET['alert'])) {
 <?php include 'components/footer.php'; ?>
 
 <script>
-function togglePassword(inputId) {
-    const input = document.getElementById(inputId);
-    const icon = input.nextElementSibling.querySelector('i');
-    
-    if (input.type === 'password') {
-        input.type = 'text';
-        icon.textContent = 'visibility';
-    } else {
-        input.type = 'password';
-        icon.textContent = 'visibility_off';
-    }
-}
+    function togglePassword(inputId) {
+        const input = document.getElementById(inputId);
+        const icon = input.nextElementSibling.querySelector('i');
 
-function validateForm() {
-    const newPassword = document.getElementById('newPassword').value;
-    const confirmPassword = document.getElementById('confirmPassword').value;
-    
-    if (newPassword !== confirmPassword) {
-        alert('New passwords do not match!');
-        return false;
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.textContent = 'visibility';
+        } else {
+            input.type = 'password';
+            icon.textContent = 'visibility_off';
+        }
     }
-    
-    if (newPassword.length < 6) {
-        alert('Password must be at least 6 characters long!');
-        return false;
-    }
-    
-    return true;
-}
 
-// Theme switching with persistence
-function setTheme(theme) {
-    const html = document.getElementById('html');
-    html.setAttribute('data-bs-theme', theme);
-    localStorage.setItem('theme', theme);
-}
+    function validateForm() {
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
 
-// Initialize theme
-document.addEventListener('DOMContentLoaded', function() {
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    setTheme(savedTheme);
-    document.querySelector('select[name="theme"]').value = savedTheme;
-});
+        if (newPassword !== confirmPassword) {
+            alert('New passwords do not match!');
+            return false;
+        }
 
-function validateAdminForm() {
-    const adminPassword = document.getElementById('adminPassword').value;
-    const confirmAdminPassword = document.getElementById('confirmAdminPassword').value;
-    const adminEmail = document.getElementById('adminEmail').value;
-    
-    // Email validation
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(adminEmail)) {
-        alert('Please enter a valid email address!');
-        return false;
+        if (newPassword.length < 6) {
+            alert('Password must be at least 6 characters long!');
+            return false;
+        }
+
+        return true;
     }
-    
-    if (adminPassword !== confirmAdminPassword) {
-        alert('Passwords do not match!');
-        return false;
+
+    // Theme switching with persistence
+    function setTheme(theme) {
+        const html = document.getElementById('html');
+        html.setAttribute('data-bs-theme', theme);
+        localStorage.setItem('theme', theme);
     }
-    
-    if (adminPassword.length < 6) {
-        alert('Password must be at least 6 characters long!');
-        return false;
+
+    // Initialize theme
+    document.addEventListener('DOMContentLoaded', function () {
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(savedTheme);
+        document.querySelector('select[name="theme"]').value = savedTheme;
+    });
+
+    function validateAdminForm() {
+        const adminPassword = document.getElementById('adminPassword').value;
+        const confirmAdminPassword = document.getElementById('confirmAdminPassword').value;
+        const adminEmail = document.getElementById('adminEmail').value;
+
+        // Email validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(adminEmail)) {
+            alert('Please enter a valid email address!');
+            return false;
+        }
+
+        if (adminPassword !== confirmAdminPassword) {
+            alert('Passwords do not match!');
+            return false;
+        }
+
+        if (adminPassword.length < 6) {
+            alert('Password must be at least 6 characters long!');
+            return false;
+        }
+
+        return true;
     }
-    
-    return true;
-}
 </script>
 
 </body>
