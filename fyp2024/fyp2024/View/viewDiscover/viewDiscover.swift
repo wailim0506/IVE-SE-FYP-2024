@@ -113,6 +113,7 @@ struct viewDiscover: View {
             
         }.onAppear{
             locManager.getHotSpot()
+            locManager.getModelAnchor()
             // Load old Pins
             if locManager.fileExists() {
                 if let loadedHotSpots = locManager.readLocalData() {

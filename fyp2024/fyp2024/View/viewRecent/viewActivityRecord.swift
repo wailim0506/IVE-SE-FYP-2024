@@ -11,6 +11,8 @@ struct viewActivityRecord: View {
     var date: String
     var time: String
     var place: String
+    var filename: String
+    let onDelete: () -> Void
     
     @State private var isExpanded = false
     
@@ -27,7 +29,8 @@ struct viewActivityRecord: View {
                 .overlay {
                     VStack {
                         HStack(alignment: .top) {
-                            Image(image)
+                            //Read img from img path
+                            Image(uiImage: UIImage(contentsOfFile: image) ?? UIImage())
                                 .resizable()
                                 .frame(width: 85, height: 85)
                                 .clipShape(Circle())
@@ -56,10 +59,10 @@ struct viewActivityRecord: View {
                                 Button(action: {
                                     // Action for first button
                                 }) {
-                                    RoundedRectangle(cornerRadius: 35)
+                                    RoundedRectangle(cornerRadius: 20)
                                         .foregroundStyle(Color.colorDarkLofiPink)
                                         .opacity(0.4)
-                                        .frame(width: 150, height: 100)
+                                        .frame(width: 120, height: 100)
                                         .overlay(
                                             VStack{
                                                 VStack(alignment: .center, spacing: 1) {
@@ -83,10 +86,10 @@ struct viewActivityRecord: View {
                                 Button(action: {
                                     // Action for second button
                                 }) {
-                                    RoundedRectangle(cornerRadius: 35)
+                                    RoundedRectangle(cornerRadius: 20)
                                         .foregroundStyle(Color.colorDarkLofiPink)
                                         .opacity(0.4)
-                                        .frame(width: 150, height: 100)
+                                        .frame(width: 120, height: 100)
                                         .overlay(
                                             VStack{
                                                 VStack(alignment: .center, spacing: 1) {
@@ -106,6 +109,40 @@ struct viewActivityRecord: View {
                                             }
                                         )
                                 }
+                                
+                                Button(action: {
+                                    if(deleteFolder(folderName: filename)){
+                                        print("Delete folder success")
+                                        //Update list
+                                        onDelete()
+                                    }else {
+                                        print("Delete folder fail")
+                                    }
+                                }) {
+                                    RoundedRectangle(cornerRadius: 20)
+                                        .foregroundStyle(Color.red)
+                                        .opacity(0.4)
+                                        .frame(width: 80, height: 100)
+                                        .overlay(
+                                            VStack{
+                                                VStack(alignment: .center, spacing: 1) {
+                                                    Image(systemName: "trash.circle")
+                                                        .foregroundStyle(Color.white)
+                                                        .font(Font.system(size: 45))
+                                                        .frame(alignment: .center)
+                                                        .padding(.top, 5.0)
+                                                        
+                                                    
+                                                    Text("Delete")
+                                                        .font(.body)
+                                                        .foregroundColor(.secondary)
+                                                        .multilineTextAlignment(.center)
+                                                        .padding(.top, 8.0)
+                                                }
+                                                    .padding(7)
+                                            }
+                                        )
+                                }
                             }
                             .padding(.top, 10)
                         }
@@ -118,8 +155,33 @@ struct viewActivityRecord: View {
                 }
         }
     }
+    
+    //Delete folder
+    func deleteFolder(folderName: String) -> Bool {
+        var deleted = false
+        guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+            return deleted
+        }
+        
+        let recordsFolderURL = documentsDirectory.appendingPathComponent("records")
+        let fileURL = recordsFolderURL.appendingPathComponent(folderName)
+        
+        do {
+            if FileManager.default.fileExists(atPath: fileURL.path) {
+                try FileManager.default.removeItem(at: fileURL)
+                deleted = true
+            }
+        } catch {
+            print("Error deleting file: \(error.localizedDescription)")
+            deleted = false
+        }
+        
+        return deleted
+    }
 }
 
-#Preview {
-    viewActivityRecord(image: "imageTempleStreet", date: "11/12/22", time: "12:15", place: "Temple Street")
-}
+
+
+//#Preview {
+//    viewActivityRecord(image: "imageTempleStreet", date: "11/12/22", time: "12:15", place: "Temple Street", filename: "null", onDelete: () -> Void)
+//}

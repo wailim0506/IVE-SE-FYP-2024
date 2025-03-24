@@ -13,6 +13,7 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
     var objectSize = 0.01;
     var objectName = "";
     var modelID = "";
+    var hotSpotName = "";
     var locManager = controllerLocation()
     
     // Store a reference to the last added object
@@ -148,9 +149,8 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
         print("Captured!")    //Delete after development
         
         //Get hotspot latitude, longitude and scoperadius
-        let (latitude, longitude, scopeRadius) = locManager.getHotSpotCoords(modelID: modelID)
-        
-        
+        let (latitude, longitude, scopeRadius, name) = locManager.getHotSpotCoords(modelID: modelID)
+        self.hotSpotName = name
         
         storeRecord()   //Delete after development
         
@@ -204,7 +204,7 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
             }
                 // Create date formatter for DDMMYYHHMMSS format
             let dateFormatter = DateFormatter()
-            dateFormatter.dateFormat = "ddMMyyHHmmss"
+            dateFormatter.dateFormat = "ddMMyyhhmmss"
             
             let currentDate = Date()
             let dateString = dateFormatter.string(from: currentDate)
@@ -233,6 +233,7 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
             let visitInfo = [
                 "latitude": coords.latitude,
                 "longitude": coords.longitude,
+                "name": hotSpotName,
                 "timestamp": dateString
             ] as [String: Any]
                     
