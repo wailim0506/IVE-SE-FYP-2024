@@ -9,6 +9,7 @@ import SwiftUI
 import MapKit
 
 struct viewDiscover: View {
+    @EnvironmentObject var locManager: controllerLocation
     @State private var name = ""
     @State private var text = ""
     @State private var firstTime = true
@@ -22,7 +23,6 @@ struct viewDiscover: View {
         )
     @FocusState private var isTextFieldFocused: Bool
     @State private var currentLocation: CLLocationCoordinate2D?
-    @StateObject private var location = controllerLocation()
     @State private var mapSelection: UUID?
     @State private var route: MKRoute?
     
@@ -112,17 +112,17 @@ struct viewDiscover: View {
             }
             
         }.onAppear{
-            location.getHotSpot()
+            locManager.getHotSpot()
             // Load old Pins
-            if location.fileExists() {
-                if let loadedHotSpots = location.readLocalData() {
+            if locManager.fileExists() {
+                if let loadedHotSpots = locManager.readLocalData() {
                     hotSpots = loadedHotSpots.filter { $0.status == "active" }
                 }
             }
 
             // Update Pins
             DispatchQueue.main.asyncAfter(deadline: .now() + 15.0) {
-                if let loadedHotSpots = location.readLocalData() {
+                if let loadedHotSpots = locManager.readLocalData() {
                     hotSpots = loadedHotSpots.filter { $0.status == "active" }
                 }
             }
@@ -130,10 +130,9 @@ struct viewDiscover: View {
     }
     
     private func updateLoc() {
-        location.requestLocation()
-        print("located");
-            
-        let coords = location.getCoordinates()
+        locManager.requestLocation()
+        let coords = locManager.getCoordinates()
+        print("located", coords);
         let coordinate = CLLocationCoordinate2D(latitude: coords.latitude, longitude: coords.longitude)
         let span = MKCoordinateSpan(latitudeDelta: 0.007, longitudeDelta: 0.007)
         let loc = MKCoordinateRegion(center: coordinate, span: span)
@@ -145,14 +144,14 @@ struct viewDiscover: View {
     
     private func search() {
         guard !text.isEmpty else {
-            if let loadedHotSpots = location.readLocalData() {
+            if let loadedHotSpots = locManager.readLocalData() {
                 hotSpots = loadedHotSpots.filter { $0.status == "active" }
             }
             return
         }
         
         //Filter hotspots
-        if let loadedHotSpots = location.readLocalData() {
+        if let loadedHotSpots = locManager.readLocalData() {
             hotSpots = loadedHotSpots.filter {
                 $0.status == "active" &&
                 $0.name.lowercased().contains(text.lowercased())

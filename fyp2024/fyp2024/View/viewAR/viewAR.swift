@@ -18,12 +18,15 @@ struct viewAR: View {
     var ObjectName: String
     var IMGName: String
     var mId: String
+    var locManager: controllerLocation
     
     //ObjectName: Model's file name, mId: Model's Id in database
-    init(ObjectName: String, IMGName: String, mId: String) {
+    init(ObjectName: String, IMGName: String, mId: String, locManager: controllerLocation) {
         self.ObjectName = ObjectName
         self.IMGName = IMGName
         self.mId = mId
+        self.locManager = locManager
+        arViewController = ARContentView(locManager: locManager)
         arViewController.setObject(name: ObjectName)
         arViewController.setModelID(mId: mId)
     }
@@ -170,6 +173,6 @@ struct viewAR: View {
 }
 
 #Preview {
-    viewAR(ObjectName: "Null", IMGName: "Null", mId: "Null")
+    viewAR(ObjectName: "Null", IMGName: "Null", mId: "Null", locManager: controllerLocation())
 }
 

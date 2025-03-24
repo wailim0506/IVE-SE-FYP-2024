@@ -10,6 +10,7 @@ import SwiftUI
 struct viewHome: View {
 //    @State private var isARViewPresented = false
     @State private var navigationViewPresented = false
+    @EnvironmentObject var locManager: controllerLocation
     var body: some View {
         NavigationStack {
             VStack{
@@ -110,6 +111,7 @@ struct viewHome: View {
                 .padding(.bottom, 8)
                 
                 viewHotSpot()
+                    .environmentObject(locManager)
                 Spacer()
             }
         }

@@ -57,11 +57,6 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
         if latitude != 0 && longitude != 0 {
             return (latitude, longitude)
         } else {
-            // Wait for 10 seconds
-            Thread.sleep(forTimeInterval: 10)
-            if latitude != 0 && longitude != 0 {
-                return (latitude, longitude)
-            }
             print("Time out")
             return (0, 0)
         }
@@ -299,6 +294,7 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
     func isPointInCircularScope(centerLatitude: CLLocationDegrees,
                                centerLongitude: CLLocationDegrees,
                                radiusInMeters: CLLocationDistance) -> Bool {
+        
         let coords = getCoordinates()   //Get current loc
         let currentLocation = CLLocation(latitude: coords.latitude, longitude: coords.longitude)
         let centerLocation = CLLocation(latitude: centerLatitude, longitude: centerLongitude)
