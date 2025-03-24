@@ -39,11 +39,12 @@ struct viewIntroNObjPage: View {
                     }
                 }
                 
-                Text(description)
+                Text(cleanHTML(from: description))
                     .font(.subheadline)
                     .foregroundStyle(Color.gray)
                     .multilineTextAlignment(.leading)
                     .frame(alignment: .bottom)
+                    .padding(EdgeInsets(top: 10, leading: 15, bottom: 20, trailing: 10))
                 
                 if let error = error {
                     Text("Error: \(error.localizedDescription)")
@@ -66,6 +67,11 @@ struct viewIntroNObjPage: View {
                 }
             }
         }
+    }
+    
+    func cleanHTML(from htmlString: String) -> String {
+        let cleanedString = htmlString.replacingOccurrences(of: "<br />", with: "")
+        return cleanedString
     }
 }
 
