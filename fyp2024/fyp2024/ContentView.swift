@@ -10,7 +10,6 @@ import SwiftUI
 struct ContentView: View {
         @EnvironmentObject var userModel: UserModel
 
-
     //get the device width
     // width * 0.8
     var body: some View {

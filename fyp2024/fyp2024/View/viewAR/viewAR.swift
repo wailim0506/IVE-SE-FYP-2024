@@ -33,13 +33,13 @@ struct viewAR: View {
                     Button(action: {
                         self.presentationMode.wrappedValue.dismiss()
                     }) {
-                        Image(systemName: "chevron.backward")
+                        Image(systemName: "xmark.circle.fill")
                             .resizable()
                             .scaledToFit()
-                            .frame(width: 20, height: 20)
+                            .frame(width: 30, height: 30)
                             .foregroundColor(.indigo)
-                        }
-                        .padding()
+                    }
+                    .padding()
                     
                     Spacer()
                 }
