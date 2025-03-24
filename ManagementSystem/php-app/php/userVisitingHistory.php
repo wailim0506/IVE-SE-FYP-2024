@@ -154,39 +154,80 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                 <div class="card">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="mb-0">Detailed Visit History</h5>
-                        <div class="d-flex align-items-center gap-2">
-                            <div class="filter-controls">
-                                <div class="input-group input-group-sm">
-                                    <span class="input-group-text">From</span>
-                                    <input type="date" class="form-control" id="tableStartDate"
-                                           data-bs-toggle="tooltip" data-bs-placement="top" title="Start date"
-                                           value="2025-01-01">
-                                </div>
-                                <div class="input-group input-group-sm">
-                                    <span class="input-group-text">To</span>
-                                    <input type="date" class="form-control" id="tableEndDate"
-                                           data-bs-toggle="tooltip" data-bs-placement="top" title="End date">
-                                </div>
-                                <select class="form-select form-select-sm" id="modelAnchorSelect" style="width: 270px;"
-                                        data-bs-toggle="tooltip" data-bs-placement="top" title="Filter by Model Anchor">
-                                    <option value="all">All Model Locations</option>
-                                    <?php
-
-                                    foreach ($userVisitingHistoryController->getModelLocationForSelectMenu() as $anchorRow) {
-                                        echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>"
-                                            . $anchorRow['Name'] . " - " . $anchorRow['ModelName']
-                                            . "</option>";
-                                    }
-                                    ?>
-                                </select>
-                            </div>
-                            <button class="btn btn-info btn-sm d-flex align-items-center" onclick="refreshTable()"
-                                    data-bs-toggle="tooltip" data-bs-placement="top" title="Refresh data">
-                                <i class='material-icons me-1' style='font-size:inherit'>refresh</i>Refresh
-                            </button>
-                        </div>
                     </div>
                     <div class="card-body">
+                        <div class="filter-action-container">
+                            <div class="filter-content">
+                                <!-- Filter Controls Area -->
+                                <div class="filter-controls-area">
+                                    <!-- Date Range Filters - Full width row -->
+                                    <div class="date-filter-row">
+                                        <div class="input-group input-group-sm date-input">
+                                            <span class="input-group-text">From</span>
+                                            <input type="date" class="form-control" id="tableStartDate"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Start date"
+                                                value="2025-01-01">
+                                        </div>
+                                        <div class="input-group input-group-sm date-input">
+                                            <span class="input-group-text">To</span>
+                                            <input type="date" class="form-control" id="tableEndDate"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" title="End date">
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Location and Apply Button Row -->
+                                    <div class="location-row">
+                                        <!-- Improved Location Selection with better text handling -->
+                                        <div class="location-select-container">
+                                            <div class="input-group input-group-sm">
+                                                <span class="input-group-text">Location</span>
+                                                <select class="form-select wide-select" id="modelAnchorSelect"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top" title="Filter by Model Anchor">
+                                                    <option value="all">All Model Locations</option>
+                                                    <?php
+                                                    foreach ($userVisitingHistoryController->getModelLocationForSelectMenu() as $anchorRow) {
+                                                        echo "<option value='" . $anchorRow['ModelAnchorID'] . "'>"
+                                                            . $anchorRow['Name'] . " - " . $anchorRow['ModelName']
+                                                            . "</option>";
+                                                    }
+                                                    ?>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Apply Button (moved to right side) -->
+                                        <button class="apply-btn" onclick="refreshTable()"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Apply filters">
+                                            <i class='material-icons'>search</i>
+                                            <span>Apply Filters</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Actions Area -->
+                                <div class="filter-actions-area">
+                                    <div class="action-buttons">
+                                        <button class="action-btn analyze-btn" onclick="analyzeTableData()"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Analyze data with AI">
+                                            <i class='material-icons'>insights</i>
+                                            <span>Analyze</span>
+                                        </button>
+                                        <button class="action-btn pdf-btn" onclick="exportToPDF()"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Export data to PDF">
+                                            <i class='material-icons'>picture_as_pdf</i>
+                                            <span>PDF</span>
+                                        </button>
+                                        <button class="action-btn excel-btn" onclick="exportToExcel()"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" title="Export data to Excel">
+                                            <i class='material-icons'>table_view</i>
+                                            <span>Excel</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Table Container -->
                         <div class="table-responsive">
                             <table class="table table-hover" id="visitingHistoryTable">
                                 <thead>
@@ -227,6 +268,38 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
 
 <?php include 'components/footer.php'; ?>
 
+<!-- AI Analysis Modal -->
+<div class="modal fade" id="analysisModal" tabindex="-1" aria-labelledby="analysisModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="analysisModalLabel">Visit Data Analysis by AI</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="loadingAnalysis" class="text-center my-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Analyzing visit history data with AI...</p>
+                </div>
+                <div id="analysisResult" class="d-none"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Excel Export Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- PDF Export Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+<!-- Main Application Scripts -->
 <script src="../js/userVisitingHistory.js"></script>
 </body>
 </html>
