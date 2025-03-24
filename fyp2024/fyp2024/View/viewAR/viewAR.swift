@@ -43,10 +43,10 @@ struct viewAR: View {
                     Button(action: {
                         self.presentationMode.wrappedValue.dismiss()
                     }) {
-                        Image(systemName: "chevron.backward")
+                        Image(systemName: "arrow.backward.square.fill")
                             .resizable()
                             .scaledToFit()
-                            .frame(width: 20, height: 20)
+                            .frame(width: 40, height: 40)
                             .foregroundColor(.indigo)
                         }
                         .padding()
@@ -58,12 +58,12 @@ struct viewAR: View {
                 
                 VStack{
                     Slider(value: $sliderValue, in: 0.01...0.05, step: 0.01)
-                                .onChange(of: sliderValue) { newValue in
-                                            sliderValueChanged(newValue)
-                                }
-                                .frame(width: 300, height: 0)
-                                .padding()
-                                .accentColor(.indigo)
+                        .onChange(of: sliderValue) { newValue in
+                            sliderValueChanged(newValue)
+                        }
+                        .frame(width: 300, height: 0)
+                        .padding()
+                        .accentColor(.indigo)
                 }
                 
                 HStack (spacing: 20){
