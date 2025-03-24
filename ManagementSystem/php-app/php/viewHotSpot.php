@@ -558,7 +558,7 @@ if (isset($_GET['id'])) {
 
         const placeName = "<?php echo htmlspecialchars($place['Name']); ?>";
 
-        const api1Url = 'http://localhost:3000/api/chat';
+        const api1Url = 'http://localhost:8000/php/Tool/deepseek_api.php';
         const api2Url = 'ai.php';
 
         const commonMessage = `You are a tour guide, write a 5-paragraph description for ${placeName} in Hong Kong. Follow this structure:
