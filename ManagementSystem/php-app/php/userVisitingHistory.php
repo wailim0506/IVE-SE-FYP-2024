@@ -193,13 +193,13 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                                 <tr>
                                     <th class="text-center sortable" data-column="0">Record ID <i
                                                 class="material-icons sort-icon">arrow_upward</i></th>
-                                    <th class="text-center sortable td.user-id-col " data-column="1">User ID <i
+                                    <!--<th class="text-center sortable td.user-id-col " data-column="1">User ID <i
+                                                class="material-icons sort-icon">arrow_upward</i></th>-->
+                                    <th class="sortable" data-column="1">Model Location <i
                                                 class="material-icons sort-icon">arrow_upward</i></th>
-                                    <th class="sortable" data-column="2">Model Location <i
+                                    <th class="text-center sortable" data-column="2">Visit Date <i
                                                 class="material-icons sort-icon">arrow_upward</i></th>
-                                    <th class="text-center sortable" data-column="3">Visit Date <i
-                                                class="material-icons sort-icon">arrow_upward</i></th>
-                                    <th class="text-center sortable" data-column="4">Visit Time <i
+                                    <th class="text-center sortable" data-column="3">Visit Time <i
                                                 class="material-icons sort-icon">arrow_upward</i></th>
                                 </tr>
                                 </thead>
@@ -208,7 +208,7 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                                 foreach ($userVisitingHistoryController->getVisitHistory() as $row) {
                                     echo "<tr>";
                                     echo "<td class='text-center'>" . $row['RecordID'] . "</td>";
-                                    echo "<td class='text-center'>" . $row['UserID'] . "</td>";
+                                    //echo "<td class='text-center'>" . $row['UserID'] . "</td>";
                                     echo "<td>" . $row['Name'] . " - " . $row['ModelName'] . "</td>";
                                     echo "<td class='text-center'>" . $row['VisitDate'] . "</td>";
                                     echo "<td class='text-center'>" . $row['VisitTime'] . "</td>";

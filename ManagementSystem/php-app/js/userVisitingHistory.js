@@ -108,7 +108,7 @@ function refreshTable() {
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td class="text-center">${record.recordId}</td>
-                    <td class="text-center">${record.userId}</td>
+                    <!--<td class="text-center">${record.userId}</td>-->
                     <td>${record.location}</td>
                     <td class="text-center">${record.visitDate}</td>
                     <td class="text-center">${record.visitTime}</td>
