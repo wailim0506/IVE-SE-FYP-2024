@@ -353,7 +353,7 @@ function analyzeTableData() {
             messages: [
                 { role: 'user', content: promptMessage }
             ],
-            temperature: 0.7
+            temperature: 1.0
         })
     };
 
@@ -378,6 +378,7 @@ function analyzeTableData() {
         .then(data => {
             displayAnalysisResult(data.response);
             console.log("DeepSeek API used successfully");
+            console.log("Temperture: 1.0");
         })
         .catch(error => {
             console.error('DeepSeek API error:', error);
