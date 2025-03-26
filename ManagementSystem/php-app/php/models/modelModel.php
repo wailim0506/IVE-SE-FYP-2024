@@ -56,10 +56,10 @@ class modelModel
             echo "<script>console.log('Error: " . print_r($_FILES['addImage']['error'], true) . "');</script>";
         }
 
-        $sql = "INSERT INTO model (ModelID, ModelName, ModelFileName, PreviewImgName, Description) VALUES (?,?,?,?,?)";
+        $sql = "INSERT INTO model (ModelID, ModelName, ModelFileName,ModelFileNameForIos, PreviewImgName, Description) VALUES (?,?,?,?,?,?)";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, 'sssss', $newID, $name, $file_name, $preview_name, $description);
+            mysqli_stmt_bind_param($stmt, 'ssssss', $newID, $name, $file_name,$file_name, $preview_name, $description);
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
@@ -83,6 +83,14 @@ class modelModel
                 $result = mysqli_stmt_get_result($stmt);
                 $row = mysqli_fetch_assoc($result);
                 $uploads_dir = '../uploads/Model/Model';
+                $file_path = "$uploads_dir/" . $row['ModelFileName'];
+                if (unlink($file_path)) {
+                    echo "<script>console.log('File deleted successfully!');</script>";
+                } else {
+                    echo "<script>console.log('Failed to delete file!');</script>";
+                }
+
+                $uploads_dir = '../uploads/Model/Model/forIOS';
                 $file_path = "$uploads_dir/" . $row['ModelFileName'];
                 if (unlink($file_path)) {
                     echo "<script>console.log('File deleted successfully!');</script>";
@@ -172,10 +180,10 @@ class modelModel
 
     public function updateModel($name, $file_name, $preview_name, $id, $description)
     {
-        $sql = "UPDATE model SET ModelName = ?, ModelFileName = ?, PreviewImgName = ?, Description = ? WHERE ModelID = ?";
+        $sql = "UPDATE model SET ModelName = ?, ModelFileName = ?, ModelFileNameForIos = ?, PreviewImgName = ?, Description = ? WHERE ModelID = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, 'sssss', $name, $file_name, $preview_name, $description, $id);
+            mysqli_stmt_bind_param($stmt, 'ssssss', $name, $file_name,$file_name, $preview_name, $description, $id);
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
