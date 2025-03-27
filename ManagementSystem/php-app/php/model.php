@@ -379,8 +379,8 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
         descriptionTextarea.disabled = true;
         loadingOverlay.classList.remove('d-none');
 
-        const api1Url = 'http://localhost:3000/api/chat';
-        const api2Url = 'ai.php';
+        const api1Url = 'http://localhost:8000/php/Tool/deepseek_api.php';
+        const api2Url = 'http://localhost:8000/php/Tool/backUp_ai_api.php';
 
         const commonMessage = `Write a description for a 3D model of ${modelName} in 5 - 10 words, no need quotation mark, just word, use simple word that is easy to understand`;
 
