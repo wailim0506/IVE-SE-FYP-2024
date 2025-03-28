@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['HotSpotID'])) {
         $hotspotID = $_POST['HotSpotID'];
 
-        $sql = "SELECT m.* FROM model m JOIN model_anchor ma ON m.ModelID = ma.ModelID WHERE ma.HotSpotID = ?";
+        $sql = "SELECT DISTINCT m.ModelID, m.ModelName, m.ModelFileNameForIos, m.PreviewImgName, m.description, m.Status FROM model m JOIN model_anchor ma ON m.ModelID = ma.ModelID WHERE ma.HotSpotID = ?";
         $stmt = $conn->prepare($sql);
         $stmt->bind_param('s', $hotspotID);
         $stmt->execute();
