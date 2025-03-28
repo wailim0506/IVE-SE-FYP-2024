@@ -20,12 +20,15 @@ struct viewActivityRecordList: View {
     var body: some View {
         VStack {
             ForEach(recordFolders, id: \.self) { folderName in
+                let visitInfo = getVisitInfo(from: folderName)
                 viewActivityRecord(
                     image: getImageName(from: folderName),
                     date: formatDate(from: folderName),
                     time: formatTime(from: folderName),
-                    place: getPlaceName(from: folderName),
-                    filename: getfilename(from: folderName),
+                    latitude: visitInfo.latitude,
+                    longitude: visitInfo.longitude,
+                    place: visitInfo.placeName,
+                    filename: visitInfo.timestamp,
                     onDelete: {
                         //If delete button is clicked update the list
                         refreshList()
@@ -52,7 +55,11 @@ func getRecordFolders() -> [String] {
     
     do {
         let folderURLs = try fileManager.contentsOfDirectory(at: recordsURL, includingPropertiesForKeys: nil)
-        return folderURLs.map { $0.lastPathComponent }
+        let folderNames = folderURLs.map { $0.lastPathComponent }
+        
+        return folderNames.sorted { (first: String, second: String) -> Bool in
+            return first > second
+        }
     } catch {
         return []
     }
@@ -88,40 +95,26 @@ func getImageName(from folderName: String) -> String {
     return "defaultImage"
 }
 
-//Get hotspot name from JSON
-func getPlaceName(from folderName: String) -> String {
+//Get data from JSON
+func getVisitInfo(from folderName: String) -> (placeName: String, timestamp: String, latitude: String, longitude: String) {
     let fileManager = FileManager.default
     let documentsURL = fileManager.urls(for: .documentDirectory, in: .userDomainMask)[0]
     let jsonURL = documentsURL.appendingPathComponent("records/\(folderName)/visitInfo.json")
     
     do {
         let jsonData = try Data(contentsOf: jsonURL)
-        if let json = try JSONSerialization.jsonObject(with: jsonData) as? [String: Any],
-           let name = json["name"] as? String {
-            return name
+        if let json = try JSONSerialization.jsonObject(with: jsonData) as? [String: Any] {
+            let placeName = json["name"] as? String ?? "Unknown Place"
+            let timestamp = json["timestamp"] as? String ?? "Unknown date"
+            let latitude = (json["latitude"] as? Double).map { String($0) } ?? ""
+            let longitude = (json["longitude"] as? Double).map { String($0) } ?? ""
+            return (placeName: placeName, timestamp: timestamp, latitude: latitude, longitude: longitude)
         }
     } catch {
         print("Error reading JSON: \(error)")
     }
-    return "Unknown Place"
-}
-
-//Get hotspot name from JSON
-func getfilename(from folderName: String) -> String {
-    let fileManager = FileManager.default
-    let documentsURL = fileManager.urls(for: .documentDirectory, in: .userDomainMask)[0]
-    let jsonURL = documentsURL.appendingPathComponent("records/\(folderName)/visitInfo.json")
     
-    do {
-        let jsonData = try Data(contentsOf: jsonURL)
-        if let json = try JSONSerialization.jsonObject(with: jsonData) as? [String: Any],
-           let name = json["timestamp"] as? String {
-            return name
-        }
-    } catch {
-        print("Error reading JSON: \(error)")
-    }
-    return "Unknown date"
+    return (placeName: "Unknown Place", timestamp: "Unknown date", latitude: "", longitude: "")
 }
 
 #Preview {

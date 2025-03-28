@@ -131,7 +131,6 @@ struct viewDiscover: View {
     }
     
     private func updateLoc() {
-        locManager.requestLocation()
         let coords = locManager.getCoordinates()
         print("located", coords);
         let coordinate = CLLocationCoordinate2D(latitude: coords.latitude, longitude: coords.longitude)

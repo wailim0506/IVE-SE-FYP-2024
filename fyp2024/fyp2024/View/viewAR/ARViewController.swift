@@ -145,22 +145,18 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
     //Capture and save the img
     func capScreen(){
         flashAnimation()
-        //UIImageWriteToSavedPhotosAlbum(sceneView.snapshot(), nil, nil, nil)   //Delete after development
-        print("Captured!")    //Delete after development
         
         //Get hotspot latitude, longitude and scoperadius
         let (latitude, longitude, scopeRadius, name) = locManager.getHotSpotCoords(modelID: modelID)
         self.hotSpotName = name
-        
-        storeRecord()   //Delete after development
-        
-        
+
         //If in scope store img to file and store the locaiton.
         if(locManager.isPointInCircularScope(centerLatitude: latitude, centerLongitude: longitude, radiusInMeters: scopeRadius)){
-            //storeRecord()
-            print("Captured! In scope")
+            if(storeRecord()){
+                print("Captured! In scope")
+            }
         } else {
-            //UIImageWriteToSavedPhotosAlbum(sceneView.snapshot(), nil, nil, nil)
+            UIImageWriteToSavedPhotosAlbum(sceneView.snapshot(), nil, nil, nil)
             print("Captured! Not in scope")
         }
     }

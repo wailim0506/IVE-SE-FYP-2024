@@ -10,11 +10,14 @@ struct viewActivityRecord: View {
     var image: String
     var date: String
     var time: String
+    var latitude: String
+    var longitude: String
     var place: String
     var filename: String
     let onDelete: () -> Void
     
     @State private var isExpanded = false
+    @State private var isShowingPhoto = false
     
     var rectangleBg: some View {
         RoundedRectangle(cornerRadius: 35)
@@ -57,31 +60,36 @@ struct viewActivityRecord: View {
                         if isExpanded {
                             HStack {
                                 Button(action: {
-                                    // Action for first button
-                                }) {
-                                    RoundedRectangle(cornerRadius: 20)
-                                        .foregroundStyle(Color.colorDarkLofiPink)
-                                        .opacity(0.4)
-                                        .frame(width: 120, height: 100)
-                                        .overlay(
-                                            VStack{
-                                                VStack(alignment: .center, spacing: 1) {
-                                                    Image(systemName: "video.circle")
-                                                        .foregroundStyle(Color.white)
-                                                        .font(Font.system(size: 50))
-                                                        .frame(alignment: .center)
-                                                        
-                                                    
-                                                    Text("Replay")
-                                                        .font(.body)
-                                                        .foregroundColor(.secondary)
-                                                        .multilineTextAlignment(.center)
-                                                        .padding(.top, 6.0)
-                                                }
+                                            // Toggle the state to show the full-screen cover
+                                            isShowingPhoto = true
+                                        }) {
+                                            RoundedRectangle(cornerRadius: 20)
+                                                .foregroundStyle(Color.colorDarkLofiPink) // Ensure this color is defined in your project
+                                                .opacity(0.4)
+                                                .frame(width: 120, height: 100)
+                                                .overlay(
+                                                    VStack {
+                                                        Image(systemName: "video.circle")
+                                                            .foregroundStyle(Color.white)
+                                                            .font(Font.system(size: 50))
+                                                        Text("Replay")
+                                                            .font(.body)
+                                                            .foregroundColor(.secondary)
+                                                            .padding(.top, 6.0)
+                                                    }
                                                     .padding(5)
-                                            }
-                                        )
-                                }
+                                                )
+                                        }
+                                        .fullScreenCover(isPresented: $isShowingPhoto) {
+                                            ViewPhoto(
+                                                placeName: place,
+                                                latitude: latitude,
+                                                longitude: longitude,
+                                                imgPath: filename,
+                                                date: date,
+                                                time: time
+                                            )
+                                        }
                                 
                                 Button(action: {
                                     // Action for second button

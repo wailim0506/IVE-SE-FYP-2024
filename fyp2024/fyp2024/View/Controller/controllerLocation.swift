@@ -11,8 +11,8 @@ import CoreLocation
 class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
     @Published var location: CLLocation?
-    private var latitude:Double = 0
-    private var longitude:Double = 0
+    private var latitude: Double = 0
+    private var longitude: Double = 0
     private var newestJSON: Any?
 
     override init() {
@@ -20,17 +20,17 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyBest
         manager.distanceFilter = kCLDistanceFilterNone
-        self.requestLocation()
+        setupLocationMonitoring()
     }
 
-    //Get current latitude and longitude
-    func requestLocation() {
+    // Configure continuous location monitoring
+    func setupLocationMonitoring() {
         let status = manager.authorizationStatus
         switch status {
         case .notDetermined:
             manager.requestWhenInUseAuthorization()
         case .authorizedWhenInUse, .authorizedAlways:
-            manager.requestLocation()
+            manager.startUpdatingLocation()
         case .denied, .restricted:
             print("Location access denied or restricted")
         @unknown default:
@@ -39,17 +39,29 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
     }
     
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        location = locations.first
-        manager.stopUpdatingLocation()
-        if let loc = location {
-            latitude = loc.coordinate.latitude
-            longitude = loc.coordinate.longitude
-            print("Loaction got! Latitude: \(latitude), Longitude: \(longitude)")
-        }
+        guard let newLocation = locations.last else { return }
+        location = newLocation
+        latitude = newLocation.coordinate.latitude
+        longitude = newLocation.coordinate.longitude
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         print("Failed to get location: \(error.localizedDescription)")
+    }
+    
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        switch manager.authorizationStatus {
+        case .authorizedWhenInUse, .authorizedAlways:
+            manager.startUpdatingLocation()
+        case .denied, .restricted:
+            print("Location access denied or restricted")
+            latitude = 0
+            longitude = 0
+        case .notDetermined:
+            break
+        @unknown default:
+            break
+        }
     }
     
     //Return current coordinates
