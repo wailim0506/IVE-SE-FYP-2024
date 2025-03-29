@@ -75,7 +75,7 @@ class modelController
         return $this->modelModel->getPreviewImgNameById($id);
     }
 
-    public function updateModel($name, $file_name, $preview_name, $id, $description,$file_name2)
+    public function updateModel($name, $file_name, $preview_name, $id, $description)
     {
         if ($this->modelModel->updateModel($name, $file_name, $preview_name, $id, $description)) {
             echo "<script>location.href='model.php?alert=editSuccess&id={$id}';</script>";
