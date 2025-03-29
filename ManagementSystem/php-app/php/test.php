@@ -1,131 +1,93 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>USDZ to GLB Converter</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-        }
-        input[type="text"], input[type="file"] {
-            width: 100%;
-            padding: 8px;
-            box-sizing: border-box;
-        }
-        button {
-            padding: 10px 15px;
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: #45a049;
-        }
-        #result {
-            margin-top: 20px;
-            padding: 10px;
-            border: 1px solid #ddd;
-            display: none;
-        }
-        .success {
-            color: green;
-        }
-        .error {
-            color: red;
-        }
-        .loading {
-            display: none;
-            margin-top: 10px;
-        }
-    </style>
-</head>
-<body>
-    <h1>USDZ to GLB File Converter</h1>
-    
-    <form id="conversionForm">
-        <div class="form-group">
-            <label for="file">Upload a USDZ file:</label>
-            <input type="file" name="file" id="file" accept=".usdz" required>
-        </div>
-        
-        <div class="form-group">
-            <label for="outputFileName">Output File Name (without extension):</label>
-            <input type="text" name="outputFileName" id="outputFileName" placeholder="Enter desired output file name">
-        </div>
-        
-        <button type="submit">Convert to GLB</button>
-    </form>
-    
-    <div id="loading" class="loading">
-        Converting... Please wait...
-    </div>
-    
-    <div id="result"></div>
+<?php
+// Function to convert and save the file
+function convertFile($inputFilePath, $outputDir, $fromFormat, $toFormat, $token)
+{
+    // Generate a unique output file name using the original name and a timestamp
+    $originalName = basename($inputFilePath);
+    $outputFileName = pathinfo($originalName, PATHINFO_FILENAME) . '_' . time() . '.glb';
+    $outputFilePath = $outputDir . '/' . $outputFileName;
 
-    <script>
-        document.getElementById('conversionForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const fileInput = document.getElementById('file');
-            const outputFileName = document.getElementById('outputFileName').value;
-            const resultDiv = document.getElementById('result');
-            const loadingDiv = document.getElementById('loading');
-            
-            if (!fileInput.files[0]) {
-                resultDiv.innerHTML = '<p class="error">Please select a file.</p>';
-                resultDiv.style.display = 'block';
-                return;
-            }
-            
-            // Create form data
-            const formData = new FormData();
-            formData.append('file', fileInput.files[0]);
-            if (outputFileName) {
-                formData.append('outputFileName', outputFileName);
-            }
-            
-            // Show loading indicator
-            loadingDiv.style.display = 'block';
-            resultDiv.style.display = 'none';
-            
-            // Send the request to the API
-            fetch('Tool/modelConversionTool.php', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                loadingDiv.style.display = 'none';
-                resultDiv.style.display = 'block';
-                
-                if (data.success) {
-                    resultDiv.innerHTML = `
-                        <p class="success">${data.message}</p>
-                        <p>File saved as: ${data.fileName}</p>
-                        <p>Full path: ${data.filePath}</p>
-                    `;
-                } else {
-                    resultDiv.innerHTML = `<p class="error">${data.message}</p>`;
-                }
-            })
-            .catch(error => {
-                loadingDiv.style.display = 'none';
-                resultDiv.style.display = 'block';
-                resultDiv.innerHTML = `<p class="error">Error: ${error.message}</p>`;
-            });
-        });
-    </script>
-</body>
-</html>
+    // Open a file handle to write the converted file
+    $fileHandle = fopen($outputFilePath, 'wb');
+    if (!$fileHandle) {
+        return false; // Return false if we can’t create the file
+    }
+
+    // Set up cURL to call the conversion API
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, 'https://api.convert3d.org/convert');
+    curl_setopt($ch, CURLOPT_POST, true);
+
+    // Prepare the POST data with the file and formats
+    $postData = [
+        'file' => new CURLFile($inputFilePath),
+        'from_format' => $fromFormat,
+        'to_format' => $toFormat
+    ];
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
+
+    // Add the authorization token
+    $headers = ['Authorization: Token ' . $token];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+
+    // Write the API response directly to the file
+    curl_setopt($ch, CURLOPT_FILE, $fileHandle);
+
+    // Execute the cURL request
+    $result = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+    // Clean up
+    curl_close($ch);
+    fclose($fileHandle);
+
+    // Check if the conversion was successful
+    if ($result === false || $httpCode != 200) {
+        unlink($outputFilePath); // Delete the file if conversion failed
+        return false;
+    }
+
+    return $outputFilePath; // Return the path of the saved file
+}
+
+// Replace with your actual API token
+$token = '15af042c-db41-4b48-8fc4-2e3718fe045e';
+
+// Define the directory where files will be saved
+$outputDir = __DIR__;
+
+// Handle the file upload and conversion
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
+    $file = $_FILES['file'];
+
+    // Check if the file uploaded successfully
+    if ($file['error'] === UPLOAD_ERR_OK) {
+        $inputFilePath = $file['tmp_name'];
+
+        // Ensure the output directory exists
+        if (!is_dir($outputDir)) {
+            mkdir($outputDir, 0755, true); // Create it with proper permissions
+        }
+
+        // Convert the file and save it
+        $savedFilePath = convertFile($inputFilePath, $outputDir, 'dae', 'glb', $token);
+
+        // Display the result
+        if ($savedFilePath) {
+            echo "File has been saved to: " . htmlspecialchars($savedFilePath);
+        } else {
+            echo "Conversion failed. Please try again.";
+        }
+    } else {
+        echo "File upload error.";
+    }
+} else {
+    // Display the upload form if no file has been submitted yet
+    echo '
+    <form action="" method="post" enctype="multipart/form-data">
+        <label for="file">Upload a GLB file:</label><br>
+        <input type="file" name="file" id="file" accept=".dae" required><br><br>
+        <input type="submit" value="Convert and Save">
+    </form>';
+}
+?>

@@ -238,9 +238,9 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
                                     </div>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="addModel" class="form-label">Model File (USDZ Only)</label>
+                                    <label for="addModel" class="form-label">Model File (SCN Only)</label>
                                     <input type="file" class="form-control" id="addModel" name="addModel[]" required
-                                           accept=".usdz">
+                                           accept=".usdz, .gltf, .glb, .fbx, .obj, .dae,.scn">
                                 </div>
                                 <div id="addModelFileNames" class="mt-2"></div>
                                 <div class="mb-3">
@@ -313,9 +313,9 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
                                     </div>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="editModel" class="form-label">Model File (Optional - USDZ Only)</label>
+                                    <label for="editModel" class="form-label">Model File (Optional - SCN Only)</label>
                                     <input type="file" class="form-control" id="editModel" name="editModel"
-                                           accept=".usdz">
+                                           accept=".usdz, .gltf, .glb, .fbx, .obj, .dae,.scn">
                                     <small class="form-text text-muted">Leave empty to keep the existing model
                                         file</small>
                                 </div>
