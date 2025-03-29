@@ -1,6 +1,7 @@
 <?php
 
 namespace models;
+use CURLFile;
 
 class modelModel
 {
@@ -32,9 +33,59 @@ class modelModel
         return $row['total'];
     }
 
+    public function convertFile($inputFilePath, $outputDir, $fromFormat, $toFormat, $token)
+{
+    // Generate a unique output file name using the original name and a timestamp
+    $originalName = basename($inputFilePath);
+    $outputFileName = pathinfo($originalName, PATHINFO_FILENAME) . '.glb';
+    $outputFilePath = $outputDir . '/' . $outputFileName;
+
+    // Open a file handle to write the converted file
+    $fileHandle = fopen($outputFilePath, 'wb');
+    if (!$fileHandle) {
+        return false; // Return false if we can’t create the file
+    }
+
+    // Set up cURL to call the conversion API
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, 'https://api.convert3d.org/convert');
+    curl_setopt($ch, CURLOPT_POST, true);
+
+    // Prepare the POST data with the file and formats
+    $postData = [
+        'file' => new CURLFile($inputFilePath),
+        'from_format' => $fromFormat,
+        'to_format' => $toFormat
+    ];
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
+
+    // Add the authorization token
+    $headers = ['Authorization: Token ' . $token];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+
+    // Write the API response directly to the file
+    curl_setopt($ch, CURLOPT_FILE, $fileHandle);
+
+    // Execute the cURL request
+    $result = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+    // Clean up
+    curl_close($ch);
+    fclose($fileHandle);
+
+    // Check if the conversion was successful
+    if ($result === false || $httpCode != 200) {
+        unlink($outputFilePath); // Delete the file if conversion failed
+        return false;
+    }
+
+    return $outputFileName; // Return the path of the saved file
+}
+
     public function addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName, $description): bool
     {
-        $uploads_dir = '../uploads/Model/Model/forIOS';
+        $uploads_dir = '../uploads/Model/Model//forIOS';
         $file_name = "";
         //$tmp_name = $_FILES['addModel']['tmp_name'][0];
         $file_extension = pathinfo($modelName, PATHINFO_EXTENSION);
@@ -45,6 +96,9 @@ class modelModel
         } else {
             echo "<script>console.log('Failed to upload file!');</script>";
         }
+
+        //$file_name2 =  $this->convertFile($target_path, '../uploads/Model/Model/', $file_extension, 'glb', '15af042c-db41-4b48-8fc4-2e3718fe045e');
+       $file_name2 = $file_name;
 
         $uploads_dir = '../uploads/Model/Preview';
         $preview_name = $newID . "_" . $name . "." . pathinfo($previewName, PATHINFO_EXTENSION);
@@ -59,7 +113,7 @@ class modelModel
         $sql = "INSERT INTO model (ModelID, ModelName, ModelFileName,ModelFileNameForIos, PreviewImgName, Description) VALUES (?,?,?,?,?,?)";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, 'ssssss', $newID, $name, $file_name,$file_name, $preview_name, $description);
+            mysqli_stmt_bind_param($stmt, 'ssssss', $newID, $name, $file_name2,$file_name, $preview_name, $description);
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
@@ -74,7 +128,7 @@ class modelModel
 
     public function delModel($id): bool
     {
-        $sql = "SELECT ModelFileName, PreviewImgName FROM model WHERE ModelID = ?";
+        $sql = "SELECT ModelFileName, PreviewImgName, ModelFileNameForIos FROM model WHERE ModelID = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
             mysqli_stmt_bind_param($stmt, 's', $id);
@@ -91,7 +145,7 @@ class modelModel
                 }
 
                 $uploads_dir = '../uploads/Model/Model/forIOS';
-                $file_path = "$uploads_dir/" . $row['ModelFileName'];
+                $file_path = "$uploads_dir/" . $row['ModelFileNameForIos'];
                 if (unlink($file_path)) {
                     echo "<script>console.log('File deleted successfully!');</script>";
                 } else {
@@ -178,12 +232,12 @@ class modelModel
         }
     }
 
-    public function updateModel($name, $file_name, $preview_name, $id, $description)
+    public function updateModel($name, $file_name, $preview_name, $id, $description,$file_name2)
     {
         $sql = "UPDATE model SET ModelName = ?, ModelFileName = ?, ModelFileNameForIos = ?, PreviewImgName = ?, Description = ? WHERE ModelID = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, 'ssssss', $name, $file_name,$file_name, $preview_name, $description, $id);
+            mysqli_stmt_bind_param($stmt, 'ssssss', $name, $file_name2,$file_name, $preview_name, $description, $id);
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;

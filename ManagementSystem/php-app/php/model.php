@@ -3,6 +3,8 @@ global $conn;
 
 use controllers\modelController;
 
+
+
 include 'databaseConnection.php';
 include 'controllers/modelController.php';
 // Check if user is logged in
@@ -12,6 +14,55 @@ if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
     exit();
 }
 $modelController = new modelController($conn);
+function convertFile($inputFilePath, $outputDir, $fromFormat, $toFormat, $token)
+{
+    // Generate a unique output file name using the original name and a timestamp
+    $originalName = basename($inputFilePath);
+    $outputFileName = pathinfo($originalName, PATHINFO_FILENAME) . '.glb';
+    $outputFilePath = $outputDir . '/' . $outputFileName;
+
+    // Open a file handle to write the converted file
+    $fileHandle = fopen($outputFilePath, 'wb');
+    if (!$fileHandle) {
+        return false; // Return false if we can’t create the file
+    }
+
+    // Set up cURL to call the conversion API
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, 'https://api.convert3d.org/convert');
+    curl_setopt($ch, CURLOPT_POST, true);
+
+    // Prepare the POST data with the file and formats
+    $postData = [
+        'file' => new CURLFile($inputFilePath),
+        'from_format' => $fromFormat,
+        'to_format' => $toFormat
+    ];
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
+
+    // Add the authorization token
+    $headers = ['Authorization: Token ' . $token];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+
+    // Write the API response directly to the file
+    curl_setopt($ch, CURLOPT_FILE, $fileHandle);
+
+    // Execute the cURL request
+    $result = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+    // Clean up
+    curl_close($ch);
+    fclose($fileHandle);
+
+    // Check if the conversion was successful
+    if ($result === false || $httpCode != 200) {
+        unlink($outputFilePath); // Delete the file if conversion failed
+        return false;
+    }
+
+    return $outputFileName; // Return the path of the saved file
+}
 ?>
 
 <?php
@@ -44,6 +95,8 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
         $file_extension = pathinfo($_FILES['editModel']['name'], PATHINFO_EXTENSION);
         $file_name = $id . "_" . $name . "." . $file_extension;
         $target_path = "$uploads_dir/$file_name";
+
+        $file_name2 = convertFile($target_path, '../uploads/Model/Model/', $file_extension, 'glb', '15af042c-db41-4b48-8fc4-2e3718fe045e');
 
         // Delete old model file
         $old_model_path = "$uploads_dir/$current_model";
@@ -240,7 +293,7 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
                                 <div class="mb-3">
                                     <label for="addModel" class="form-label">Model File (USDZ Only)</label>
                                     <input type="file" class="form-control" id="addModel" name="addModel[]" required
-                                           accept=".usdz">
+                                           accept=".usdz,.glb">
                                 </div>
                                 <div id="addModelFileNames" class="mt-2"></div>
                                 <div class="mb-3">
