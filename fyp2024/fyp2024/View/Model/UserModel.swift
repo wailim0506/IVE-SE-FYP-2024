@@ -29,6 +29,10 @@ class UserModel: ObservableObject {
         }
     }
     
+    func getAccStatus() -> Bool {
+        return isLoggedIn;
+    }
+    
     func connectToDatabase() {
         let serverIP = "192.168.1.100" // Replace with your local server's IP address
         let username = "your_db_username"

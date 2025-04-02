@@ -75,21 +75,22 @@ struct viewUser: View {
 
                     
                 }
+                .environmentObject(userModel)
                 
-                Button(action: {
-                    userModel.logout()
-                }) {
-                    Text("Logout")
-                        .foregroundStyle(Color.purple)
-                        .font(.subheadline)
-                        .padding(.horizontal, 8)
-                        .padding(10)
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 15)
-                                .stroke(Color.colorLofiPink, lineWidth: 3.5)
-                                .opacity(0.8)
-                        }
-                }
+//                Button(action: {
+//                    userModel.logout()
+//                }) {
+//                    Text("Logout")
+//                        .foregroundStyle(Color.purple)
+//                        .font(.subheadline)
+//                        .padding(.horizontal, 8)
+//                        .padding(10)
+//                        .overlay {
+//                            RoundedRectangle(cornerRadius: 15)
+//                                .stroke(Color.colorLofiPink, lineWidth: 3.5)
+//                                .opacity(0.8)
+//                        }
+//                }
                 
                 Spacer()
             }

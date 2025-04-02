@@ -1,0 +1,21 @@
+2025-04-02 07:14:29 - Received POST data: username=User11, email=12778@gmail.com, password=[hidden]
+2025-04-02 07:14:29 - Generated data: UserID=U00011, JoinDate=2025-04-02, status=active
+2025-04-02 07:15:05 - Received POST data: username=User11, email=12778@gmail.com, password=[hidden]
+2025-04-02 07:15:05 - Generated data: UserID=U00011, JoinDate=2025-04-02, status=active
+2025-04-02 07:15:07 - Received POST data: username=User11, email=12778@gmail.com, password=[hidden]
+2025-04-02 07:15:08 - Generated data: UserID=U00011, JoinDate=2025-04-02, status=active
+2025-04-02 07:15:13 - Received POST data: username=User11, email=12778@gmail.com, password=[hidden]
+2025-04-02 07:15:14 - Generated data: UserID=U00011, JoinDate=2025-04-02, status=active
+2025-04-02 07:16:47 - Received POST data: username=User11, email=12778@gmail.com, password=[hidden]
+2025-04-02 07:16:47 - Generated data: UserID=U00011, JoinDate=2025-04-02, status=active
+2025-04-02 07:18:20 - Received POST data: username=User11, email=12778@gmail.com, password=[hidden]
+2025-04-02 07:18:20 - Generated data: UserID=U00011, JoinDate=2025-04-02, status=active
+2025-04-02 07:18:36 - Received POST data: username=User11, email=12778@gmail.com, password=[hidden]
+2025-04-02 07:18:36 - Generated data: UserID=U00011, JoinDate=2025-04-02, status=active
+2025-04-02 07:19:15 - Received POST data: username=User11, email=12778@gmail.com, password=[hidden]
+2025-04-02 07:19:15 - Generated data: UserID=U00011, JoinDate=2025-04-02, status=active
+2025-04-02 07:19:54 - Received POST data: username=User11, email=12778@gmail.com, password=[hidden]
+2025-04-02 07:19:54 - Generated data: UserID=U00011, JoinDate=2025-04-02, status=active
+2025-04-02 07:25:43 - Received POST data: username=User11, email=12778@gmail.com, password=[hidden]
+2025-04-02 07:25:43 - Generated data: UserID=U00011, JoinDate=2025-04-02, status=active
+2025-04-02 07:25:43 - Success response: {"status":"success","user":{"UserID":"U00011","username":"User11","email":"12778@gmail.com","JoinDate":"2025-04-02","status":"active"}}
