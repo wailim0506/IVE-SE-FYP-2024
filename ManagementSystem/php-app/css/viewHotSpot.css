@@ -1,277 +1,273 @@
 .main {
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    padding: 2rem 0;
-    min-height: 85vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem 0;
+  min-height: 85vh;
 }
 
 #viewHotSpot_back {
-    display: inline-flex;
-    align-items: center;
-    color: #6b73ff;
-    text-decoration: none;
-    font-weight: 500;
-    transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  color: #6b73ff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
 }
 
 #viewHotSpot_back:hover {
-    transform: translateX(-5px);
+  transform: translateX(-5px);
 }
 
 .image-gallery {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
-    margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
 }
 
 .image-gallery img {
-    height: 300px;
-    object-fit: cover;
-    border-radius: 15px;
-    transition: transform 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .image-gallery img:hover {
-    transform: scale(1.02);
+  transform: scale(1.02);
 }
 
 .detail-section {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 15px;
-    padding: 1.5rem;
-    margin-top: 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
 }
 
 .detail-section h5 {
-    color: #6b73ff;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
+  color: #6b73ff;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
 }
 
 .detail-section p {
-    color: #666;
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
 }
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animated-fade {
-    animation: fadeIn 0.8s ease-out forwards;
+  animation: fadeIn 0.8s ease-out forwards;
 }
 
 .carousel-container {
-    margin-top: 1.5rem;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-    background: #000;
-    position: relative;
+  margin-top: 1.5rem;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  background: #000;
+  position: relative;
 }
 
 .carousel-inner {
-    border-radius: 20px;
+  border-radius: 20px;
 }
 
 .carousel-item {
-    height: 500px;
-    background-color: #000;
-    transition: transform 0.6s ease-in-out;
+  height: 500px;
+  background-color: #000;
+  transition: transform 0.6s ease-in-out;
 }
 
 .carousel-item::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(
-            0deg,
-            rgba(0, 0, 0, 0.3) 0%,
-            rgba(0, 0, 0, 0) 50%
-    );
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0) 50%
+  );
+  pointer-events: none;
 }
 
 .carousel-item img {
-    height: 100%;
-    width: 100%;
-    object-fit: contain;
-    transition: all 0.6s ease;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  transition: all 0.6s ease;
 }
 
 .carousel-nav-button {
-    background: rgba(255, 255, 255, 0.9);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
 }
 
 .carousel-nav-button:hover {
-    background: #fff;
-    transform: scale(1.1);
+  background: #fff;
+  transform: scale(1.1);
 }
 
 .carousel-nav-button i {
-    color: #000;
-    font-size: 24px;
+  color: #000;
+  font-size: 24px;
 }
 
 .carousel-control-prev,
 .carousel-control-next {
-    width: 60px;
-    height: 60px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 0;
-    transition: all 0.3s ease;
-    margin: 0 20px;
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: all 0.3s ease;
+  margin: 0 20px;
 }
 
 .carousel-container:hover .carousel-control-prev,
 .carousel-container:hover .carousel-control-next {
-    opacity: 1;
+  opacity: 1;
 }
 
 .carousel-control-prev:hover,
 .carousel-control-next:hover {
-    background: rgba(255, 255, 255, 0.3);
-    transform: translateY(-50%) scale(1.1);
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-50%) scale(1.1);
 }
 
 .carousel-indicators {
-    margin-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .carousel-indicators button {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin: 0 5px;
-    border: none;
-    background-color: rgba(255, 255, 255, 0.5);
-    transition: all 0.3s ease;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0 5px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
 }
 
 .carousel-indicators button.active {
-    width: 25px;
-    border-radius: 10px;
-    background-color: #fff;
+  width: 25px;
+  border-radius: 10px;
+  background-color: #fff;
 }
 
 .carousel-control-prev {
-    justify-content: flex-start;
-    padding-left: 20px;
+  justify-content: flex-start;
+  padding-left: 20px;
 }
 
 .carousel-control-next {
-    justify-content: flex-end;
-    padding-right: 20px;
+  justify-content: flex-end;
+  padding-right: 20px;
 }
 
 .carousel-indicators {
-    margin-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .carousel-caption {
-    background: rgba(0, 0, 0, 0.5);
-    padding: 10px;
-    border-radius: 5px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  border-radius: 5px;
 }
 
 .carousel.slide {
-    background: #000;
+  background: #000;
 }
 
 @media (max-width: 768px) {
-    .carousel-item {
-        height: 300px;
-    }
+  .carousel-item {
+    height: 300px;
+  }
 
-    .carousel-control-prev,
-    .carousel-control-next {
-        width: 40px;
-        height: 40px;
-    }
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 40px;
+    height: 40px;
+  }
 
-    .carousel-nav-button {
-        width: 35px;
-        height: 35px;
-    }
+  .carousel-nav-button {
+    width: 35px;
+    height: 35px;
+  }
 
-    .carousel-nav-button i {
-        font-size: 20px;
-    }
+  .carousel-nav-button i {
+    font-size: 20px;
+  }
 }
 
-/* Cover image indicator styles */
 .cover-image-badge {
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    background-color: rgba(40, 167, 69, 0.9);
-    color: white;
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    z-index: 1;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  background-color: rgba(40, 167, 69, 0.9);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  z-index: 1;
 }
 
 .image-preview-container {
-    position: relative;
-    display: inline-block;
+  position: relative;
+  display: inline-block;
 }
 
-/* Cover image row styles */
 .cover-image-row {
-    background-color: rgba(40, 167, 69, 0.1) !important;
-    border-left: 3px solid rgba(40, 167, 69, 0.5) !important;
+  background-color: rgba(40, 167, 69, 0.1) !important;
+  border-left: 3px solid rgba(40, 167, 69, 0.5) !important;
 }
 
-/* Action buttons container */
 .action-buttons {
-    display: flex;
-    gap: 5px;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
+  display: flex;
+  gap: 5px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
 }
 
 .action-buttons .btn {
-    white-space: nowrap;
+  white-space: nowrap;
 }
 
-/* Table info styles */
 .table-info {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .color-indicator {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    border-radius: 4px;
-    background-color: rgba(40, 167, 69, 0.1);
-    margin-right: 8px;
-    border: 1px solid rgba(40, 167, 69, 0.2);
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background-color: rgba(40, 167, 69, 0.1);
+  margin-right: 8px;
+  border: 1px solid rgba(40, 167, 69, 0.2);
 }

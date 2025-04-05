@@ -24,14 +24,11 @@ class indexController
             $encrypted_pw = $row['Password'];
             $decrypted_pw = decryptData('key', $encrypted_pw);
             if ($decrypted_pw === $pw) {
-                //header("Location: ./php/home.php");
                 return json_encode(array('status' => 'success'));
             } else {
-                //header("Location: index.php?alert=error&type=pw");
                 return json_encode(array('status' => 'error', 'type' => 'pw'));
             }
         } else {
-            //header("Location: index.php?alert=error&type=user");
             return json_encode(array('status' => 'error', 'type' => 'user'));
         }
     }

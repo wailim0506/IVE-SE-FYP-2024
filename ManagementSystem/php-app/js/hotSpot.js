@@ -66,7 +66,7 @@ $(document).ready(function () {
 
             const data = await response.json();
             if (data && data.length > 0) {
-                return {lat: data[0]['lat'], lon: data[0]['lon']};
+                return { lat: data[0]['lat'], lon: data[0]['lon'] };
             } else {
                 return null;
             }
@@ -75,6 +75,4 @@ $(document).ready(function () {
             return null;
         }
     }
-
-
 });

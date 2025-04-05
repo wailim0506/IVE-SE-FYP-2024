@@ -72,10 +72,6 @@ class modelAnchorModel
 
     public function displayAnchorOnMap()
     {
-//        $sql = "SELECT ma.*, m.ModelName
-//                       FROM model_anchor ma
-//                       JOIN model m ON ma.ModelID = m.ModelID
-//                       WHERE ma.Status = 'active'";
         $sql = "SELECT * FROM model_anchor x, hot_spot y, model z WHERE x.Status = 'active' AND x.HotSpotID = y.HotSpotID AND x.ModelID = z.ModelID";
         $result = mysqli_query($this->conn, $sql);
         $models = [];

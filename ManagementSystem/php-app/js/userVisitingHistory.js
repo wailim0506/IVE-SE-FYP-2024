@@ -1,27 +1,22 @@
 $(document).ready(function () {
-    // Model anchor filter
     $('#modelAnchorSelect').change(function () {
         filterTable();
     });
 
-    // Search functionality
     $('#searchInput').on('keyup', function () {
         filterTable();
     });
 
-    // Sorting
     $('.sortable').click(function () {
         const column = $(this).data('column');
         const table = document.getElementById('visitingHistoryTable');
         sortTable(column, table);
 
-        // Update sort icons
         $('.sort-icon').css('transform', 'rotate(0deg)');
         const icon = $(this).find('.sort-icon');
         icon.css('transform', icon.css('transform') === 'rotate(180deg)' ? 'rotate(0deg)' : 'rotate(180deg)');
     });
 
-    // Initialize date inputs with last 30 days
     const today = new Date();
     const thirtyDaysAgo = new Date(today);
     thirtyDaysAgo.setDate(today.getDate() - 30);
@@ -29,20 +24,16 @@ $(document).ready(function () {
     $('#endDate').val(today.toISOString().split('T')[0]);
     $('#startDate').val(thirtyDaysAgo.toISOString().split('T')[0]);
 
-    // Initialize charts
     initializeCharts();
 
-    // Form submit handler
     $('#chartFiltersForm').on('submit', function (e) {
         e.preventDefault();
         updateCharts();
     });
 
-    // Add event listeners for filters
     $('#searchInput').on('keyup', filterTable);
     $('#modelAnchorSelect').on('change', filterTable);
 
-    // Initialize tooltips
     $('[data-bs-toggle="tooltip"]').tooltip();
 });
 
@@ -66,7 +57,6 @@ function sortTable(column, table) {
     const rows = Array.from(table.tBodies[0].rows);
     const direction = table.dataset.sortDirection === 'asc' ? -1 : 1;
 
-    // Sort the rows
     rows.sort((a, b) => {
         const aCol = a.cells[column].textContent.trim();
         const bCol = b.cells[column].textContent.trim();
@@ -77,15 +67,12 @@ function sortTable(column, table) {
         return direction * aCol.localeCompare(bCol);
     });
 
-    // Remove existing rows
     while (table.tBodies[0].firstChild) {
         table.tBodies[0].removeChild(table.tBodies[0].firstChild);
     }
 
-    // Add sorted rows
     table.tBodies[0].append(...rows);
 
-    // Toggle direction
     table.dataset.sortDirection = direction === 1 ? 'asc' : 'desc';
 }
 
@@ -108,7 +95,6 @@ function refreshTable() {
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td class="text-center">${record.recordId}</td>
-                    <!--<td class="text-center">${record.userId}</td>-->
                     <td>${record.location}</td>
                     <td class="text-center">${record.visitDate}</td>
                     <td class="text-center">${record.visitTime}</td>
@@ -119,21 +105,17 @@ function refreshTable() {
         .catch(error => console.error('Error:', error));
 }
 
-// Add event listeners for filter controls
 document.getElementById('tableStartDate').addEventListener('change', refreshTable);
 document.getElementById('tableEndDate').addEventListener('change', refreshTable);
 document.getElementById('modelAnchorSelect').addEventListener('change', refreshTable);
 
-// Set default end date to today
 document.getElementById('tableEndDate').valueAsDate = new Date();
 
-// Initial table load
 refreshTable();
 
 let visitsByDateChart, visitsByTimeChart;
 
 function initializeCharts() {
-    // Initialize visitsByDateChart
     visitsByDateChart = new Chart(document.getElementById('visitsByDateChart'), {
         type: 'line',
         data: { datasets: [] },
@@ -160,7 +142,6 @@ function initializeCharts() {
         }
     });
 
-    // Initialize visitsByTimeChart
     visitsByTimeChart = new Chart(document.getElementById('visitsByTimeChart'), {
         type: 'bar',
         data: { datasets: [] },
@@ -195,7 +176,6 @@ function updateCharts() {
     const startDate = $('#startDate').val();
     const endDate = $('#endDate').val();
 
-    // Validate dates
     if (!startDate || !endDate) {
         alert('Please select both start and end dates');
         return;
@@ -206,7 +186,6 @@ function updateCharts() {
         return;
     }
 
-    // Show loading state
     $('#visitsByDateChart, #visitsByTimeChart').css('opacity', '0.5');
 
     $.get('http://localhost:8000/php/Tool/getChartData.php', {
@@ -285,7 +264,6 @@ function analyzeTableData() {
         return;
     }
 
-    // Gather currently visible table data
     const tableData = [];
     const rows = document.querySelectorAll('#visitingHistoryList tr');
 
@@ -306,20 +284,17 @@ function analyzeTableData() {
         return;
     }
 
-    // Show the modal with loading indicator
     const analysisModal = new bootstrap.Modal(document.getElementById('analysisModal'));
     analysisModal.show();
 
     document.getElementById('loadingAnalysis').classList.remove('d-none');
     document.getElementById('analysisResult').classList.add('d-none');
 
-    // Prepare data for the AI analysis
     const filterDescription = `
     - Date range: ${startDate || 'Not specified'} to ${endDate || 'Today'}
     - Location: ${modelAnchorId === 'all' ? 'All locations' : modelAnchorText}
     `;
 
-    // Create a message for the AI to analyze
     let dataTable = '';
     tableData.forEach((record, index) => {
         dataTable += `${index + 1}. Location: ${record.ModelLocation}, Date: ${record.VisitDate}, Time: ${record.VisitTime}\n`;
@@ -341,11 +316,9 @@ function analyzeTableData() {
     
     Format your response in clear, concise paragraphs without using markdown formatting.`;
 
-    // Define API endpoints
     const api1Url = 'http://localhost:8000/php/Tool/deepseek_api.php';
     const api2Url = 'http://localhost:8000/php/Tool/backUp_ai_api.php';
 
-    // Configure payloads for both APIs
     const api1Payload = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -367,7 +340,6 @@ function analyzeTableData() {
         })
     };
 
-    // First try with DeepSeek API
     fetch(api1Url, api1Payload)
         .then(response => {
             if (!response.ok) {
@@ -384,7 +356,6 @@ function analyzeTableData() {
             console.error('DeepSeek API error:', error);
             console.log('Attempting Backup API...');
 
-            // Fall back to the backup API
             fetch(api2Url, api2Payload)
                 .then(response => {
                     if (!response.ok) {
@@ -411,12 +382,10 @@ function analyzeTableData() {
         });
 }
 
-// Helper function to display analysis results
 function displayAnalysisResult(responseText) {
     document.getElementById('loadingAnalysis').classList.add('d-none');
     const resultElement = document.getElementById('analysisResult');
 
-    // Basic HTML escaping
     const escapeHtml = (text) => {
         return text
             .replace(/&/g, "&amp;")
@@ -424,38 +393,30 @@ function displayAnalysisResult(responseText) {
             .replace(/>/g, "&gt;");
     };
 
-    // Simple plain text display with paragraph breaks
     let htmlContent = '<div class="analysis-content p-3">';
 
-    // Split by section headers and apply minimal formatting
     let content = escapeHtml(responseText);
     content = content
-        // Add section headers
         .replace(/SUMMARY:/g, '<h5 class="mt-3">Summary</h5>')
         .replace(/PATTERNS:/g, '<h5 class="mt-4">Patterns</h5>')
         .replace(/INSIGHTS:/g, '<h5 class="mt-4">Insights</h5>')
         .replace(/RECOMMENDATIONS:/g, '<h5 class="mt-4">Recommendations</h5>')
-        // Convert line breaks to paragraphs
         .replace(/\n\n/g, '</p><p class="mb-2">')
         .replace(/\n/g, '<br>');
 
-    // Wrap in paragraphs
     htmlContent += '<p class="mb-2">' + content + '</p>';
     htmlContent += '</div>';
 
-    // Apply the formatted content
     resultElement.innerHTML = htmlContent;
     resultElement.classList.remove('d-none');
 }
 
-// Function to export filtered data to PDF
 function exportToPDF() {
     const startDate = document.getElementById('tableStartDate').value || 'Not specified';
     const endDate = document.getElementById('tableEndDate').value || 'Today';
     const modelAnchorId = document.getElementById('modelAnchorSelect').value;
     const modelAnchorText = document.getElementById('modelAnchorSelect').options[document.getElementById('modelAnchorSelect').selectedIndex].text;
 
-    // Get the current visible rows from the table
     const rows = document.querySelectorAll('#visitingHistoryList tr');
     const visibleRows = Array.from(rows).filter(row => row.style.display !== 'none');
 
@@ -464,16 +425,13 @@ function exportToPDF() {
         return;
     }
 
-    // Initialize jsPDF
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
 
-    // Add title
     doc.setFontSize(18);
     doc.setTextColor(0, 51, 102);
     doc.text('AR Geospatial Visiting History Report', 14, 22);
 
-    // Add filter information
     doc.setFontSize(11);
     doc.setTextColor(0, 0, 0);
     doc.text(`Report generated on: ${new Date().toLocaleString()}`, 14, 30);
@@ -481,19 +439,17 @@ function exportToPDF() {
     doc.text(`Location: ${modelAnchorId === 'all' ? 'All locations' : modelAnchorText}`, 14, 42);
     doc.text(`Total records: ${visibleRows.length}`, 14, 48);
 
-    // Prepare table data
     const tableData = [];
     visibleRows.forEach(row => {
         const cells = row.querySelectorAll('td');
         tableData.push([
-            cells[0].textContent, // Record ID
-            cells[1].textContent, // Model Location
-            cells[2].textContent, // Visit Date
-            cells[3].textContent, // Visit Time
+            cells[0].textContent,
+            cells[1].textContent,
+            cells[2].textContent,
+            cells[3].textContent,
         ]);
     });
 
-    // Add table to PDF
     doc.autoTable({
         startY: 55,
         head: [['Record ID', 'Model Location', 'Visit Date', 'Visit Time']],
@@ -513,7 +469,6 @@ function exportToPDF() {
         }
     });
 
-    // Add footer
     const pageCount = doc.internal.getNumberOfPages();
     for (let i = 1; i <= pageCount; i++) {
         doc.setPage(i);
@@ -527,7 +482,6 @@ function exportToPDF() {
         );
     }
 
-    // Save the PDF
     doc.save(`Visit_History_${new Date().toISOString().slice(0, 10)}.pdf`);
 }
 
@@ -537,7 +491,6 @@ function exportToExcel() {
     const modelAnchorId = document.getElementById('modelAnchorSelect').value;
     const modelAnchorText = document.getElementById('modelAnchorSelect').options[document.getElementById('modelAnchorSelect').selectedIndex].text;
 
-    // Get the current visible rows from the table
     const rows = document.querySelectorAll('#visitingHistoryList tr');
     const visibleRows = Array.from(rows).filter(row => row.style.display !== 'none');
 
@@ -546,7 +499,6 @@ function exportToExcel() {
         return;
     }
 
-    // Prepare data for Excel
     const excelData = [
         ['AR Geospatial Visiting History Report'],
         [''],
@@ -555,43 +507,37 @@ function exportToExcel() {
         ['Location:', modelAnchorId === 'all' ? 'All locations' : modelAnchorText],
         ['Total records:', visibleRows.length.toString()],
         [''],
-        ['Record ID', 'Model Location', 'Visit Date', 'Visit Time'] // Header row
+        ['Record ID', 'Model Location', 'Visit Date', 'Visit Time']
     ];
 
-    // Add data rows
     visibleRows.forEach(row => {
         const cells = row.querySelectorAll('td');
         excelData.push([
-            cells[0].textContent, // Record ID
-            cells[1].textContent, // Model Location
-            cells[2].textContent, // Visit Date
-            cells[3].textContent  // Visit Time
+            cells[0].textContent,
+            cells[1].textContent,
+            cells[2].textContent,
+            cells[3].textContent
         ]);
     });
 
-    // Create worksheet and workbook
     const ws = XLSX.utils.aoa_to_sheet(excelData);
     const wb = XLSX.utils.book_new();
 
-    // Set column widths
     const cols = [
-        { wch: 12 },  // Record ID width
-        { wch: 40 },  // Model Location width
-        { wch: 15 },  // Visit Date width
-        { wch: 15 }   // Visit Time width
+        { wch: 12 },
+        { wch: 40 },
+        { wch: 15 },
+        { wch: 15 }
     ];
     ws['!cols'] = cols;
 
-    // Style the header row (row 8 in our data structure)
     for (let i = 0; i < 4; i++) {
         const cellRef = XLSX.utils.encode_cell({ r: 7, c: i });
         if (!ws[cellRef]) ws[cellRef] = {};
         ws[cellRef].s = { font: { bold: true } };
     }
 
-    // Add the worksheet to the workbook
     XLSX.utils.book_append_sheet(wb, ws, 'Visit History');
 
-    // Generate Excel file and trigger download
     XLSX.writeFile(wb, `Visit_History_${new Date().toISOString().slice(0, 10)}.xlsx`);
 }

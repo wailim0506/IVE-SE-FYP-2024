@@ -1,5 +1,4 @@
 <?php
-// Check if user is logged in
 session_start();
 if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
     header('Location: ../index.php');

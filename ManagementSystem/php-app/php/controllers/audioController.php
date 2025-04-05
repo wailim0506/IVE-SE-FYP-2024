@@ -71,7 +71,6 @@ class audioController
                 echo "<td class='text-center'>" . $row['AudioID'] . "</td>";
                 echo "<td class='text-center'>" . $row['Title'] . "</td>";
                 echo "<td class='text-center'>" . $duration . "</td>";
-//                echo "<td class='text-center'>" . $uploadDate . "</td>";
                 echo "<td class='text-center'>" . $size . "</td>";
                 echo "<td class='text-center'>" . $row['Description'] . "</td>";
                 echo "<td class='text-center'>

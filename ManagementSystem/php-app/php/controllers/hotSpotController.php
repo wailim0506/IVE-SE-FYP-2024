@@ -99,12 +99,10 @@ class hotSpotController
                 echo "<tr class='align-middle'>";
                 echo "<td class='id text-center'>" . $row['HotSpotID'] . "</td>";
                 echo "<td class='name text-center'>" . $row['Name'] . "</td>";
-                // echo "<td class='location text-center'>" . $row['Location'] . "</td>";
                 echo "<td class='text-center'><img src='../uploads/HotSpot/" . $row['CoverImage'] . "' alt='" . $row['Name'] . "' style='width: 250px; height: auto;' class='rounded'></td>";
                 echo "<td class='text-center'>";
                 echo "<div class='action-buttons'>";
                 echo "<a href='viewHotSpot.php?id=" . $row['HotSpotID'] . "' class='btn btn-info btn-sm'>View<i class='material-icons'>visibility</i></a>";
-                //echo "<button class='btn btn-warning btn-sm editBtn' data-bs-toggle='modal' data-bs-target='#EditModal'>Edit<i class='material-icons'>edit</i></button>";
                 echo "<button class='btn btn-danger btn-sm delBtn'>Delete<i class='material-icons'>delete</i></button>";
                 echo "</div>";
                 echo "</td>";

@@ -8,7 +8,6 @@ include 'databaseConnection.php';
 include './Tool/aes_gcm_utils.php';
 include 'controllers/userController.php';
 
-// Check if user is logged in
 if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
     header('Location: ../index.php');
     exit();
@@ -34,7 +33,6 @@ if (isset($_POST['action'])) {
     }
 }
 
-// Handle alerts
 if (isset($_GET['alert'])) {
     $alert = $_GET['alert'];
     if ($alert == 'success') {
@@ -125,7 +123,6 @@ if (isset($_GET['alert'])) {
 
             <div class="col-md-9">
                 <div class="tab-content">
-                    <!-- Security Tab -->
                     <div class="tab-pane fade show active" id="security">
                         <div class="settings-card">
                             <h4 class="mb-4">Change Password</h4>
@@ -172,7 +169,6 @@ if (isset($_GET['alert'])) {
                         </div>
                     </div>
 
-                    <!-- Preferences Tab -->
                     <div class="tab-pane fade" id="preferences">
                         <div class="settings-card">
                             <h4 class="mb-4">Preferences</h4>
@@ -185,12 +181,10 @@ if (isset($_GET['alert'])) {
                                         <option value="dark">Dark</option>
                                     </select>
                                 </div>
-                                <!-- <button type="submit" class="btn btn-primary">Save Preferences</button> -->
                             </form>
                         </div>
                     </div>
 
-                    <!-- Add Admin Tab -->
                     <div class="tab-pane fade" id="addAdmin">
                         <div class="settings-card">
                             <h4 class="mb-4">Add New Admin Account</h4>
@@ -272,14 +266,12 @@ if (isset($_GET['alert'])) {
         return true;
     }
 
-    // Theme switching with persistence
     function setTheme(theme) {
         const html = document.getElementById('html');
         html.setAttribute('data-bs-theme', theme);
         localStorage.setItem('theme', theme);
     }
 
-    // Initialize theme
     document.addEventListener('DOMContentLoaded', function () {
         const savedTheme = localStorage.getItem('theme') || 'light';
         setTheme(savedTheme);
@@ -291,7 +283,6 @@ if (isset($_GET['alert'])) {
         const confirmAdminPassword = document.getElementById('confirmAdminPassword').value;
         const adminEmail = document.getElementById('adminEmail').value;
 
-        // Email validation
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailPattern.test(adminEmail)) {
             alert('Please enter a valid email address!');

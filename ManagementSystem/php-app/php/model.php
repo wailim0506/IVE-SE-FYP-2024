@@ -5,7 +5,6 @@ use controllers\modelController;
 
 include 'databaseConnection.php';
 include 'controllers/modelController.php';
-// Check if user is logged in
 session_start();
 if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
     header('Location: ../index.php');
@@ -41,7 +40,6 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
     $file_name_glb = $current_model_glb;
     $preview_name = $current_preview;
 
-    // Handle model file in USDZ if uploaded
     if (isset($_FILES['editModel']) && $_FILES['editModel']['size'] > 0) {
         $model_changed = true;
         $uploads_dir = '../uploads/Model/Model/forIOS';
@@ -50,7 +48,6 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
         $file_name = $id . "_" . $name . "." . $file_extension;
         $target_path = "$uploads_dir/$file_name";
 
-        // Delete old model file
         $old_model_path = "$uploads_dir/$current_model";
         if (file_exists($old_model_path)) {
             unlink($old_model_path);
@@ -62,7 +59,6 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
         }
     }
 
-    // Handle model file in GLB if uploaded
     if (isset($_FILES['editModel_GLB']) && $_FILES['editModel_GLB']['size'] > 0) {
         $model_glb_changed = true;
         $uploads_dir = '../uploads/Model/Model';
@@ -71,7 +67,6 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
         $file_name_glb = $id . "_" . $name . "." . $file_extension;
         $target_path = "$uploads_dir/$file_name_glb";
 
-        // Delete old model file
         $old_model_path = "$uploads_dir/$current_model_glb";
         if (file_exists($old_model_path)) {
             unlink($old_model_path);
@@ -83,7 +78,6 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
         }
     }
 
-    // Handle preview image if uploaded
     if (isset($_FILES['editPreview']) && $_FILES['editPreview']['size'] > 0) {
         $preview_changed = true;
         $uploads_dir = '../uploads/Model/Preview';
@@ -91,7 +85,6 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
         $preview_name = $id . "_" . $name . "." . $preview_extension;
         $target_path = "$uploads_dir/$preview_name";
 
-        // Delete old preview file
         $old_preview_path = "$uploads_dir/$current_preview";
         if (file_exists($old_preview_path)) {
             unlink($old_preview_path);
@@ -103,7 +96,6 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
         }
     }
 
-    // If only the name changed but files remain the same, rename the existing files
     if (!$model_changed) {
         $old_model_path = "../uploads/Model/Model/forIOS/$current_model";
         $new_model_name = $id . "_" . $name . "." . pathinfo($current_model, PATHINFO_EXTENSION);
@@ -232,13 +224,11 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
 
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Add Model</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
 
-            <!-- Modal body -->
             <div class="modal-body">
                 <div class="col-md-12">
                     <div class="">
@@ -307,13 +297,11 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
 
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Edit Model</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
 
-            <!-- Modal body -->
             <div class="modal-body">
                 <div class="col-md-12">
                     <div class="">

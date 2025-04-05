@@ -5,7 +5,6 @@ use controllers\hotSpotController;
 
 include 'databaseConnection.php';
 include 'controllers/hotSpotController.php';
-// Check if user is logged in
 session_start();
 if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
     header('Location: ../index.php');
@@ -18,7 +17,6 @@ $list = json_decode($hotSpotController->getAllHotSpotLatLng(), true);
 <?php
 if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES['addImage']) && isset($_POST['addLatitude']) && isset($_POST['addLongitude'])) {
     $name = $_POST['addName'];
-    //$location = $_POST['addLocation'];
     $description = $_POST['addDescription'];
     $latitude = $_POST['addLatitude'];
     $longitude = $_POST['addLongitude'];
@@ -26,7 +24,6 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
 } elseif (isset($_POST['editID']) && isset($_POST['editName'])) {
     $id = $_POST['editID'];
     $name = $_POST['editName'];
-    //$location = $_POST['editLocation'];
     $hotSpotController->editHotSpot($id, $name);
 } else if (isset($_GET['del'])) {
     $id = $_GET['del'];
@@ -147,7 +144,7 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
 
                 <?php
                 echo "var locations = [];";
-                foreach ($list as $hotSpot) {  //$list at top of this file
+                foreach ($list as $hotSpot) {
                     $name = $hotSpot['Name'];
                     $latitude = $hotSpot['latitude'];
                     $longitude = $hotSpot['longitude'];
@@ -178,16 +175,15 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
                         content: markerElement
                     });
 
-                    // Draw circle
                     const cityCircle = new google.maps.Circle({
                         strokeColor: "#75f05a",
                         strokeOpacity: 0.8,
                         strokeWeight: 2,
                         fillColor: "#75f05a",
                         fillOpacity: 0.35,
-                        map: map,  // Explicitly set map
+                        map: map,
                         center: {lat: location.lat, lng: location.lng},
-                        radius: Number(location.radius) // Ensure radius is a number in meters
+                        radius: Number(location.radius)
                     });
                 });
 
@@ -234,7 +230,6 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
                     <div class="card-body">
                         <div id="map"></div>
 
-                        <!-- prettier-ignore -->
                         <script
                                 src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAp6s5-r-447AdmXd1qHWEYmz1iaMizPEg&callback=initMap&v=weekly&language=en&region=HK"
                                 defer
@@ -245,7 +240,6 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
                                 <tr>
                                     <th class="text-center">ID</th>
                                     <th class="text-center">Name</th>
-                                    <!-- <th class="text-center">Location</th> -->
                                     <th class="text-center">Cover Image</th>
                                     <th class="text-center">Actions</th>
                                 </tr>
@@ -276,18 +270,13 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
 <div class="modal fade" id="AddModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Add Hot Spot</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body">
                 <div class="col-md-12">
                     <div class="">
-                        <!-- <div class="card-header">
-                            <h5>Add New Hot Spot</h5>
-                        </div> -->
                         <div class="card-body">
                             <form id="placeForm" method="POST" action="hotSpot.php" enctype="multipart/form-data">
                                 <div class="mb-3">
@@ -318,7 +307,6 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
                                 <div class="mb-3">
                                     <div class="w-100 d-flex justify-content-between">
                                         <label for="addDescription" class="form-label text-start">Description:</label>
-                                        <!-- Add AI Generate Description Button -->
                                         <div class="mb-3 text-end">
                                             <button type="button" class="btn btn-secondary btn-sm"
                                                     id="generateAddDescriptionBtn">
@@ -367,18 +355,13 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
 <div class="modal fade" id="EditModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Edit Hot Spot</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body">
                 <div class="col-md-12">
                     <div class="">
-                        <!-- <div class="card-header">
-                            <h5>Edit Hot Spot</h5>
-                        </div> -->
                         <div class="card-body">
                             <form id="editPlaceForm" method="POST" action="hotSpot.php" enctype="multipart/form-data">
                                 <div class="mb-3">
@@ -390,11 +373,6 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
                                     <label for="editName" class="form-label">Hot Spot Name</label>
                                     <input type="text" class="form-control" id="editName" name="editName" required>
                                 </div>
-                                <!-- <div class="mb-3">
-                                    <label for="editLocation" class="form-label">Location</label>
-                                    <input type="text" class="form-control" id="editLocation" name="editLocation"
-                                           required>
-                                </div> -->
                                 <div class="d-flex justify-content-end">
                                     <button type="submit" class="btn btn-primary">Save Changes</button>
                                 </div>
@@ -439,7 +417,6 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
             return;
         }
 
-        // Update button state only during generation
         generateButton.disabled = true;
         buttonText.textContent = 'Generating...';
         spinner.classList.remove('d-none');
@@ -518,7 +495,6 @@ if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES
                 alert('Failed to generate description using either API. Please try again.');
             }
         } finally {
-            // Reset all states after completion
             generateButton.disabled = false;
             buttonText.textContent = 'Generate Description with AI';
             spinner.classList.add('d-none');

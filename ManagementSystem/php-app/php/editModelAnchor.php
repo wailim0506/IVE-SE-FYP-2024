@@ -2,7 +2,6 @@
 global $conn;
 include 'databaseConnection.php';
 include "controllers/editModelAnchorController.php";
-// Check if user is logged in
 session_start();
 if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
     header('Location: ../index.php');
@@ -285,17 +284,15 @@ if (isset($_GET['id'])) {
 
     let currentMap;
     let currentMarker;
-    let currentModel; // Add this line to store model reference
+    let currentModel;
 
     async function initEdit3DMap(lat, lng, alt, tilt, roll, scale, name) {
         const {Map3DElement, MapMode, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
         const {PinElement} = await google.maps.importLibrary("marker");
 
-        // Only create new map if it doesn't exist
         if (!currentMap) {
             currentMap = new Map3DElement({
                 center: {lat: lat, lng: lng, altitude: alt},
-                //heading: 110,
                 tilt: 50.5,
                 range: 2000,
                 mode: MapMode.HYBRID
@@ -310,7 +307,6 @@ if (isset($_GET['id'])) {
             mapDiv.innerHTML = '';
             mapDiv.append(currentMap);
 
-            // Add click handler only once
             currentMap.addEventListener('gmp-click', (event) => {
                 const coordDisplay = document.getElementById('coordinateDisplay');
                 const coordText = document.getElementById('coordinateText');
@@ -329,7 +325,6 @@ if (isset($_GET['id'])) {
                 };
             });
 
-            // Store model reference
             currentModel = new Model3DElement({
                 src: '../uploads/Model/Model/' + name,
                 position: {lat: lat, lng: lng, altitude: alt},
@@ -339,7 +334,6 @@ if (isset($_GET['id'])) {
             });
             currentMap.append(currentModel);
         } else {
-            // Just update marker position and camera
             updateMarkerPosition(lat, lng, alt);
             updateModelOrientation(tilt, roll);
             updateModelScale(scale);
@@ -350,7 +344,6 @@ if (isset($_GET['id'])) {
         if (currentMarker && currentMap) {
             currentMarker.position = {lat: lat, lng: lng};
             currentMap.center = {lat: lat, lng: lng, altitude: alt};
-            // Update model position
             if (currentModel) {
                 currentModel.position = {lat: lat, lng: lng, altitude: alt};
             }
@@ -363,7 +356,6 @@ if (isset($_GET['id'])) {
         }
     }
 
-    // Add new function to update model scale
     function updateModelScale(scale) {
         if (currentModel) {
             currentModel.scale = parseInt(scale);
@@ -376,11 +368,9 @@ if (isset($_GET['id'])) {
         }
     }
 
-    // Add these variables to store original values
     let originalLat, originalLng, originalAlt, originalTilt, originalRoll, originalScale;
 
     document.addEventListener('DOMContentLoaded', function () {
-        // Store original values when page loads
         originalLat = parseFloat("<?php echo $row['Latitude']; ?>");
         originalLng = parseFloat("<?php echo $row['Longitude']; ?>");
         originalAlt = parseFloat("<?php echo $row['Altitude']; ?>");
@@ -402,14 +392,12 @@ if (isset($_GET['id'])) {
         }
     });
 
-    // Add event listeners for tilt and roll inputs
     $('#editTilt, #editRoll').on('input', function () {
         const tilt = parseInt($('#editTilt').val()) || 270;
         const roll = parseInt($('#editRoll').val()) || 90;
         updateModelOrientation(tilt, roll);
     });
 
-    // Add event listener for scale input
     $('#editScale').on('input', function () {
         const scale = parseInt($(this).val()) || 10;
         updateModelScale(scale);
@@ -422,7 +410,6 @@ if (isset($_GET['id'])) {
         updateModeFile(filename);
     });
 
-    // Add these functions inside your existing script tag
     function updateModelPosition(lat, lng, alt) {
         if (currentModel) {
             const newLat = parseFloat(lat);
@@ -434,7 +421,6 @@ if (isset($_GET['id'])) {
                 currentMarker.position = {lat: newLat, lng: newLng};
                 currentMap.center = {lat: newLat, lng: newLng, altitude: newAlt};
 
-                // Update input fields
                 $('#editLatitude').val(newLat.toFixed(6));
                 $('#editLongitude').val(newLng.toFixed(6));
                 $('#editAltitude').val(newAlt.toFixed(1));
@@ -442,11 +428,10 @@ if (isset($_GET['id'])) {
         }
     }
 
-    // Add after your existing document.ready function
     $(document).ready(function () {
-        const MOVE_STEP = 0.00001; // Adjust step size for movement
-        const ALT_STEP = 1; // meters
-        const ROTATION_STEP = 1; // degrees
+        const MOVE_STEP = 0.00001;
+        const ALT_STEP = 1;
+        const ROTATION_STEP = 1;
         const SCALE_STEP = 1;
 
         $('.control-btn').on('click', function () {
@@ -496,7 +481,6 @@ if (isset($_GET['id'])) {
                     $('#editScale').val(Math.max(scale - SCALE_STEP, 1)).trigger('input');
                     break;
                 case 'revert':
-                    // Update form inputs
                     $('#editLatitude').val(originalLat.toFixed(6));
                     $('#editLongitude').val(originalLng.toFixed(6));
                     $('#editAltitude').val(originalAlt.toFixed(1));
@@ -504,7 +488,6 @@ if (isset($_GET['id'])) {
                     $('#editRoll').val(originalRoll);
                     $('#editScale').val(originalScale);
 
-                    // Update model
                     updateModelPosition(originalLat, originalLng, originalAlt);
                     updateModelOrientation(originalTilt, originalRoll);
                     updateModelScale(originalScale);

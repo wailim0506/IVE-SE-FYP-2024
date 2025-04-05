@@ -20,13 +20,11 @@ function base64url_encode($data)
     return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
 }
 
-// Path to your service account key JSON file
 $key_file = 'googleKey.json';
 $key_data = json_decode(file_get_contents($key_file), true);
 $client_email = $key_data['client_email'];
 $private_key = $key_data['private_key'];
 
-// Create JWT
 $header = ['alg' => 'RS256', 'typ' => 'JWT'];
 $header_encoded = base64url_encode(json_encode($header));
 
@@ -46,7 +44,6 @@ $signature_encoded = base64url_encode($signature);
 
 $jwt = $to_sign . '.' . $signature_encoded;
 
-// Get access token
 $ch = curl_init('https://oauth2.googleapis.com/token');
 curl_setopt($ch, CURLOPT_POST, true);
 curl_setopt($ch, CURLOPT_POSTFIELDS, 'grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=' . $jwt);
@@ -62,7 +59,6 @@ if ($http_code != 200) {
 $token_data = json_decode($response, true);
 $access_token = $token_data['access_token'];
 
-// Prepare request body for Text-to-Speech
 $request_body = [
     'input' => ['text' => $text],
     'voice' => ['languageCode' => 'en-US'],
@@ -70,7 +66,6 @@ $request_body = [
 ];
 $json_body = json_encode($request_body);
 
-// Make request to Text-to-Speech API
 $ch = curl_init('https://texttospeech.googleapis.com/v1/text:synthesize');
 curl_setopt($ch, CURLOPT_POST, true);
 curl_setopt($ch, CURLOPT_POSTFIELDS, $json_body);
@@ -90,11 +85,9 @@ if ($http_code != 200) {
 $response_data = json_decode($response, true);
 $audio_content = base64_decode($response_data['audioContent']);
 
-// Use the audioController to save the TTS audio to the database
 $audioTitle = $placeName;
 $description = "Audio for hotspot " . $placeName;
 
-// Add the audio and get the new ID
 $newID = $audioController->addTTSAudio($audio_content, $audioTitle, $description);
 
 if ($newID) {

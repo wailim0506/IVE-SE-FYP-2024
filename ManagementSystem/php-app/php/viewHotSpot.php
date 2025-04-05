@@ -6,7 +6,6 @@ use controllers\viewHotSpotController;
 include 'databaseConnection.php';
 include 'controllers/viewHotSpotController.php';
 
-// Check if user is logged in
 session_start();
 if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
     header('Location: ../index.php');
@@ -257,16 +256,13 @@ if (isset($_GET['id'])) {
     </div>
 </div>
 
-<!-- Image Modal -->
 <div class="modal fade" id="ImageModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Image(s) of <?php echo htmlspecialchars($place['Name']); ?></h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body">
                 <div class="text-end mb-2">
                     <button class='btn btn-primary btn-sm'
@@ -319,7 +315,6 @@ if (isset($_GET['id'])) {
                     </tbody>
                 </table>
             </div>
-            <!-- Modal footer -->
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm" data-bs-dismiss="modal">Close</button>
             </div>
@@ -327,18 +322,14 @@ if (isset($_GET['id'])) {
     </div>
 </div>
 
-<!-- Add Image Modal -->
 <div class="modal fade" id="AddImageModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Add Image to <?php echo htmlspecialchars($place['Name']); ?></h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" onclick="location.reload();"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body">
-                <!-- <form action="viewHotSpot.php" method="post" enctype="multipart/form-data"> -->
                 <?php
                 echo "<form action='viewHotSpot.php?id={$id}' method='post' enctype='multipart/form-data'>";
                 ?>
@@ -352,7 +343,6 @@ if (isset($_GET['id'])) {
                            accept=".jpeg,.jpg,.png,.svg">
                 </div>
                 <div id="fileNames" class="mt-2"></div>
-                <!-- Modal footer -->
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Upload</button>
                 </div>
@@ -362,16 +352,13 @@ if (isset($_GET['id'])) {
     </div>
 </div>
 
-<!-- Edit Desc Modal -->
 <div class="modal fade" id="EditDescModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Edit Description of <?php echo htmlspecialchars($place['Name']); ?></h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body text-center">
                 <?php
                 echo "<form action='viewHotSpot.php?id={$id}' method='post'>";
@@ -381,7 +368,6 @@ if (isset($_GET['id'])) {
                 <div class="mb-3">
                     <div class="w-100 d-flex justify-content-between">
                         <label for="editDesc" class="form-label text-start">Description:</label>
-                        <!-- Add AI Generate Description Button -->
                         <div class="mb-3 text-end">
                             <button type="button" class="btn btn-secondary btn-sm" id="generateDescriptionBtn">
                                 <span class="button-text">Generate Description with AI</span>
@@ -403,7 +389,6 @@ if (isset($_GET['id'])) {
                     </div>
                 </div>
 
-                <!-- Modal footer -->
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Save</button>
                 </div>
@@ -413,16 +398,13 @@ if (isset($_GET['id'])) {
     </div>
 </div>
 
-<!-- Edit Name Modal -->
 <div class="modal fade" id="EditNameModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Edit Name of <?php echo htmlspecialchars($place['Name']); ?></h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body text-center">
                 <?php
                 echo "<form action='viewHotSpot.php?id={$id}' method='post'>";
@@ -440,7 +422,6 @@ if (isset($_GET['id'])) {
                     </div>
                 </div>
 
-                <!-- Modal footer -->
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Save</button>
                 </div>
@@ -450,16 +431,13 @@ if (isset($_GET['id'])) {
     </div>
 </div>
 
-<!-- Edit Scope Modal -->
 <div class="modal fade" id="EditScopeModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Edit Scope of <?php echo htmlspecialchars($place['Name']); ?></h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body text-center">
                 <?php
                 echo "<form action='viewHotSpot.php?id={$id}' method='post'>";
@@ -477,7 +455,6 @@ if (isset($_GET['id'])) {
                     </div>
                 </div>
 
-                <!-- Modal footer -->
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Save</button>
                 </div>
@@ -488,16 +465,13 @@ if (isset($_GET['id'])) {
 </div>
 
 
-<!-- Edit Coordinate Modal -->
 <div class="modal fade" id="EditCoorModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Edit Coordinate of <?php echo htmlspecialchars($place['Name']); ?></h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body text-center">
                 <?php
                 echo "<form action='viewHotSpot.php?id={$id}' method='post'>";
@@ -526,7 +500,6 @@ if (isset($_GET['id'])) {
                     </div>
                 </div>
 
-                <!-- Modal footer -->
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Save</button>
                 </div>
@@ -606,7 +579,6 @@ if (isset($_GET['id'])) {
         const spinner = generateButton.querySelector('.spinner-border');
         const loadingOverlay = document.getElementById('loadingOverlay');
 
-        // Update button state during generation
         generateButton.disabled = true;
         buttonText.textContent = 'Generating...';
         spinner.classList.remove('d-none');
@@ -687,7 +659,6 @@ if (isset($_GET['id'])) {
                 alert('Failed to generate description using either API. Please try again.');
             }
         } finally {
-            // Reset all states after completion
             generateButton.disabled = false;
             buttonText.textContent = 'Generate Description with AI';
             spinner.classList.add('d-none');

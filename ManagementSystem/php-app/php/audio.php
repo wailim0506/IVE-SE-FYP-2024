@@ -2,8 +2,7 @@
 global $conn;
 include 'databaseConnection.php';
 include 'controllers/audioController.php';
-require_once '../vendor/james-heinrich/getid3/getid3/getid3.php'; //Library to get audio file information https://github.com/JamesHeinrich/getID3
-// Check if user is logged in
+require_once '../vendor/james-heinrich/getid3/getid3/getid3.php';
 session_start();
 if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
     header('Location: ../index.php');
@@ -21,14 +20,12 @@ if (isset($_POST['audioTitle']) && isset($_FILES['audioFile'])) {
     $id = $_POST['editAudioID'];
     $title = mysqli_real_escape_string($conn, $_POST['editAudioTitle']);
 
-    // Check if new audio file is uploaded
     if (isset($_FILES['editAudioFile']) && $_FILES['editAudioFile']['size'] > 0) {
         $audioController->editAudioNew($id, $title, $_FILES['editAudioFile']['tmp_name'], $_FILES['editAudioFile']['name'], $_POST['editAudioDescription']);
     } else {
-        // Just rename the existing file
         $audioController->renameAudio($id, $title, $_POST['editAudioDescription']);
     }
-} // Add this delete handler section
+} 
 else if (isset($_GET['del'])) {
     $id = $_GET['del'];
     $audioController->delAudio($id);
@@ -46,7 +43,7 @@ else if (isset($_GET['del'])) {
                     document.querySelector('.alert').classList.remove('show');
                 }, 1500);
             </script>";
-    } // Add this case to your existing alert handler
+    } 
     else if ($alert == 'editSuccess') {
         echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' 
               style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
@@ -112,7 +109,6 @@ else if (isset($_GET['del'])) {
                                     <th class="text-center">Audio ID</th>
                                     <th class="text-center">Title</th>
                                     <th class="text-center">Duration</th>
-                                    <!--                                    <th class="text-center">Upload Date</th>-->
                                     <th class="text-center">Size</th>
                                     <th class="text-center">Description</th>
                                     <th class="text-center">Actions</th>
@@ -132,7 +128,6 @@ else if (isset($_GET['del'])) {
     </div>
 </div>
 
-<!-- Add Audio Modal -->
 <div class="modal fade" id="AddAudioModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
@@ -165,7 +160,6 @@ else if (isset($_GET['del'])) {
     </div>
 </div>
 
-<!-- Edit Audio Modal -->
 <div class="modal fade" id="EditAudioModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
@@ -204,7 +198,6 @@ else if (isset($_GET['del'])) {
     </div>
 </div>
 
-<!-- Audio Player Modal -->
 <div class="modal fade" id="AudioPlayerModal">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">

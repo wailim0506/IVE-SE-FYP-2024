@@ -17,9 +17,7 @@ function setAsCoverImage(coverImage, id, fileName) {
     }
 }
 
-// Function to create and display loading modal
 function showLoadingModal() {
-    // Create modal container if it doesn't exist
     if (!$('#loadingModal').length) {
         const modalHTML = `
             <div id="loadingModal" class="loading-modal">
@@ -31,7 +29,6 @@ function showLoadingModal() {
         `;
         $('body').append(modalHTML);
 
-        // Add CSS styles
         const modalStyle = `
             <style>
                 .loading-modal {
@@ -71,11 +68,9 @@ function showLoadingModal() {
         $('head').append(modalStyle);
     }
 
-    // Show the modal
     $('#loadingModal').css('display', 'flex');
 }
 
-// Function to hide loading modal
 function hideLoadingModal() {
     $('#loadingModal').css('display', 'none');
 }
@@ -93,7 +88,6 @@ $(document).ready(function () {
         var placeName = localStorage.getItem('placeName');
         var id = localStorage.getItem('hotSpotID');
 
-        // Show loading modal before making the request
         showLoadingModal();
 
         fetch(`http://localhost:8000/php/Tool/textToSpeech.php?text=${descContent}&placeName=${placeName}&id=${id}`, {
@@ -101,24 +95,20 @@ $(document).ready(function () {
         })
             .then(response => response.text())
             .then(data => {
-                // Hide loading modal and ensure it's properly removed
                 hideLoadingModal();
 
-                // Force browser to process UI updates before showing confirmation
                 setTimeout(() => {
                     console.log(data);
                     if (confirm("Saved to Audio!\nProceed to Audio Page?")) {
                         window.location.href = `audio.php?placeName=${placeName}`;
                     }
-                }, 50); // Small delay to ensure modal is gone
+                }, 50);
             })
             .catch(error => {
-                // Hide loading modal in case of error
                 hideLoadingModal();
 
                 console.error('Error:', error);
                 alert("An error occurred during conversion.");
             });
     });
-
 });

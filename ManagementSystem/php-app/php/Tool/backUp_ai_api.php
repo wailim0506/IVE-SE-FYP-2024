@@ -1,8 +1,7 @@
 <?php
-// Backend (backend.php)
 header('Content-Type: application/json');
 
-$apiKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNTE4MjFmMzYtOTY0Ny00MjFhLWJlZjQtYTk0YjhhY2JkNDk4IiwidHlwZSI6ImFwaV90b2tlbiJ9.RX6pIhvLXQkqRbEBLdqxo2JFTXwqCa-0rAPJxs2_UvE'; // Replace with actual API key
+$apiKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNTE4MjFmMzYtOTY0Ny00MjFhLWJlZjQtYTk0YjhhY2JkNDk4IiwidHlwZSI6ImFwaV90b2tlbiJ9.RX6pIhvLXQkqRbEBLdqxo2JFTXwqCa-0rAPJxs2_UvE';
 
 $data = json_decode(file_get_contents('php://input'), true);
 $userMessage = $data['message'] ?? '';
@@ -16,7 +15,6 @@ try {
 }
 
 
-// Update the response handling in makeEdenAIRequest()
 function makeEdenAIRequest($apiKey, $userMessage)
 {
     $url = 'https://api.edenai.run/v2/multimodal/chat';
@@ -60,17 +58,14 @@ function makeEdenAIRequest($apiKey, $userMessage)
         throw new Exception('API error: ' . ($result['error']['message'] ?? 'Unknown error'));
     }
 
-    // Updated response parsing
     if (isset($result['openai/gpt-4']['generated_text'])) {
         return $result['openai/gpt-4']['generated_text'];
     }
 
-    // Fallback check
     if (isset($result['openai/gpt-4']['message']['content'][0]['content']['text'])) {
         return $result['openai/gpt-4']['message']['content'][0]['content']['text'];
     }
 
-    // Debugging log
     error_log('Unexpected API response structure: ' . print_r($result, true));
     return 'No response could be parsed from API';
 }

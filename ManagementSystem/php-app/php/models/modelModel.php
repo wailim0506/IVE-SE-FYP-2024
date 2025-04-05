@@ -35,7 +35,6 @@ class modelModel
     public function addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName, $description,$model_glb_tem_name,$modelGLBName): bool
     {
         $uploads_dir = '../uploads/Model/Model/forIOS';
-        //$tmp_name = $_FILES['addModel']['tmp_name'][0];
         $file_extension = pathinfo($modelName, PATHINFO_EXTENSION);
         $file_name = $newID . "_" . $name . "." . $file_extension;
         $target_path = "$uploads_dir/$file_name";

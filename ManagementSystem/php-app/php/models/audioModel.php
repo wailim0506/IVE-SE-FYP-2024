@@ -4,7 +4,6 @@ namespace models;
 
 use getID3;
 
-// Change the path to use an absolute path instead of relative
 require_once __DIR__ . '/../../vendor/james-heinrich/getid3/getid3/getid3.php';
 
 class audioModel
@@ -26,19 +25,16 @@ class audioModel
 
     public function addAudio($newID, $tmp_name, $audiFileName, $audioTitle, $description): bool
     {
-        $uploads_dir = '../uploads/Audio';  //path is reference to audio.php
+        $uploads_dir = '../uploads/Audio';
         $file_extension = pathinfo($audiFileName, PATHINFO_EXTENSION);
         $file_name = $newID . "_" . $audioTitle . "." . $file_extension;
         $target_path = "$uploads_dir/$file_name";
 
         if (move_uploaded_file($tmp_name, $target_path)) {
-            // Initialize getID3 class
             $getID3 = new getID3();
 
-            // Analyze file
             $fileInfo = $getID3->analyze($target_path);
 
-            // Get duration in seconds
             $duration = isset($fileInfo['playtime_seconds']) ? round($fileInfo['playtime_seconds']) : 0;
 
             $title = mysqli_real_escape_string($this->conn, $_POST['audioTitle']);
@@ -67,37 +63,29 @@ class audioModel
 
     public function addTTSAudio($newID, $audioContent, $audioTitle, $description): bool
     {
-        // Set up file paths and names using absolute path
         $uploads_dir = dirname(dirname(__DIR__)) . '/uploads/Audio';
 
-        // Make sure the directory exists
         if (!is_dir($uploads_dir)) {
             if (!mkdir($uploads_dir, 0755, true)) {
                 return false;
             }
         }
 
-        $file_extension = 'mp3'; // TTS always produces MP3
+        $file_extension = 'mp3';
         $file_name = $newID . "_" . $audioTitle . "." . $file_extension;
         $target_path = "$uploads_dir/$file_name";
 
-        // Write audio content to file
         if (file_put_contents($target_path, $audioContent)) {
-            // Initialize getID3 class
             $getID3 = new getID3();
 
-            // Analyze file to get duration
             $fileInfo = $getID3->analyze($target_path);
 
-            // Get duration in seconds
             $duration = isset($fileInfo['playtime_seconds']) ? round($fileInfo['playtime_seconds']) : 0;
 
-            // Escape strings for database
             $title = mysqli_real_escape_string($this->conn, $audioTitle);
             $description = mysqli_real_escape_string($this->conn, $description);
             $fileSize = filesize($target_path);
 
-            // Insert into database
             $sql = "INSERT INTO audio (AudioID, Title, FileName, FileSize, Duration, Description, UploadDate) 
                     VALUES (?, ?, ?, ?, ?, ?, NOW())";
             $stmt = mysqli_prepare($this->conn, $sql);
@@ -137,13 +125,11 @@ class audioModel
         $target_path = "$uploads_dir/$file_name";
 
         if (move_uploaded_file($tmp_name, $target_path)) {
-            // Get new file details using getID3
             $getID3 = new getID3();
             $fileInfo = $getID3->analyze($target_path);
             $duration = isset($fileInfo['playtime_seconds']) ? round($fileInfo['playtime_seconds']) : 0;
             $fileSize = filesize($target_path);
 
-            // Update database with new file info
             $sql = "UPDATE audio SET 
                     Title = ?,
                     FileName = ?,
@@ -181,7 +167,6 @@ class audioModel
         $new_file_path = '../uploads/Audio/' . $new_file_name;
 
         if (rename($old_file, $new_file_path)) {
-            // Update database with new filename
             $sql = "UPDATE audio SET 
                     Title = ?,
                     FileName = ?,

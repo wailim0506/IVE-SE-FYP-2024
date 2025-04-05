@@ -6,7 +6,6 @@ use controllers\userVisitingHistoryController;
 include 'databaseConnection.php';
 include "controllers/userVisitingHistoryController.php";
 
-// Check if user is logged in
 session_start();
 if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
     header('Location: ../index.php');
@@ -17,13 +16,11 @@ $userVisitingHistoryController = new userVisitingHistoryController($conn);
 ?>
 
 <?php
-// get statistics
 $totalVisits = $userVisitingHistoryController->getTotalVisit();
 $uniqueUsers = $userVisitingHistoryController->getUniqueUserNumber();
 $uniqueLocations = $userVisitingHistoryController->getUniqueLocationNumber();
 $mostVisited = $userVisitingHistoryController->getMostVisitedLocation();
 
-//data visualization
 $visitsByDate = $userVisitingHistoryController->getVisitByLast30Day();
 $visitsByTime = $userVisitingHistoryController->getVisitByTime();
 ?>
@@ -51,7 +48,6 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
 
 <div class="main">
     <div class="container">
-        <!-- Statistics Cards -->
         <div class="row mb-4 animated-fade">
             <div class="col-md-3">
                 <div class="stat-card">
@@ -87,7 +83,6 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
             </div>
         </div>
 
-        <!-- Add this before the Charts section -->
         <div class="row mb-4 animated-fade">
             <div class="col-md-12">
                 <div class="card">
@@ -124,7 +119,6 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
             </div>
         </div>
 
-        <!-- Charts -->
         <div class="row mb-4 animated-fade">
             <div class="col-md-6">
                 <div class="card">
@@ -148,7 +142,6 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
             </div>
         </div>
 
-        <!-- Visit History Table -->
         <div class="row animated-fade">
             <div class="col-md-12">
                 <div class="card">
@@ -158,9 +151,7 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                     <div class="card-body">
                         <div class="filter-action-container">
                             <div class="filter-content">
-                                <!-- Filter Controls Area -->
                                 <div class="filter-controls-area">
-                                    <!-- Date Range Filters - Full width row -->
                                     <div class="date-filter-row">
                                         <div class="input-group input-group-sm date-input">
                                             <span class="input-group-text">From</span>
@@ -175,9 +166,7 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                                         </div>
                                     </div>
                                     
-                                    <!-- Location and Apply Button Row -->
                                     <div class="location-row">
-                                        <!-- Improved Location Selection with better text handling -->
                                         <div class="location-select-container">
                                             <div class="input-group input-group-sm">
                                                 <span class="input-group-text">Location</span>
@@ -195,7 +184,6 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                                             </div>
                                         </div>
                                         
-                                        <!-- Apply Button (moved to right side) -->
                                         <button class="apply-btn" onclick="refreshTable()"
                                                 data-bs-toggle="tooltip" data-bs-placement="top" title="Apply filters">
                                             <i class='material-icons'>search</i>
@@ -204,7 +192,6 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                                     </div>
                                 </div>
                                 
-                                <!-- Actions Area -->
                                 <div class="filter-actions-area">
                                     <div class="action-buttons">
                                         <button class="action-btn analyze-btn" onclick="analyzeTableData()"
@@ -227,15 +214,12 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                             </div>
                         </div>
                         
-                        <!-- Table Container -->
                         <div class="table-responsive">
                             <table class="table table-hover" id="visitingHistoryTable">
                                 <thead>
                                 <tr>
                                     <th class="text-center sortable" data-column="0">Record ID <i
                                                 class="material-icons sort-icon">arrow_upward</i></th>
-                                    <!--<th class="text-center sortable td.user-id-col " data-column="1">User ID <i
-                                                class="material-icons sort-icon">arrow_upward</i></th>-->
                                     <th class="sortable" data-column="1">Model Location <i
                                                 class="material-icons sort-icon">arrow_upward</i></th>
                                     <th class="text-center sortable" data-column="2">Visit Date <i
@@ -249,7 +233,6 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
                                 foreach ($userVisitingHistoryController->getVisitHistory() as $row) {
                                     echo "<tr>";
                                     echo "<td class='text-center'>" . $row['RecordID'] . "</td>";
-                                    //echo "<td class='text-center'>" . $row['UserID'] . "</td>";
                                     echo "<td>" . $row['Name'] . " - " . $row['ModelName'] . "</td>";
                                     echo "<td class='text-center'>" . $row['VisitDate'] . "</td>";
                                     echo "<td class='text-center'>" . $row['VisitTime'] . "</td>";
@@ -268,7 +251,6 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
 
 <?php include 'components/footer.php'; ?>
 
-<!-- AI Analysis Modal -->
 <div class="modal fade" id="analysisModal" tabindex="-1" aria-labelledby="analysisModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
@@ -292,14 +274,9 @@ $visitsByTime = $userVisitingHistoryController->getVisitByTime();
     </div>
 </div>
 
-<!-- Excel Export Library -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-
-<!-- PDF Export Libraries -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
-
-<!-- Main Application Scripts -->
 <script src="../js/userVisitingHistory.js"></script>
 </body>
 </html>

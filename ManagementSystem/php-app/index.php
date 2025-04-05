@@ -84,7 +84,6 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
 <body>
 <div id="particles-js"></div>
 
-<!-- Logout overlay -->
 <div class="loading-overlay logout-overlay" id="logout-overlay">
     <div id="loading-particles-js"></div>
     <div class="loading-content">
@@ -98,7 +97,6 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
     </div>
 </div>
 
-<!-- Login overlay -->
 <div class="loading-overlay login-overlay">
     <div id="loading-particles-js-login"></div>
     <div class="loading-content">
@@ -112,7 +110,6 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
     </div>
 </div>
 
-<!-- Wrap the main content -->
 <div class="main-content">
     <div class="container min-vh-100 d-flex align-items-center justify-content-center">
         <div class="row w-100 justify-content-center">
@@ -175,7 +172,6 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
 
 <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 <script>
-    // Particle configuration function
     function initParticles(elementId) {
         particlesJS(elementId, {
             particles: {
@@ -252,13 +248,12 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
         });
     }
 
-    // Initialize both particle systems
     initParticles('particles-js');
     initParticles('loading-particles-js-login');
 
     document.querySelector('form').addEventListener('submit', function (e) {
         e.preventDefault();
-        const overlay = document.querySelector('.login-overlay'); // Changed selector
+        const overlay = document.querySelector('.login-overlay');
         const welcomeMessage = document.querySelector('.welcome-message');
         const form = this;
 
@@ -269,15 +264,12 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
 
         let currentMessage = 0;
 
-        // Show loading overlay
         overlay.style.display = 'flex';
         setTimeout(() => {
             overlay.classList.add('show');
-            // Refresh loading particles after overlay is visible
             initParticles('loading-particles-js-login');
         }, 10);
 
-        // Cycle through welcome messages
         function cycleMessage() {
             welcomeMessage.classList.remove('show');
             setTimeout(() => {
@@ -287,18 +279,15 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
             }, 500);
         }
 
-        cycleMessage(); // Show first message
-        const messageInterval = setInterval(cycleMessage, 1500); // Cycle every 2 seconds
+        cycleMessage();
+        const messageInterval = setInterval(cycleMessage, 1500);
 
-
-        // Simulate loading time
         setTimeout(() => {
             clearInterval(messageInterval);
             form.submit();
         }, 3000);
     });
 
-    // Password visibility toggle
     document.querySelector('.password-toggle').addEventListener('click', function () {
         const passwordInput = document.querySelector('#password');
         const icon = this.querySelector('i');
@@ -312,7 +301,6 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
         }
     });
 
-    // Enter key support
     document.addEventListener('keypress', function (e) {
         if (e.key === 'Enter') {
             const activeElement = document.activeElement;
@@ -327,7 +315,6 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
         }
     });
 
-    // Remember Me functionality
     const rememberMe = localStorage.getItem('rememberMe');
     if (rememberMe) {
         document.querySelector('#username').value = localStorage.getItem('username') || '';
@@ -347,13 +334,11 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
         }
     });
 
-    // Add logout animation function
     function showLogoutAnimation() {
-        const overlay = document.querySelector('.logout-overlay'); // Changed selector
+        const overlay = document.querySelector('.logout-overlay');
         const logoutMessage = document.querySelector('.logout-message');
         const mainContent = document.querySelector('.main-content');
 
-        // Ensure content stays hidden
         mainContent.style.display = 'none';
 
         const messages = [
@@ -390,7 +375,6 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
         }, 3000);
     }
 
-    // Check for logout parameter in URL
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('action') === 'logout') {
         showLogoutAnimation();
@@ -400,11 +384,9 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
 
 </html>
 <?php
-// Output alert HTML if it exists
 if (!empty($alertHtml)) {
     echo $alertHtml;
 }
 
-// Flush any remaining buffered content at the end of the script
 ob_end_flush();
 ?>

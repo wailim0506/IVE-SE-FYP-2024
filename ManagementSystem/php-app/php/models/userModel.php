@@ -128,7 +128,6 @@ class userModel
     public function addAdmin($newAdminUsername, $adminEmail, $adminPassword, $confirmAdminPassword)
     {
         if ($adminPassword === $confirmAdminPassword) {
-            // Check if username already exists
             $checkSql = "SELECT * FROM admin WHERE UserName = ? OR Email = ?";
             $checkStmt = $this->conn->prepare($checkSql);
             $checkStmt->bind_param('ss', $newAdminUsername, $adminEmail);
@@ -136,7 +135,6 @@ class userModel
             $checkResult = $checkStmt->get_result();
 
             if ($checkResult->num_rows == 0) {
-                // Get the next AdminID
                 $idSql = "SELECT AdminID FROM admin ORDER BY AdminID DESC LIMIT 1";
                 $idResult = $this->conn->query($idSql);
 

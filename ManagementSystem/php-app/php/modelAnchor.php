@@ -5,7 +5,7 @@ use controllers\modelAnchorController;
 
 include 'databaseConnection.php';
 include 'controllers/modelAnchorController.php';
-// Check if user is logged in
+
 session_start();
 if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
     header('Location: ../index.php');
@@ -244,14 +244,11 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
 
         map3d = new Map3DElement({
             center: {lat: 22.3, lng: 114.17, altitude: 0},
-            //heading: 110,
             tilt: 50.5,
             range: 29000,
             mode: MapMode.HYBRID,
-            //defaultLabelDisabled: true,
         });
 
-        // Make map3d globally accessible
         window.map3d = map3d;
 
         <?php

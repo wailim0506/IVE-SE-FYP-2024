@@ -8,13 +8,11 @@ $modelAnchor = $_REQUEST['modelAnchor'] ?? 'all';
 $startDate = $_REQUEST['startDate'] ?? null;
 $endDate = $_REQUEST['endDate'] ?? null;
 
-// Validate inputs
 if (!$startDate || !$endDate) {
     echo json_encode(['error' => 'Missing date parameters']);
     exit;
 }
 
-// Base query conditions
 $conditions = [];
 if ($modelAnchor !== 'all') {
     $conditions[] = "ModelAnchorID = '" . mysqli_real_escape_string($conn, $modelAnchor) . "'";
@@ -24,7 +22,6 @@ $conditions[] = "VisitDate <= '" . mysqli_real_escape_string($conn, $endDate) . 
 
 $whereClause = "WHERE " . implode(" AND ", $conditions);
 
-// Visits by date query
 $visitsByDateQuery = "SELECT 
     VisitDate, 
     COUNT(*) as visits,
@@ -34,7 +31,6 @@ $visitsByDateQuery = "SELECT
     GROUP BY VisitDate 
     ORDER BY VisitDate";
 
-// Visits by time query
 $visitsByTimeQuery = "SELECT 
     HOUR(STR_TO_DATE(VisitTime, '%H:%i')) as hour,
     COUNT(*) as visits
@@ -51,7 +47,6 @@ if (!$visitsByDate || !$visitsByTime) {
     exit;
 }
 
-// Initialize arrays
 $dateData = [
     'labels' => [],
     'visits' => [],
@@ -65,14 +60,12 @@ $timeData = [
     'visits' => array_fill(0, 24, 0)
 ];
 
-// Process date data
 while ($row = mysqli_fetch_assoc($visitsByDate)) {
     $dateData['labels'][] = date('M d', strtotime($row['VisitDate']));
     $dateData['visits'][] = intval($row['visits']);
     $dateData['uniqueUsers'][] = intval($row['unique_users']);
 }
 
-// Process time data
 while ($row = mysqli_fetch_assoc($visitsByTime)) {
     $hour = intval($row['hour']);
     $timeData['visits'][$hour] = intval($row['visits']);
