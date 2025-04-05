@@ -54,10 +54,10 @@ class modelController
         return "M" . str_pad($newID, 5, "0", STR_PAD_LEFT);
     }
 
-    public function addModel($name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName, $description)
+    public function addModel($name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName, $description,$model_glb_tem_name,$modelGLBName)
     {
         $newID = $this->getNewID();
-        if ($this->modelModel->addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName, $description)) {
+        if ($this->modelModel->addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName, $description,$model_glb_tem_name,$modelGLBName)) {
             echo "<script>console.log('Model added successfully!');</script>";
             echo "<script>location.href='model.php?alert=addSuccess&id={$newID}';</script>";
         } else {
@@ -67,7 +67,7 @@ class modelController
 
     public function getModelFileNameById($id)
     {
-        return $this->modelModel->getModelFileNameById($id);
+        return $this->modelModel->getModelFileNameById_USDZ($id);
     }
 
     public function getPreviewImgNameById($id)
@@ -75,12 +75,17 @@ class modelController
         return $this->modelModel->getPreviewImgNameById($id);
     }
 
-    public function updateModel($name, $file_name, $preview_name, $id, $description)
+    public function updateModel($name, $file_name, $preview_name, $id, $description,$file_name_glb)
     {
-        if ($this->modelModel->updateModel($name, $file_name, $preview_name, $id, $description)) {
+        if ($this->modelModel->updateModel($name, $file_name, $preview_name, $id, $description, $file_name_glb)) {
             echo "<script>location.href='model.php?alert=editSuccess&id={$id}';</script>";
         } else {
             echo "<script>alert('Error updating model')</script>";
         }
+    }
+
+    public function getModelFileNameById_GLB($id)
+    {
+        return $this->modelModel->getModelFileNameById_GLB($id);
     }
 }

@@ -16,6 +16,12 @@ $(document).ready(function () {
         $('#addModelFileNames').text(`Selected File: ${fileNames}`);
     });
 
+    $('#addModel_GLB').on('change', function () {
+        var fileNames = Array.from(this.files).map(file => file.name).join(', ');
+        $('#addModelFileNames_glb').text(`Selected File: ${fileNames}`);
+    });
+
+
     $('#addPreview').on('change', function () {
         var fileNames = Array.from(this.files).map(file => file.name).join(', ');
         $('#addImageFileNames').text(`Selected File: ${fileNames}`);
@@ -24,6 +30,11 @@ $(document).ready(function () {
     $('#editModel').on('change', function () {
         var fileNames = Array.from(this.files).map(file => file.name).join(', ');
         $('#editModelFileNames').text(`Selected File: ${fileNames}`);
+    });
+
+    $('#editModel_GLB').on('change', function () {
+        var fileNames = Array.from(this.files).map(file => file.name).join(', ');
+        $('#editModelFileNames_glb').text(`Selected File: ${fileNames}`);
     });
 
     $('#editPreview').on('change', function () {

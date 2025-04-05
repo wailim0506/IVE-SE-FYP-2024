@@ -15,28 +15,33 @@ $modelController = new modelController($conn);
 ?>
 
 <?php
-if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['addPreview']) && isset($_POST['addDescription'])) {
+if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['addPreview']) && isset($_POST['addDescription'])&& isset($_FILES['addModel_GLB'])) {
     $modelController->addModel(
         $_POST['addName'],
         $_FILES['addModel']['tmp_name'][0],
         $_FILES['addModel']['name'][0],
         $_FILES['addPreview']['tmp_name'],
         $_FILES['addPreview']['name'],
-        $_POST['addDescription']
+        $_POST['addDescription'],
+        $_FILES['addModel_GLB']['tmp_name'][0],
+        $_FILES['addModel_GLB']['name'][0]
     );
 } else if (isset($_POST['modelID']) && isset($_POST['editName']) && isset($_POST['editDescription'])) {
     $id = $_POST['modelID'];
     $name = $_POST['editName'];
     $description = $_POST['editDescription'];
     $current_model = $modelController->getModelFileNameById($id);
+    $current_model_glb = $modelController->getModelFileNameById_GLB($id);
     $current_preview = $modelController->getPreviewImgNameById($id);
 
     $model_changed = false;
+    $model_glb_changed = false;
     $preview_changed = false;
     $file_name = $current_model;
+    $file_name_glb = $current_model_glb;
     $preview_name = $current_preview;
 
-    // Handle model file if uploaded
+    // Handle model file in USDZ if uploaded
     if (isset($_FILES['editModel']) && $_FILES['editModel']['size'] > 0) {
         $model_changed = true;
         $uploads_dir = '../uploads/Model/Model/forIOS';
@@ -47,6 +52,27 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
 
         // Delete old model file
         $old_model_path = "$uploads_dir/$current_model";
+        if (file_exists($old_model_path)) {
+            unlink($old_model_path);
+        }
+
+        if (!move_uploaded_file($tmp_name, $target_path)) {
+            echo "<script>console.log('Failed to upload new model file!');</script>";
+            exit;
+        }
+    }
+
+    // Handle model file in GLB if uploaded
+    if (isset($_FILES['editModel_GLB']) && $_FILES['editModel_GLB']['size'] > 0) {
+        $model_glb_changed = true;
+        $uploads_dir = '../uploads/Model/Model';
+        $tmp_name = $_FILES['editModel_GLB']['tmp_name'];
+        $file_extension = pathinfo($_FILES['editModel_GLB']['name'], PATHINFO_EXTENSION);
+        $file_name_glb = $id . "_" . $name . "." . $file_extension;
+        $target_path = "$uploads_dir/$file_name_glb";
+
+        // Delete old model file
+        $old_model_path = "$uploads_dir/$current_model_glb";
         if (file_exists($old_model_path)) {
             unlink($old_model_path);
         }
@@ -79,12 +105,22 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
 
     // If only the name changed but files remain the same, rename the existing files
     if (!$model_changed) {
-        $old_model_path = "../uploads/Model/Model/$current_model";
+        $old_model_path = "../uploads/Model/Model/forIOS/$current_model";
         $new_model_name = $id . "_" . $name . "." . pathinfo($current_model, PATHINFO_EXTENSION);
-        $new_model_path = "../uploads/Model/Model/$new_model_name";
+        $new_model_path = "../uploads/Model/Model/forIOS/$new_model_name";
         if (file_exists($old_model_path)) {
             rename($old_model_path, $new_model_path);
             $file_name = $new_model_name;
+        }
+    }
+
+    if (!$model_glb_changed) {
+        $old_model_path = "../uploads/Model/Model/$current_model_glb";
+        $new_model_name_glb = $id . "_" . $name . "." . pathinfo($current_model_glb, PATHINFO_EXTENSION);
+        $new_model_path_glb = "../uploads/Model/Model/$new_model_name_glb";
+        if (file_exists($old_model_path)) {
+            rename($old_model_path, $new_model_path_glb);
+            $file_name_glb = $new_model_name_glb;
         }
     }
 
@@ -98,7 +134,7 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
         }
     }
 
-    $modelController->updateModel($name, $file_name, $preview_name, $id, $description);
+    $modelController->updateModel($name, $file_name, $preview_name, $id, $description, $file_name_glb);
 } else if (isset($_GET['del'])) {
     $id = $_GET['del'];
     $modelController->delModel($id);
@@ -238,11 +274,17 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
                                     </div>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="addModel" class="form-label">Model File (SCN Only)</label>
+                                    <label for="addModel" class="form-label">Model File (in USDZ Fromat)</label>
                                     <input type="file" class="form-control" id="addModel" name="addModel[]" required
-                                           accept=".usdz, .gltf, .glb, .fbx, .obj, .dae,.scn">
+                                           accept=".usdz">
                                 </div>
                                 <div id="addModelFileNames" class="mt-2"></div>
+                                <div class="mb-3">
+                                    <label for="addModel" class="form-label">Model File (in GLB Fromat)</label>
+                                    <input type="file" class="form-control" id="addModel_GLB" name="addModel_GLB[]" required
+                                           accept=".glb">
+                                </div>
+                                <div id="addModelFileNames_glb" class="mt-2"></div>
                                 <div class="mb-3">
                                     <label for="addPreview" class="form-label">Preview Image (JPEG, JPG, PNG or
                                         SVG)</label>
@@ -313,13 +355,21 @@ if (isset($_POST['addName']) && isset($_FILES['addModel']) && isset($_FILES['add
                                     </div>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="editModel" class="form-label">Model File (Optional - SCN Only)</label>
+                                    <label for="editModel" class="form-label">Model File (Optional - (in USDZ Fromat))</label>
                                     <input type="file" class="form-control" id="editModel" name="editModel"
-                                           accept=".usdz, .gltf, .glb, .fbx, .obj, .dae,.scn">
+                                           accept=".usdz">
                                     <small class="form-text text-muted">Leave empty to keep the existing model
                                         file</small>
                                 </div>
                                 <div id="editModelFileNames" class="mt-2"></div>
+                                <div class="mb-3">
+                                    <label for="editModel" class="form-label">Model File (Optional - (in GLB Fromat))</label>
+                                    <input type="file" class="form-control" id="editModel_GLB" name="editModel_GLB"
+                                           accept=".glb">
+                                    <small class="form-text text-muted">Leave empty to keep the existing model
+                                        file</small>
+                                </div>
+                                <div id="editModelFileNames_glb" class="mt-2"></div>
                                 <div class="mb-3">
                                     <label for="editPreview" class="form-label">Preview Image (Optional - JPEG, JPG, PNG
                                         or SVG)</label>
