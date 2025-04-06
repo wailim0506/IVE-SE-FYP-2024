@@ -141,7 +141,7 @@ struct viewIntroNObjPage: View {
             isSpeaking = false
         } else {
             let utterance = AVSpeechUtterance(string: cleanHTML(from: description))
-            utterance.voice = AVSpeechSynthesisVoice(language: "en-US") // You can change the language
+            utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
             utterance.rate = 0.5 // Adjust speed (0.1 - 1.0)
             speechSynthesizer.speak(utterance)
             isSpeaking = true
