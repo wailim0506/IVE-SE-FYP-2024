@@ -72,6 +72,37 @@ if (isset($_GET['id'])) {
 
             <div id="editMapContainer"></div>
 
+            <div class="adjustment-controls">
+                <div class="adjustment-group">
+                    <div class="adjustment-label">
+                        <span>Position Step</span>
+                        <span class="adjustment-value" id="positionStepValue">0.00001°</span>
+                    </div>
+                    <input type="range" class="adjustment-slider" id="positionStepSlider" min="1" max="100" value="1">
+                </div>
+                <div class="adjustment-group">
+                    <div class="adjustment-label">
+                        <span>Altitude Step</span>
+                        <span class="adjustment-value" id="altitudeStepValue">1m</span>
+                    </div>
+                    <input type="range" class="adjustment-slider" id="altitudeStepSlider" min="1" max="50" value="1">
+                </div>
+                <div class="adjustment-group">
+                    <div class="adjustment-label">
+                        <span>Rotation Step</span>
+                        <span class="adjustment-value" id="rotationStepValue">1°</span>
+                    </div>
+                    <input type="range" class="adjustment-slider" id="rotationStepSlider" min="1" max="45" value="1">
+                </div>
+                <div class="adjustment-group">
+                    <div class="adjustment-label">
+                        <span>Scale Step</span>
+                        <span class="adjustment-value" id="scaleStepValue">1</span>
+                    </div>
+                    <input type="range" class="adjustment-slider" id="scaleStepSlider" min="1" max="10" value="1">
+                </div>
+            </div>
+
             <div class="model-controls">
                 <div class="control-group">
                     <span class="control-label">Position</span>
@@ -80,6 +111,10 @@ if (isset($_GET['id'])) {
                                 title="Move North">
                             <i class="material-icons">arrow_upward</i>
                         </button>
+                        <button type="button" class="control-btn" data-control="move-south" data-bs-toggle="tooltip"
+                                title="Move South">
+                            <i class="material-icons">arrow_downward</i>
+                        </button>
                         <button type="button" class="control-btn" data-control="move-west" data-bs-toggle="tooltip"
                                 title="Move West">
                             <i class="material-icons">arrow_back</i>
@@ -87,10 +122,6 @@ if (isset($_GET['id'])) {
                         <button type="button" class="control-btn" data-control="move-east" data-bs-toggle="tooltip"
                                 title="Move East">
                             <i class="material-icons">arrow_forward</i>
-                        </button>
-                        <button type="button" class="control-btn" data-control="move-south" data-bs-toggle="tooltip"
-                                title="Move South">
-                            <i class="material-icons">arrow_downward</i>
                         </button>
                     </div>
                 </div>
@@ -429,10 +460,40 @@ if (isset($_GET['id'])) {
     }
 
     $(document).ready(function () {
-        const MOVE_STEP = 0.00001;
-        const ALT_STEP = 1;
-        const ROTATION_STEP = 1;
-        const SCALE_STEP = 1;
+        // Initialize step variables with default values
+        let MOVE_STEP = 0.00001;
+        let ALT_STEP = 1;
+        let ROTATION_STEP = 1;
+        let SCALE_STEP = 1;
+        
+        // Update step values based on sliders with smooth animation
+        $('#positionStepSlider').on('input', function() {
+            MOVE_STEP = parseFloat($(this).val()) * 0.00001;
+            $('#positionStepValue').fadeOut(50, function() {
+                $(this).text(MOVE_STEP.toFixed(6) + '°').fadeIn(50);
+            });
+        });
+        
+        $('#altitudeStepSlider').on('input', function() {
+            ALT_STEP = parseInt($(this).val());
+            $('#altitudeStepValue').fadeOut(50, function() {
+                $(this).text(ALT_STEP + 'm').fadeIn(50);
+            });
+        });
+        
+        $('#rotationStepSlider').on('input', function() {
+            ROTATION_STEP = parseInt($(this).val());
+            $('#rotationStepValue').fadeOut(50, function() {
+                $(this).text(ROTATION_STEP + '°').fadeIn(50);
+            });
+        });
+        
+        $('#scaleStepSlider').on('input', function() {
+            SCALE_STEP = parseInt($(this).val());
+            $('#scaleStepValue').fadeOut(50, function() {
+                $(this).text(SCALE_STEP).fadeIn(50);
+            });
+        });
 
         $('.control-btn').on('click', function () {
             const control = $(this).data('control');
