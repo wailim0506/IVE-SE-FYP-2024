@@ -8,38 +8,70 @@ function openEditModal() {
     $('#editDescription').val(description);
 }
 
+
+function validateFileSize(fileInput, fileNamesDivId) {
+    const maxSizeBytes = 1 * 1024 * 1024; // 1000MB in bytes
+    const files = fileInput.files;
+    let isValid = true;
+
+    if (files.length > 0) {
+        for (let i = 0; i < files.length; i++) {
+            if (files[i].size > maxSizeBytes) {
+                alert(`File "${files[i].name}" exceeds the maximum size of 1000MB. Please select a smaller file.`);
+                fileInput.value = '';
+                document.getElementById(fileNamesDivId).textContent = '';
+                isValid = false;
+                break;
+            }
+        }
+    }
+
+    return isValid;
+}
+
 $(document).ready(function () {
     $('.editBtn').click(openEditModal);
 
     $('#addModel').on('change', function () {
-        var fileNames = Array.from(this.files).map(file => file.name).join(', ');
-        $('#addModelFileNames').text(`Selected File: ${fileNames}`);
+        if (validateFileSize(this, 'addModelFileNames')) {
+            var fileNames = Array.from(this.files).map(file => file.name).join(', ');
+            $('#addModelFileNames').text(`Selected File: ${fileNames}`);
+        }
     });
 
     $('#addModel_GLB').on('change', function () {
-        var fileNames = Array.from(this.files).map(file => file.name).join(', ');
-        $('#addModelFileNames_glb').text(`Selected File: ${fileNames}`);
+        if (validateFileSize(this, 'addModelFileNames_glb')) {
+            var fileNames = Array.from(this.files).map(file => file.name).join(', ');
+            $('#addModelFileNames_glb').text(`Selected File: ${fileNames}`);
+        }
     });
 
-
     $('#addPreview').on('change', function () {
-        var fileNames = Array.from(this.files).map(file => file.name).join(', ');
-        $('#addImageFileNames').text(`Selected File: ${fileNames}`);
+        if (validateFileSize(this, 'addImageFileNames')) {
+            var fileNames = Array.from(this.files).map(file => file.name).join(', ');
+            $('#addImageFileNames').text(`Selected File: ${fileNames}`);
+        }
     });
 
     $('#editModel').on('change', function () {
-        var fileNames = Array.from(this.files).map(file => file.name).join(', ');
-        $('#editModelFileNames').text(`Selected File: ${fileNames}`);
+        if (validateFileSize(this, 'editModelFileNames')) {
+            var fileNames = Array.from(this.files).map(file => file.name).join(', ');
+            $('#editModelFileNames').text(`Selected File: ${fileNames}`);
+        }
     });
 
     $('#editModel_GLB').on('change', function () {
-        var fileNames = Array.from(this.files).map(file => file.name).join(', ');
-        $('#editModelFileNames_glb').text(`Selected File: ${fileNames}`);
+        if (validateFileSize(this, 'editModelFileNames_glb')) {
+            var fileNames = Array.from(this.files).map(file => file.name).join(', ');
+            $('#editModelFileNames_glb').text(`Selected File: ${fileNames}`);
+        }
     });
 
     $('#editPreview').on('change', function () {
-        var fileNames = Array.from(this.files).map(file => file.name).join(', ');
-        $('#editImageFileNames').text(`Selected File: ${fileNames}`);
+        if (validateFileSize(this, 'editImageFileNames')) {
+            var fileNames = Array.from(this.files).map(file => file.name).join(', ');
+            $('#editImageFileNames').text(`Selected File: ${fileNames}`);
+        }
     });
 
     $('.delBtn').click(function () {
