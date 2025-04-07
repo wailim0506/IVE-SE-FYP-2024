@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import AVFoundation
 
 struct viewIntroNObjPage: View {
     @EnvironmentObject var locManager: controllerLocation
@@ -14,8 +15,11 @@ struct viewIntroNObjPage: View {
     var description: String
     var hotSpotID: String
     
+    private let speechSynthesizer = AVSpeechSynthesizer()
+    
     @State private var models: [Model] = []
     @State private var error: Error?
+    @State private var isSpeaking: Bool = false
     
     var body: some View {
         ScrollView {
@@ -58,6 +62,24 @@ struct viewIntroNObjPage: View {
                         }
                     }
                 }
+                
+                HStack {
+                    Text("Text to Speech")
+                        .font(.subheadline)
+                        .foregroundColor(.gray)
+                    
+                    Button(action: {
+                        TTS()
+                    }) {
+                        Image(systemName: isSpeaking ? "stop.circle" : "play.circle")
+                            .font(.title2)
+                            .foregroundColor(.blue)
+                    }
+                    
+                    Spacer()
+                }
+                .padding(.top, 10)
+                .padding(.leading, 15)
                 
                 Text(cleanHTML(from: description))
                     .font(.subheadline)
@@ -111,6 +133,19 @@ struct viewIntroNObjPage: View {
         }
         
         return nil
+    }
+    
+    func TTS() {
+        if isSpeaking {
+            speechSynthesizer.stopSpeaking(at: .immediate)
+            isSpeaking = false
+        } else {
+            let utterance = AVSpeechUtterance(string: cleanHTML(from: description))
+            utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+            utterance.rate = 0.5 // Adjust speed (0.1 - 1.0)
+            speechSynthesizer.speak(utterance)
+            isSpeaking = true
+        }
     }
 }
 
