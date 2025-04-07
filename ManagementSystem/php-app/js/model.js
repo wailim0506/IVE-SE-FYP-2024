@@ -10,7 +10,7 @@ function openEditModal() {
 
 
 function validateFileSize(fileInput, fileNamesDivId) {
-    const maxSizeBytes = 1 * 1024 * 1024; // 1000MB in bytes
+    const maxSizeBytes = 1000 * 1024 * 1024; // 1000MB in bytes
     const files = fileInput.files;
     let isValid = true;
 
