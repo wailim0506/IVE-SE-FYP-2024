@@ -13,7 +13,7 @@ class modelAnchorModel
 
     public function delModelAnchor($id)
     {
-        $sql = "UPDATE model_anchor SET Status = 'deleted' WHERE ModelAnchorID = ?";
+        $sql = "UPDATE model_anchor SET Status = 'deleted', AudioID = NULL WHERE ModelAnchorID = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
             mysqli_stmt_bind_param($stmt, 's', $id);

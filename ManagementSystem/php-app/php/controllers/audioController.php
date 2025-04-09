@@ -45,7 +45,7 @@ class audioController
         if ($this->audioModel->renameAudio($id, $title, $description)) {
             echo "<script>location.href='audio.php?alert=editSuccess&id={$id}';</script>";
         } else {
-            echo "<script>alert('Failed to update audio!');</script>";
+            echo "<script>alert('Failed to update audio! Model Anchor is using this audio!');</script>";
         }
     }
 

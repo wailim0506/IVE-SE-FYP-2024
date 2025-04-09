@@ -190,14 +190,62 @@ class audioModel
         }
     }
 
-    public function delAudio($id): bool
+        public function delAudio($id): bool|string
     {
-        $sql = "SELECT FileName FROM audio WHERE AudioID = '$id'";
-        $result = mysqli_query($this->conn, $sql);
-        $row = mysqli_fetch_assoc($result);
+        $checkSql = "SELECT COUNT(*) as reference_count FROM model_anchor WHERE AudioID = ?";
+        $checkStmt = mysqli_prepare($this->conn, $checkSql);
+        
+        if ($checkStmt) {
+            mysqli_stmt_bind_param($checkStmt, 's', $id);
+            mysqli_stmt_execute($checkStmt);
+            $result = mysqli_stmt_get_result($checkStmt);
+            $row = mysqli_fetch_assoc($result);
+            mysqli_stmt_close($checkStmt);
+            
+            if ($row['reference_count'] > 0) {
+                return false;
+            }
+        }
 
+        $sql = "SELECT FileName FROM audio WHERE AudioID = ?";
+        $stmt = mysqli_prepare($this->conn, $sql);
+        if (!$stmt) {
+            return false;
+        }
+        
+        mysqli_stmt_bind_param($stmt, 's', $id);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+        $row = mysqli_fetch_assoc($result);
+        mysqli_stmt_close($stmt);
+        
+        if (!$row) {
+            return false;
+        }
+        
+        $filename = $row['FileName'];
+        
+        try {
+            $deleteSql = "DELETE FROM audio WHERE AudioID = ?";
+            $deleteStmt = mysqli_prepare($this->conn, $deleteSql);
+            
+            if (!$deleteStmt) {
+                return false;
+            }
+            
+            mysqli_stmt_bind_param($deleteStmt, 's', $id);
+            $success = mysqli_stmt_execute($deleteStmt);
+            mysqli_stmt_close($deleteStmt);
+            
+            if (!$success) {
+                return false;
+            }
+        } catch(Exception $e) {
+            return false;
+        }
+    
         $uploads_dir = '../uploads/Audio';
-        $file_path = "$uploads_dir/" . $row['FileName'];
+        $file_path = "$uploads_dir/" . $filename;
         if (file_exists($file_path)) {
             if (unlink($file_path)) {
                 echo "<script>console.log('Audio file deleted successfully!');</script>";
@@ -205,14 +253,8 @@ class audioModel
                 echo "<script>console.log('Failed to delete audio file!');</script>";
             }
         }
-
-        $sql = "DELETE FROM audio WHERE AudioID = '$id'";
-        $result = mysqli_query($this->conn, $sql);
-        if ($result) {
-            return true;
-        } else {
-            return false;
-        }
+        
+        return true;
     }
 
     public function getAllAudio(): array

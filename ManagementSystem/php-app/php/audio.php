@@ -86,7 +86,7 @@ else if (isset($_GET['del'])) {
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="mb-0">Audio Management</h5>
                         <div class="d-flex">
-                            <select class="form-select form-select-sm me-2" id="audioFilter" style="width: 106px;">
+                            <select class="form-select form-select-sm me-2 d-none" id="audioFilter" style="width: 106px;">
                                 <option value="all" selected>All</option>
                                 <option value="active">Active</option>
                                 <option value="deleted">Deleted</option>
