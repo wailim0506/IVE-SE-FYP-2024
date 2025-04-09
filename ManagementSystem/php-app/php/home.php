@@ -36,7 +36,7 @@ if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
         </div>
 
         <div class="row justify-content-center">
-            <div class="col-md-3 mb-4">
+            <div class="col-md-4 mb-4">
                 <div class="card dashboard-card animated-fade h-100" style="animation-delay: 0.5s"
                      onclick="window.location.href='modelAnchor.php'">
                     <div class="card-body text-center p-4 d-flex flex-column">
@@ -46,7 +46,7 @@ if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
                     </div>
                 </div>
             </div>
-            <div class="col-md-3 mb-4">
+            <div class="col-md-4 mb-4">
                 <div class="card dashboard-card animated-fade h-100" style="animation-delay: 0.6s"
                      onclick="window.location.href='model.php'">
                     <div class="card-body text-center p-4 d-flex flex-column">
@@ -56,7 +56,7 @@ if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
                     </div>
                 </div>
             </div>
-            <div class="col-md-3 mb-4">
+            <div class="col-md-4 mb-4">
                 <div class="card dashboard-card animated-fade h-100" style="animation-delay: 0.7s"
                      onclick="window.location.href='hotSpot.php'">
                     <div class="card-body text-center p-4 d-flex flex-column">
@@ -66,7 +66,9 @@ if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
                     </div>
                 </div>
             </div>
-            <div class="col-md-3 mb-4">
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-4 mb-4">
                 <div class="card dashboard-card animated-fade h-100" style="animation-delay: 0.75s"
                      onclick="window.location.href='audio.php'">
                     <div class="card-body text-center p-4 d-flex flex-column">
@@ -76,20 +78,8 @@ if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="row justify-content-center">
-            <div class="col-md-6 mb-4">
+            <div class="col-md-4 mb-4">
                 <div class="card dashboard-card animated-fade h-100" style="animation-delay: 0.8s"
-                     onclick="window.location.href='user.php'">
-                    <div class="card-body text-center p-4 d-flex flex-column">
-                        <i class="material-icons mb-3" style="font-size: 3rem; color: #6B73FF;">people</i>
-                        <h4>Users</h4>
-                        <p class="text-muted mb-0">Manage user accounts</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mb-4">
-                <div class="card dashboard-card animated-fade h-100" style="animation-delay: 0.9s"
                      onclick="window.location.href='userVisitingHistory.php'">
                     <div class="card-body text-center p-4 d-flex flex-column">
                         <i class="material-icons mb-3" style="font-size: 3rem; color: #6B73FF;">insights</i>
