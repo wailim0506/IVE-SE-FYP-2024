@@ -19,3 +19,11 @@
 2025-04-02 07:25:43 - Received POST data: username=User11, email=12778@gmail.com, password=[hidden]
 2025-04-02 07:25:43 - Generated data: UserID=U00011, JoinDate=2025-04-02, status=active
 2025-04-02 07:25:43 - Success response: {"status":"success","user":{"UserID":"U00011","username":"User11","email":"12778@gmail.com","JoinDate":"2025-04-02","status":"active"}}
+2025-04-10 13:42:18 - Received POST data: username=Uer1, email=11111@gmail.com, password=[hidden]
+2025-04-10 13:42:18 - Generated data: UserID=U00011, JoinDate=2025-04-10, status=active
+2025-04-10 13:42:18 - Success response: {"status":"success","user":{"UserID":"U00011","username":"Uer1","email":"11111@gmail.com","JoinDate":"2025-04-10","status":"active"}}
+2025-04-10 13:42:40 - Received POST data: username=, email=, password=[hidden]
+2025-04-10 13:42:40 - Validation failed: {"status":"error","message":"All fields are required"}
+2025-04-10 13:42:58 - Received POST data: username=Her, email=1345432@gmail.com, password=[hidden]
+2025-04-10 13:42:58 - Generated data: UserID=U00012, JoinDate=2025-04-10, status=active
+2025-04-10 13:42:58 - Success response: {"status":"success","user":{"UserID":"U00012","username":"Her","email":"1345432@gmail.com","JoinDate":"2025-04-10","status":"active"}}
