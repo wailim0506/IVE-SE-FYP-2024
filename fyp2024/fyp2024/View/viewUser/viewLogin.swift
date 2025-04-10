@@ -6,8 +6,6 @@
 //
 import SwiftUI
 
-import SwiftUI
-
 struct viewLogin: View {
     @State private var username: String = ""
     @State private var password: String = ""
