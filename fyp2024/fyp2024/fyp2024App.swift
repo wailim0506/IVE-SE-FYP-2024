@@ -27,6 +27,7 @@ struct fyp2024App: App {
             ContentView()
                 .environmentObject(userModel)
                 .environmentObject(locManager)
+                .preferredColorScheme(userModel.isDarkMode ? .dark : .light)
         }
     }
 }

@@ -10,16 +10,6 @@ import SwiftUI
 struct viewSetting: View {
     @EnvironmentObject var userModel: UserModel
     let userDefault = UserDefaults.standard
-    @State private var isDarkMode: Bool {
-        didSet {
-            userDefault.set(isDarkMode, forKey: "isDarkMode")
-            UIApplication.shared.windows.first?.overrideUserInterfaceStyle = isDarkMode ? .dark : .light
-        }
-    }
-        
-    init() {
-        _isDarkMode = State(initialValue: UserDefaults.standard.bool(forKey: "isDarkMode"))
-    }
     
     var body: some View {
         ZStack {
@@ -40,8 +30,7 @@ struct viewSetting: View {
                                 Text("Dark Mode")
                                     .font(.system(size: 16))
                                 Spacer()
-                                Toggle("", isOn: $isDarkMode)
-                                    .frame(width: 50)
+                                Toggle("", isOn: $userModel.isDarkMode)                    .frame(width: 50)
                             }
                                 .padding(.horizontal, 20)
                         )
@@ -123,10 +112,7 @@ struct viewSetting: View {
             }
             .navigationTitle("Setting")
         }
-        .preferredColorScheme(isDarkMode ? .dark : .light)
-        .onAppear {
-            UIApplication.shared.windows.first?.overrideUserInterfaceStyle = isDarkMode ? .dark : .light
-        }
+        .preferredColorScheme(userModel.isDarkMode ? .dark : .light)
     }
 }
 

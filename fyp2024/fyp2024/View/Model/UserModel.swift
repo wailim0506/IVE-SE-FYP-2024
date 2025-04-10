@@ -12,6 +12,17 @@ import SwiftUI
 class UserModel: ObservableObject {
     @Published var isLoggedIn: Bool = false
     @Published var username: String = ""
+    @Published var isDarkMode: Bool {
+        didSet {
+            UserDefaults.standard.set(isDarkMode, forKey: "isDarkMode")
+            UIApplication.shared.windows.first?.overrideUserInterfaceStyle = isDarkMode ? .dark : .light
+        }
+    }
+
+    init() {
+        self.isDarkMode = UserDefaults.standard.bool(forKey: "isDarkMode")
+    }
+    
     // Add other user properties as needed
 
     func login(username: String) {
