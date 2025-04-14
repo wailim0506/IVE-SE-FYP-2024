@@ -18,7 +18,7 @@ struct viewLogin: View {
     @State private var confirmPassword: String = ""
     @State private var email: String = ""
     @EnvironmentObject var userModel: UserModel
-    
+
     var body: some View {
         VStack(alignment: .leading) {
             Spacer()
@@ -66,22 +66,6 @@ struct viewLogin: View {
                                         .stroke(Color.colorLofiPink, lineWidth: 3.5)
                                         .opacity(0.8)
                                 }
-                        }
-                        .alert(isPresented: $showAlert) {
-                            Alert(
-                                title: Text(alertTitle),
-                                message: Text(alertMessage),
-                                dismissButton: .default(Text("OK")) {
-                                    if loginSuccess {
-                                        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
-                                            if let window = windowScene.windows.first {
-                                                window.rootViewController = UIHostingController(rootView: ContentView().environmentObject(userModel))
-                                                window.makeKeyAndVisible()
-                                            }
-                                        }
-                                    }
-                                }
-                            )
                         }
                     }
                     
@@ -137,6 +121,22 @@ struct viewLogin: View {
                 }
             }
             Spacer()
+        }
+        .alert(isPresented: $showAlert) {
+            Alert(
+                title: Text(alertTitle),
+                message: Text(alertMessage),
+                dismissButton: .default(Text("OK")) {
+                    if loginSuccess {
+                        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
+                            if let window = windowScene.windows.first {
+                                window.rootViewController = UIHostingController(rootView: ContentView().environmentObject(userModel))
+                                window.makeKeyAndVisible()
+                            }
+                        }
+                    }
+                }
+            )
         }
         .fullScreenCover(isPresented: $loginSuccess) {
             ContentView().environmentObject(userModel)
