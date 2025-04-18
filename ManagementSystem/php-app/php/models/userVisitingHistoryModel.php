@@ -13,7 +13,7 @@ class userVisitingHistoryModel
 
     public function getTotalVisit()
     {
-        $sql = "SELECT COUNT(*) as total FROM user_visit_history ORDER BY RecordID DESC";
+        $sql = "SELECT COUNT(*) as total FROM user_visit_history a, model_anchor b WHERE a.ModelAnchorID = b.ModelAnchorID AND b.Status = 'active' ORDER BY RecordID DESC";
         $result = mysqli_query($this->conn, $sql);
         $row = mysqli_fetch_assoc($result);
         return $row['total'];
@@ -29,7 +29,7 @@ class userVisitingHistoryModel
 
     public function getUniqueLocationNumber()
     {
-        $sql = "SELECT COUNT(DISTINCT ModelAnchorID) as unique_locations FROM user_visit_history ORDER BY RecordID DESC";
+        $sql = "SELECT COUNT(DISTINCT b.ModelAnchorID) as unique_locations FROM user_visit_history a, model_anchor b WHERE b.Status = 'active' ORDER BY RecordID DESC";
         $result = mysqli_query($this->conn, $sql);
         $row = mysqli_fetch_assoc($result);
         return $row['unique_locations'];
@@ -43,6 +43,7 @@ class userVisitingHistoryModel
                      JOIN model_anchor ma ON uvh.ModelAnchorID = ma.ModelAnchorID
                      JOIN hot_spot hs ON ma.HotSpotID = hs.HotSpotID
                      JOIN model m ON ma.ModelID = m.ModelID
+                     Where ma.Status = 'active'
                      GROUP BY uvh.ModelAnchorID, hs.Name, m.ModelName 
                      ORDER BY visit_count DESC 
                      LIMIT 1";
