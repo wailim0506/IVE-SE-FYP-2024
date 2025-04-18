@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- 主機： db:3306
--- 產生時間： 2025 年 04 月 18 日 06:47
+-- 產生時間： 2025 年 04 月 18 日 06:50
 -- 伺服器版本： 9.1.0
 -- PHP 版本： 8.2.8
 
@@ -129,12 +129,12 @@ CREATE TABLE `model` (
 --
 
 INSERT INTO `model` (`ModelID`, `ModelName`, `ModelFileName`, `ModelFileNameForIos`, `PreviewImgName`, `description`, `Status`) VALUES
-('M00001', 'Balloon', 'M00001_Balloon.glb', 'M00001_Balloon.dae', 'M00001_Balloon.png', 'Colorful inflatable balloon with string and shiny surface.', 'active'),
-('M00002', 'AeroBoat', 'M00002_AeroBoat.glb', 'M00002_AeroBoat.dae', 'M00002_AeroBoat.png', 'Sleek futuristic boat with aerodynamic design and advanced features.', 'active'),
+('M00001', 'Balloon', 'M00001_Balloon.glb', 'M00001_Balloon.usdz', 'M00001_Balloon.png', 'Colorful inflatable balloon with string and shiny surface.', 'active'),
+('M00002', 'AeroBoat', 'M00002_AeroBoat.glb', 'M00002_AeroBoat.usdz', 'M00002_AeroBoat.png', 'Sleek futuristic boat with aerodynamic design and advanced features.', 'active'),
 ('M00003', 'test001', 'M00003_test001.glb', 'M00003_test001.dae', 'M00003_test001.png', 'This is testing', 'deleted'),
 ('M00004', 'Jumbo Kingdom(Night)', 'jumbo_ship_night.glb', 'jumbo_ship_night.scn', 'JumboFloatingRestaurant.png', 'Rediscover the Jumbo Kingdom at night !', 'active'),
 ('M00005', 'Jumbo Kingdom(Day)', 'jumbo_ship_day.glb', 'jumbo_ship_day.dae', 'JumboFloatingRestaurant.jpg', 'Jumbo Kingdom in daytimes.', 'active'),
-('M00006', 'Star Ferry', 'M00006_Star Ferry.glb', 'M00006_Star Ferry.dae', 'M00006_Star Ferry.png', 'Iconic green and white ferry with double decks.', 'active'),
+('M00006', 'Star Ferry', 'M00006_Star Ferry.glb', 'M00006_Star Ferry.usdz', 'M00006_Star Ferry.png', 'Iconic green and white ferry with double decks.', 'active'),
 ('M00007', 'Neon Sign', 'M00007_Neon Sign.glb', 'M00007_Neon Sign.usdz', 'M00007_Neon Sign.png', 'Colorful glowing 3D neon sign design.', 'active'),
 ('M00008', 'testeditx2', 'M00008_testeditx2.glb', 'M00008_testeditx2.usdz', 'M00008_testeditx2.png', 'adf', 'deleted');
 
