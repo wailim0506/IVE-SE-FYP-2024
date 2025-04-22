@@ -1,0 +1,19 @@
+# Uncomment the next line to define a global platform for your project
+# platform :ios, '9.0'
+
+target 'fyp2024' do
+  # Comment the next line if you don't want to use dynamic frameworks
+  use_frameworks!
+
+  # Pods for fyp2024
+
+  target 'fyp2024Tests' do
+    inherit! :search_paths
+    # Pods for testing
+  end
+
+  target 'fyp2024UITests' do
+    # Pods for testing
+  end
+
+end

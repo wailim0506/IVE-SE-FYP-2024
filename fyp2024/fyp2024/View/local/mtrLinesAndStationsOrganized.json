@@ -1,0 +1,514 @@
+{
+  "AEL": {
+    "DT": [
+      {
+        "englishName": "AsiaWorld-Expo",
+        "sequence": 1.0,
+        "chineseName": "博覽館",
+        "stationID": "56",
+        "stationCode": "AWE"
+      },
+      {
+        "englishName": "Airport",
+        "sequence": 2.0,
+        "chineseName": "機場",
+        "stationID": "47",
+        "stationCode": "AIR"
+      },
+      {
+        "englishName": "Tsing Yi",
+        "sequence": 3.0,
+        "chineseName": "青衣",
+        "stationID": "46",
+        "stationCode": "TSY"
+      },
+      {
+        "englishName": "Kowloon",
+        "sequence": 4.0,
+        "chineseName": "九龍",
+        "stationID": "45",
+        "stationCode": "KOW"
+      },
+      {
+        "englishName": "Hong Kong",
+        "sequence": 5.0,
+        "chineseName": "香港",
+        "stationID": "44",
+        "stationCode": "HOK"
+      }
+    ],
+    "UT": [
+      {
+        "englishName": "Hong Kong",
+        "sequence": 1.0,
+        "chineseName": "香港",
+        "stationID": "44",
+        "stationCode": "HOK"
+      },
+      {
+        "englishName": "Kowloon",
+        "sequence": 2.0,
+        "chineseName": "九龍",
+        "stationID": "45",
+        "stationCode": "KOW"
+      },
+      {
+        "englishName": "Tsing Yi",
+        "sequence": 3.0,
+        "chineseName": "青衣",
+        "stationID": "46",
+        "stationCode": "TSY"
+      },
+      {
+        "englishName": "Airport",
+        "sequence": 4.0,
+        "chineseName": "機場",
+        "stationID": "47",
+        "stationCode": "AIR"
+      },
+      {
+        "englishName": "AsiaWorld-Expo",
+        "sequence": 5.0,
+        "chineseName": "博覽館",
+        "stationID": "56",
+        "stationCode": "AWE"
+      }
+    ]
+  },
+  "DRL": {
+    "DT": [
+      {
+        "englishName": "Sunny Bay",
+        "sequence": 1.0,
+        "chineseName": "欣澳",
+        "stationID": "54",
+        "stationCode": "SUN"
+      },
+      {
+        "englishName": "Disneyland Resort",
+        "sequence": 2.0,
+        "chineseName": "迪士尼",
+        "stationID": "55",
+        "stationCode": "DIS"
+      }
+    ],
+    "UT": [
+      {
+        "englishName": "Disneyland Resort",
+        "sequence": 1.0,
+        "chineseName": "迪士尼",
+        "stationID": "55",
+        "stationCode": "DIS"
+      },
+      {
+        "englishName": "Sunny Bay",
+        "sequence": 2.0,
+        "chineseName": "欣澳",
+        "stationID": "54",
+        "stationCode": "SUN"
+      }
+    ]
+  },
+  "EAL": {
+    "DT": [
+      {
+        "englishName": "Lo Wu",
+        "sequence": 1.0,
+        "chineseName": "羅湖",
+        "stationID": "76",
+        "stationCode": "LOW"
+      },
+      {
+        "englishName": "Sheung Shui",
+        "sequence": 2.0,
+        "chineseName": "上水",
+        "stationID": "75",
+        "stationCode": "SHS"
+      },
+      {
+        "englishName": "Fanling",
+        "sequence": 3.0,
+        "chineseName": "粉嶺",
+        "stationID": "74",
+        "stationCode": "FAN"
+      },
+      {
+        "englishName": "Tai Wo",
+        "sequence": 4.0,
+        "chineseName": "太和",
+        "stationID": "73",
+        "stationCode": "TWO"
+      },
+      {
+        "englishName": "Tai Po Market",
+        "sequence": 5.0,
+        "chineseName": "大埔墟",
+        "stationID": "72",
+        "stationCode": "TAP"
+      },
+      {
+        "englishName": "University",
+        "sequence": 6.0,
+        "chineseName": "大學",
+        "stationID": "71",
+        "stationCode": "UNI"
+      },
+      {
+        "englishName": "Fo Tan",
+        "sequence": 7.0,
+        "chineseName": "火炭",
+        "stationID": "69",
+        "stationCode": "FOT"
+      },
+      {
+        "englishName": "Sha Tin",
+        "sequence": 8.0,
+        "chineseName": "沙田",
+        "stationID": "68",
+        "stationCode": "SHT"
+      },
+      {
+        "englishName": "Tai Wai",
+        "sequence": 9.0,
+        "chineseName": "大圍",
+        "stationID": "67",
+        "stationCode": "TAW"
+      },
+      {
+        "englishName": "Kowloon Tong",
+        "sequence": 10.0,
+        "chineseName": "九龍塘",
+        "stationID": "8",
+        "stationCode": "KOT"
+      },
+      {
+        "englishName": "Mong Kok East",
+        "sequence": 11.0,
+        "chineseName": "旺角東",
+        "stationID": "65",
+        "stationCode": "MKK"
+      },
+      {
+        "englishName": "Hung Hom",
+        "sequence": 12.0,
+        "chineseName": "紅磡",
+        "stationID": "64",
+        "stationCode": "HUH"
+      },
+      {
+        "englishName": "Exhibition Centre",
+        "sequence": 13.0,
+        "chineseName": "會展",
+        "stationID": "94",
+        "stationCode": "EXC"
+      },
+      {
+        "englishName": "Admiralty",
+        "sequence": 14.0,
+        "chineseName": "金鐘",
+        "stationID": "2",
+        "stationCode": "ADM"
+      }
+    ],
+    "LMC-DT": [
+      {
+        "englishName": "Lok Ma Chau",
+        "sequence": 1.0,
+        "chineseName": "落馬洲",
+        "stationID": "78",
+        "stationCode": "LMC"
+      },
+      {
+        "englishName": "Sheung Shui",
+        "sequence": 2.0,
+        "chineseName": "上水",
+        "stationID": "75",
+        "stationCode": "SHS"
+      },
+      {
+        "englishName": "Fanling",
+        "sequence": 3.0,
+        "chineseName": "粉嶺",
+        "stationID": "74",
+        "stationCode": "FAN"
+      },
+      {
+        "englishName": "Tai Wo",
+        "sequence": 4.0,
+        "chineseName": "太和",
+        "stationID": "73",
+        "stationCode": "TWO"
+      },
+      {
+        "englishName": "Tai Po Market",
+        "sequence": 5.0,
+        "chineseName": "大埔墟",
+        "stationID": "72",
+        "stationCode": "TAP"
+      },
+      {
+        "englishName": "University",
+        "sequence": 6.0,
+        "chineseName": "大學",
+        "stationID": "71",
+        "stationCode": "UNI"
+      },
+      {
+        "englishName": "Fo Tan",
+        "sequence": 7.0,
+        "chineseName": "火炭",
+        "stationID": "69",
+        "stationCode": "FOT"
+      },
+      {
+        "englishName": "Sha Tin",
+        "sequence": 8.0,
+        "chineseName": "沙田",
+        "stationID": "68",
+        "stationCode": "SHT"
+      },
+      {
+        "englishName": "Tai Wai",
+        "sequence": 9.0,
+        "chineseName": "大圍",
+        "stationID": "67",
+        "stationCode": "TAW"
+      },
+      {
+        "englishName": "Kowloon Tong",
+        "sequence": 10.0,
+        "chineseName": "九龍塘",
+        "stationID": "8",
+        "stationCode": "KOT"
+      },
+      {
+        "englishName": "Mong Kok East",
+        "sequence": 11.0,
+        "chineseName": "旺角東",
+        "stationID": "65",
+        "stationCode": "MKK"
+      },
+      {
+        "englishName": "Hung Hom",
+        "sequence": 12.0,
+        "chineseName": "紅磡",
+        "stationID": "64",
+        "stationCode": "HUH"
+      },
+      {
+        "englishName": "Exhibition Centre",
+        "sequence": 13.0,
+        "chineseName": "會展",
+        "stationID": "94",
+        "stationCode": "EXC"
+      },
+      {
+        "englishName": "Admiralty",
+        "sequence": 14.0,
+        "chineseName": "金鐘",
+        "stationID": "2",
+        "stationCode": "ADM"
+      }
+    ],
+    "LMC-UT": [
+      {
+        "englishName": "Admiralty",
+        "sequence": 1.0,
+        "chineseName": "金鐘",
+        "stationID": "2",
+        "stationCode": "ADM"
+      },
+      {
+        "englishName": "Exhibition Centre",
+        "sequence": 2.0,
+        "chineseName": "會展",
+        "stationID": "94",
+        "stationCode": "EXC"
+      },
+      {
+        "englishName": "Hung Hom",
+        "sequence": 3.0,
+        "chineseName": "紅磡",
+        "stationID": "64",
+        "stationCode": "HUH"
+      },
+      {
+        "englishName": "Mong Kok East",
+        "sequence": 4.0,
+        "chineseName": "旺角東",
+        "stationID": "65",
+        "stationCode": "MKK"
+      },
+      {
+        "englishName": "Kowloon Tong",
+        "sequence": 5.0,
+        "chineseName": "九龍塘",
+        "stationID": "8",
+        "stationCode": "KOT"
+      },
+      {
+        "englishName": "Tai Wai",
+        "sequence": 6.0,
+        "chineseName": "大圍",
+        "stationID": "67",
+        "stationCode": "TAW"
+      },
+      {
+        "englishName": "Sha Tin",
+        "sequence": 7.0,
+        "chineseName": "沙田",
+        "stationID": "68",
+        "stationCode": "SHT"
+      },
+      {
+        "englishName": "Fo Tan",
+        "sequence": 8.0,
+        "chineseName": "火炭",
+        "stationID": "69",
+        "stationCode": "FOT"
+      },
+      {
+        "englishName": "University",
+        "sequence": 9.0,
+        "chineseName": "大學",
+        "stationID": "71",
+        "stationCode": "UNI"
+      },
+      {
+        "englishName": "Tai Po Market",
+        "sequence": 10.0,
+        "chineseName": "大埔墟",
+        "stationID": "72",
+        "stationCode": "TAP"
+      },
+      {
+        "englishName": "Tai Wo",
+        "sequence": 11.0,
+        "chineseName": "太和",
+        "stationID": "73",
+        "stationCode": "TWO"
+      },
+      {
+        "englishName": "Fanling",
+        "sequence": 12.0,
+        "chineseName": "粉嶺",
+        "stationID": "74",
+        "stationCode": "FAN"
+      },
+      {
+        "englishName": "Sheung Shui",
+        "sequence": 13.0,
+        "chineseName": "上水",
+        "stationID": "75",
+        "stationCode": "SHS"
+      },
+      {
+        "englishName": "Lok Ma Chau",
+        "sequence": 14.0,
+        "chineseName": "落馬洲",
+        "stationID": "78",
+        "stationCode": "LMC"
+      }
+    ],
+    "UT": [
+      {
+        "englishName": "Admiralty",
+        "sequence": 1.0,
+        "chineseName": "金鐘",
+        "stationID": "2",
+        "stationCode": "ADM"
+      },
+      {
+        "englishName": "Exhibition Centre",
+        "sequence": 2.0,
+        "chineseName": "會展",
+        "stationID": "94",
+        "stationCode": "EXC"
+      },
+      {
+        "englishName": "Hung Hom",
+        "sequence": 3.0,
+        "chineseName": "紅磡",
+        "stationID": "64",
+        "stationCode": "HUH"
+      },
+      {
+        "englishName": "Mong Kok East",
+        "sequence": 4.0,
+        "chineseName": "旺角東",
+        "stationID": "65",
+        "stationCode": "MKK"
+      },
+      {
+        "englishName": "Kowloon Tong",
+        "sequence": 5.0,
+        "chineseName": "九龍塘",
+        "stationID": "8",
+        "stationCode": "KOT"
+      },
+      {
+        "englishName": "Tai Wai",
+        "sequence": 6.0,
+        "chineseName": "大圍",
+        "stationID": "67",
+        "stationCode": "TAW"
+      },
+      {
+        "englishName": "Sha Tin",
+        "sequence": 7.0,
+        "chineseName": "沙田",
+        "stationID": "68",
+        "stationCode": "SHT"
+      },
+      {
+        "englishName": "Fo Tan",
+        "sequence": 8.0,
+        "chineseName": "火炭",
+        "stationID": "69",
+        "stationCode": "FOT"
+      },
+      {
+        "englishName": "University",
+        "sequence": 9.0,
+        "chineseName": "大學",
+        "stationID": "71",
+        "stationCode": "UNI"
+      },
+      {
+        "englishName": "Tai Po Market",
+        "sequence": 10.0,
+        "chineseName": "大埔墟",
+        "stationID": "72",
+        "stationCode": "TAP"
+      },
+      {
+        "englishName": "Tai Wo",
+        "sequence": 11.0,
+        "chineseName": "太和",
+        "stationID": "73",
+        "stationCode": "TWO"
+      },
+      {
+        "englishName": "Fanling",
+        "sequence": 12.0,
+        "chineseName": "粉嶺",
+        "stationID": "74",
+        "stationCode": "FAN"
+      },
+      {
+        "englishName": "Sheung Shui",
+        "sequence": 13.0,
+        "chineseName": "上水",
+        "stationID": "75",
+        "stationCode": "SHS"
+      },
+      {
+        "englishName": "Lo Wu",
+        "sequence": 14.0,
+        "chineseName": "羅湖",
+        "stationID": "76",
+        "stationCode": "LOW"
+      }
+    ]
+  }
+}

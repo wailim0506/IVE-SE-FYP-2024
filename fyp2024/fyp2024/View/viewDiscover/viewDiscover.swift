@@ -21,8 +21,8 @@ struct viewDiscover: View {
     
     var body: some View {
         ZStack{
+            HotspotMapView()
             
-            Map(initialPosition: .region(region))
             VStack{
                 ViewTextField(width: 350, hintText:  "Enter to Search" , text: $text)
                     .padding(.horizontal)
@@ -40,23 +40,21 @@ struct viewDiscover: View {
                         }
                             .padding(.trailing, 20)
                             .padding(.bottom, 20)
+                            .onTapGesture {
+                                //show user location (??)
+                            }
                         
                 }
-
             }
-            
         }
-        
     }
     
     private var region: MKCoordinateRegion {
-        
-            MKCoordinateRegion(
-                center: CLLocationCoordinate2D(latitude: 22.390_883, longitude: 114.198_002),
-                span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
-            )
-        }
-    
+        MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 22.390_883, longitude: 114.198_002),
+            span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+        )
+    }
 }
 
 #Preview {

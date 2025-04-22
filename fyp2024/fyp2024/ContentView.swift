@@ -6,13 +6,16 @@
 //
 
 import SwiftUI
+import UIKit
+import GoogleMaps
 
 struct ContentView: View {
         @EnvironmentObject var userModel: UserModel
-
     //get the device width
     // width * 0.8
     var body: some View {
+//        MapViewWrapper()
+//            .frame(height:300)
         TabView{
             viewDiscover()
                 .tabItem(){
@@ -43,7 +46,6 @@ struct ContentView: View {
         }
         .environmentObject(userModel) // Ensure the environment object is available to all child views
         .accentColor(.colorLofiPink)
-
         
     }
 }

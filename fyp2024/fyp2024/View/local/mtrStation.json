@@ -1,0 +1,467 @@
+{
+  "HUH": {
+    "vid": "000",
+    "en_name": "Hung Hom",
+    "zh_name": "紅磡"
+  },
+  "MKK": {
+    "vid": "001",
+    "en_name": "Mong Kok East",
+    "zh_name": "旺角東"
+  },
+  "KOT": {
+    "vid": "002",
+    "en_name": "Kowloon Tong",
+    "zh_name": "九龍塘"
+  },
+  "TAW": {
+    "vid": "003",
+    "en_name": "Tai Wai",
+    "zh_name": "大圍"
+  },
+  "SHT": {
+    "vid": "004",
+    "en_name": "Sha Tin",
+    "zh_name": "沙田"
+  },
+  "FOT": {
+    "vid": "005",
+    "en_name": "Fo Tan",
+    "zh_name": "火炭"
+  },
+  "RAC": {
+    "vid": "006",
+    "en_name": "Racecourse",
+    "zh_name": "馬場"
+  },
+  "UNI": {
+    "vid": "007",
+    "en_name": "University",
+    "zh_name": "大學"
+  },
+  "TAP": {
+    "vid": "008",
+    "en_name": "Tai Po Market",
+    "zh_name": "大埔墟"
+  },
+  "TWO": {
+    "vid": "009",
+    "en_name": "Tai Wo",
+    "zh_name": "太和"
+  },
+  "FAN": {
+    "vid": "010",
+    "en_name": "Fanling",
+    "zh_name": "粉嶺"
+  },
+  "SHS": {
+    "vid": "011",
+    "en_name": "Sheung Shui",
+    "zh_name": "上水"
+  },
+  "LOW": {
+    "vid": "012",
+    "en_name": "Lo Wu",
+    "zh_name": "羅湖"
+  },
+  "LMC": {
+    "vid": "014",
+    "en_name": "Lok Ma Chau",
+    "zh_name": "落馬洲"
+  },
+  "ETS": {
+    "vid": "016",
+    "en_name": "East Tsim Sha Tsui",
+    "zh_name": "尖東"
+  },
+  "SYP": {
+    "vid": "017",
+    "en_name": "Sai Ying Pun",
+    "zh_name": "西營盤"
+  },
+  "HKU": {
+    "vid": "018",
+    "en_name": "HKU",
+    "zh_name": "香港大學"
+  },
+  "KET": {
+    "vid": "019",
+    "en_name": "Kennedy Town",
+    "zh_name": "堅尼地城"
+  },
+  "HOM": {
+    "vid": "020",
+    "en_name": "Ho Man Tin",
+    "zh_name": "何文田"
+  },
+  "WHA": {
+    "vid": "021",
+    "en_name": "Whampoa",
+    "zh_name": "黃埔"
+  },
+  "OCP": {
+    "vid": "022",
+    "en_name": "Ocean Park",
+    "zh_name": "海洋公園"
+  },
+  "WCH": {
+    "vid": "023",
+    "en_name": "Wong Chuk Hang",
+    "zh_name": "黃竹坑"
+  },
+  "LET": {
+    "vid": "024",
+    "en_name": "Lei Tung",
+    "zh_name": "利東"
+  },
+  "SOH": {
+    "vid": "025",
+    "en_name": "South Horizons",
+    "zh_name": "海怡半島"
+  },
+  "CKT": {
+    "vid": "032",
+    "en_name": "Che Kung Temple",
+    "zh_name": "車公廟"
+  },
+  "STW": {
+    "vid": "033",
+    "en_name": "Sha Tin Wai",
+    "zh_name": "沙田圍"
+  },
+  "CIO": {
+    "vid": "034",
+    "en_name": "City One",
+    "zh_name": "第一城"
+  },
+  "SHM": {
+    "vid": "035",
+    "en_name": "Shek Mun",
+    "zh_name": "石門"
+  },
+  "TSH": {
+    "vid": "036",
+    "en_name": "Tai Shui Hang",
+    "zh_name": "大水坑"
+  },
+  "HEO": {
+    "vid": "037",
+    "en_name": "Heng On",
+    "zh_name": "恒安"
+  },
+  "MOS": {
+    "vid": "038",
+    "en_name": "Ma On Shan",
+    "zh_name": "馬鞍山"
+  },
+  "WKS": {
+    "vid": "039",
+    "en_name": "Wu Kai Sha",
+    "zh_name": "烏溪沙"
+  },
+  "AUS": {
+    "vid": "047",
+    "en_name": "Austin",
+    "zh_name": "柯士甸"
+  },
+  "NAC": {
+    "vid": "048",
+    "en_name": "Nam Cheong",
+    "zh_name": "南昌"
+  },
+  "MEF": {
+    "vid": "049",
+    "en_name": "Mei Foo",
+    "zh_name": "美孚"
+  },
+  "TWW": {
+    "vid": "050",
+    "en_name": "Tsuen Wan West",
+    "zh_name": "荃灣西"
+  },
+  "KSR": {
+    "vid": "051",
+    "en_name": "Kam Sheung Road",
+    "zh_name": "錦上路"
+  },
+  "YUL": {
+    "vid": "052",
+    "en_name": "Yuen Long",
+    "zh_name": "元朗"
+  },
+  "LOP": {
+    "vid": "053",
+    "en_name": "Long Ping",
+    "zh_name": "朗屏"
+  },
+  "TIS": {
+    "vid": "054",
+    "en_name": "Tin Shui Wai",
+    "zh_name": "天水圍"
+  },
+  "SIH": {
+    "vid": "055",
+    "en_name": "Siu Hong",
+    "zh_name": "兆康"
+  },
+  "TUM": {
+    "vid": "056",
+    "en_name": "Tuen Mun",
+    "zh_name": "屯門"
+  },
+  "CEN": {
+    "vid": "065",
+    "en_name": "Central",
+    "zh_name": "中環"
+  },
+  "ADM": {
+    "vid": "066",
+    "en_name": "Admiralty",
+    "zh_name": "金鐘"
+  },
+  "TST": {
+    "vid": "067",
+    "en_name": "Tsim Sha Thui",
+    "zh_name": "尖沙咀"
+  },
+  "JOR": {
+    "vid": "068",
+    "en_name": "Jordan",
+    "zh_name": "佐敦"
+  },
+  "YMT": {
+    "vid": "069",
+    "en_name": "Yau Ma Tai",
+    "zh_name": "油麻地"
+  },
+  "MOK": {
+    "vid": "070",
+    "en_name": "Mong Kok",
+    "zh_name": "旺角"
+  },
+  "SKM": {
+    "vid": "071",
+    "en_name": "Shek Kip Mei",
+    "zh_name": "石硤尾"
+  },
+  "LOF": {
+    "vid": "073",
+    "en_name": "Lok Fu",
+    "zh_name": "樂富"
+  },
+  "WTS": {
+    "vid": "074",
+    "en_name": "Wong Tai Sin",
+    "zh_name": "黃大仙"
+  },
+  "DIH": {
+    "vid": "075",
+    "en_name": "Diamond Hill",
+    "zh_name": "鑽石山"
+  },
+  "CHH": {
+    "vid": "076",
+    "en_name": "Choi Hung",
+    "zh_name": "彩虹"
+  },
+  "KOB": {
+    "vid": "077",
+    "en_name": "Kowloon Bay",
+    "zh_name": "九龍灣"
+  },
+  "NTK": {
+    "vid": "078",
+    "en_name": "Ngau Tau Kok",
+    "zh_name": "牛頭角"
+  },
+  "KWT": {
+    "vid": "079",
+    "en_name": "Kwun Tong",
+    "zh_name": "觀塘"
+  },
+  "PRE": {
+    "vid": "080",
+    "en_name": "Prince Edward",
+    "zh_name": "太子"
+  },
+  "SSP": {
+    "vid": "081",
+    "en_name": "Sham Shui Po",
+    "zh_name": "深水埗"
+  },
+  "CSW": {
+    "vid": "082",
+    "en_name": "Cheung Sha Wan",
+    "zh_name": "長沙灣"
+  },
+  "LCK": {
+    "vid": "083",
+    "en_name": "Lai Chi Kok",
+    "zh_name": "荔枝角"
+  },
+  "LAK": {
+    "vid": "085",
+    "en_name": "Lai King",
+    "zh_name": "荔景"
+  },
+  "KWF": {
+    "vid": "086",
+    "en_name": "Kwai Fong",
+    "zh_name": "葵芳"
+  },
+  "KWH": {
+    "vid": "087",
+    "en_name": "Kwai Heng",
+    "zh_name": "葵興"
+  },
+  "TWH": {
+    "vid": "088",
+    "en_name": "Tai Wo Hau",
+    "zh_name": "大窩口"
+  },
+  "TSW": {
+    "vid": "089",
+    "en_name": "Tsuen Wan",
+    "zh_name": "荃灣"
+  },
+  "SHW": {
+    "vid": "090",
+    "en_name": "Sheung Wan",
+    "zh_name": "上環"
+  },
+  "WAC": {
+    "vid": "091",
+    "en_name": "Wan Chai",
+    "zh_name": "灣仔"
+  },
+  "CAB": {
+    "vid": "092",
+    "en_name": "Causeway Bay",
+    "zh_name": "銅鑼灣"
+  },
+  "TIH": {
+    "vid": "093",
+    "en_name": "Tin Hau",
+    "zh_name": "天后"
+  },
+  "FOH": {
+    "vid": "094",
+    "en_name": "Fortress Hill",
+    "zh_name": "炮台山"
+  },
+  "NOP": {
+    "vid": "095",
+    "en_name": "North Point",
+    "zh_name": "北角"
+  },
+  "QUB": {
+    "vid": "096",
+    "en_name": "Quarry Bay",
+    "zh_name": "鰂魚涌"
+  },
+  "TAK": {
+    "vid": "097",
+    "en_name": "Tai Koo",
+    "zh_name": "太古"
+  },
+  "SWH": {
+    "vid": "098",
+    "en_name": "Sai Wan Ho",
+    "zh_name": "西灣河"
+  },
+  "SKW": {
+    "vid": "099",
+    "en_name": "Shau Kei Wan",
+    "zh_name": "筲箕灣"
+  },
+  "HFC": {
+    "vid": "100",
+    "en_name": "Heng Fa Chuen",
+    "zh_name": "杏花邨"
+  },
+  "CHW": {
+    "vid": "101",
+    "en_name": "Chai Wan",
+    "zh_name": "柴灣"
+  },
+  "LAT": {
+    "vid": "102",
+    "en_name": "Lam Tin",
+    "zh_name": "藍田"
+  },
+  "HOK": {
+    "vid": "103",
+    "en_name": "Hong Kong",
+    "zh_name": "香港"
+  },
+  "KOW": {
+    "vid": "104",
+    "en_name": "Kowloon",
+    "zh_name": "九龍"
+  },
+  "OLY": {
+    "vid": "105",
+    "en_name": "Olympic",
+    "zh_name": "奧運"
+  },
+  "TSY": {
+    "vid": "106",
+    "en_name": "Tsing Yi",
+    "zh_name": "青衣"
+  },
+  "TUC": {
+    "vid": "107",
+    "en_name": "Tung Chung",
+    "zh_name": "東涌"
+  },
+  "YAT": {
+    "vid": "112",
+    "en_name": "Yau Tong",
+    "zh_name": "油塘"
+  },
+  "TIK": {
+    "vid": "113",
+    "en_name": "Tiu Keng Leng",
+    "zh_name": "調景嶺"
+  },
+  "TKO": {
+    "vid": "114",
+    "en_name": "Tseung Kwan O",
+    "zh_name": "將軍澳"
+  },
+  "HAH": {
+    "vid": "115",
+    "en_name": "Hang Hau",
+    "zh_name": "坑口"
+  },
+  "POA": {
+    "vid": "116",
+    "en_name": "Po Lam",
+    "zh_name": "寶琳"
+  },
+  "SUN": {
+    "vid": "118",
+    "en_name": "Sunny Bay",
+    "zh_name": "欣澳"
+  },
+  "DIS": {
+    "vid": "119",
+    "en_name": "Disneyland Resort",
+    "zh_name": "迪士尼"
+  },
+  "LHP": {
+    "vid": "121",
+    "en_name": "LOHAS Park",
+    "zh_name": "康城"
+  },
+  "AWE": {
+    "vid": null,
+    "en_name": "AsiaWorld-Expo",
+    "zh_name": "博覽館"
+  },
+  "AIR": {
+    "vid": null,
+    "en_name": "Airport",
+    "zh_name": "機場"
+  }
+}
