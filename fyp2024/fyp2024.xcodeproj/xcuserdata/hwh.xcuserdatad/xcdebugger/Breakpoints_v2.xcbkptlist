@@ -3,4 +3,32 @@
    uuid = "4DFD56D3-14C6-4322-9153-A282D58EAF7C"
    type = "1"
    version = "2.0">
+   <Breakpoints>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.AddressBreakpoint">
+         <BreakpointContent
+            uuid = "37999B47-62C5-4809-AC2D-39444725A3EC"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            symbolName = "*0x105cada58">
+            <Locations>
+               <Location
+                  uuid = "37999B47-62C5-4809-AC2D-39444725A3EC - 639c09ef506fb548"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "property wrapper backing initializer of fyp2024.viewDiscover.hotSpots : Swift.Array&lt;fyp2024.mapPin&gt;"
+                  moduleName = "fyp2024.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/hwh/Documents/Github/Untitled/fyp2024/fyp2024/View/viewDiscover/viewDiscover.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "17"
+                  endingLineNumber = "17">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+   </Breakpoints>
 </Bucket>

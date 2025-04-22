@@ -18,6 +18,7 @@ struct viewActivityRecord: View {
     
     @State private var isExpanded = false
     @State private var isShowingPhoto = false
+    @State private var isShowingMap = false
     
     var rectangleBg: some View {
         RoundedRectangle(cornerRadius: 35)
@@ -92,30 +93,32 @@ struct viewActivityRecord: View {
                                         }
                                 
                                 Button(action: {
-                                    // Action for second button
+                                    isShowingMap = true
                                 }) {
                                     RoundedRectangle(cornerRadius: 20)
                                         .foregroundStyle(Color.colorDarkLofiPink)
                                         .opacity(0.4)
                                         .frame(width: 120, height: 100)
                                         .overlay(
-                                            VStack{
-                                                VStack(alignment: .center, spacing: 1) {
-                                                    Image(systemName: "location.circle.fill")
-                                                        .foregroundStyle(Color.white)
-                                                        .font(Font.system(size: 50))
-                                                        .frame(alignment: .center)
-                                                        
-                                                    
-                                                    Text("Find Location")
-                                                        .font(.body)
-                                                        .foregroundColor(.secondary)
-                                                        .multilineTextAlignment(.center)
-                                                        .padding(.top, 6.0)
-                                                }
-                                                    .padding(5)
+                                            VStack {
+                                                Image(systemName: "location.circle.fill")
+                                                    .foregroundStyle(Color.white)
+                                                    .font(Font.system(size: 50))
+                                                Text("Find Location")
+                                                    .font(.body)
+                                                    .foregroundColor(.secondary)
+                                                    .multilineTextAlignment(.center)
+                                                    .padding(.top, 6.0)
                                             }
+                                                .padding(5)
                                         )
+                                }
+                                .fullScreenCover(isPresented: $isShowingMap) {
+                                    ViewLocation(
+                                        latitude: Double(latitude) ?? 0.0,
+                                        longitude: Double(longitude) ?? 0.0,
+                                        placeName: place
+                                    )
                                 }
                                 
                                 Button(action: {

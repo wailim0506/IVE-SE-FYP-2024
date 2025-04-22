@@ -28,7 +28,7 @@ struct viewDiscover: View {
     
     var buttonBorderShape: some View {
             Circle()
-            .fill(Color.white)
+            .fill(Color(.systemBackground))
             .stroke(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top), lineWidth: 3.5)
                 .opacity(0.9)
                 .frame(width: 70, height: 70)
@@ -87,7 +87,6 @@ struct viewDiscover: View {
                         search()
                         isTextFieldFocused = false
                     }
-                
                 
                 Spacer()
                 HStack{
