@@ -72,4 +72,24 @@ class userController
             echo "</tr>";
         }
     }
+
+    public function updatePassword($username, $currentPassword, $newPassword, $confirmPassword)
+    {
+        $result = json_decode($this->userModel->updatePassword($username, $currentPassword, $newPassword, $confirmPassword));
+        if ($result->status == 'success') {
+            echo "<script>location.href='accountSetting.php?alert=success'</script>";
+        } else {
+            echo "<script>location.href='accountSetting.php?alert=error&type={$result->type}'</script>";
+        }
+    }
+
+    public function addAdmin($newAdminUsername, $adminEmail, $adminPassword, $confirmAdminPassword)
+    {
+        $result = json_decode($this->userModel->addAdmin($newAdminUsername, $adminEmail, $adminPassword, $confirmAdminPassword));
+        if ($result->status == 'success') {
+            echo "<script>location.href='accountSetting.php?alert=success&type=adminadded'</script>";
+        } else {
+            echo "<script>location.href='accountSetting.php?alert=error&type={$result->type}'</script>";
+        }
+    }
 }

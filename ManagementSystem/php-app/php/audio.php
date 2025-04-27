@@ -2,31 +2,34 @@
 global $conn;
 include 'databaseConnection.php';
 include 'controllers/audioController.php';
-require_once '../vendor/james-heinrich/getid3/getid3/getid3.php'; //Library to get audio file information https://github.com/JamesHeinrich/getID3
+require_once '../vendor/james-heinrich/getid3/getid3/getid3.php';
+session_start();
+if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
+    header('Location: ../index.php');
+    exit();
+}
+
 $audioController = new controllers\audioController($conn);
 ?>
 
 <?php
 if (isset($_POST['audioTitle']) && isset($_FILES['audioFile'])) {
     $newID = $audioController->getNewAudioID();
-    $audioController->addAudio($newID, $_FILES['audioFile']['tmp_name'], $_FILES['audioFile']['name'], $_POST['audioTitle']);
-}else if (isset($_POST['editAudioID']) && isset($_POST['editAudioTitle'])) {
+    $audioController->addAudio($newID, $_FILES['audioFile']['tmp_name'], $_FILES['audioFile']['name'], $_POST['audioTitle'], $_POST['audioDescription']);
+} else if (isset($_POST['editAudioID']) && isset($_POST['editAudioTitle'])) {
     $id = $_POST['editAudioID'];
     $title = mysqli_real_escape_string($conn, $_POST['editAudioTitle']);
 
-    // Check if new audio file is uploaded
     if (isset($_FILES['editAudioFile']) && $_FILES['editAudioFile']['size'] > 0) {
-        $audioController->editAudioNew($id, $title, $_FILES['editAudioFile']['tmp_name'], $_FILES['editAudioFile']['name']);
+        $audioController->editAudioNew($id, $title, $_FILES['editAudioFile']['tmp_name'], $_FILES['editAudioFile']['name'], $_POST['editAudioDescription']);
     } else {
-        // Just rename the existing file
-        $audioController->renameAudio($id, $title);
+        $audioController->renameAudio($id, $title, $_POST['editAudioDescription']);
     }
-} // Add this delete handler section
+} 
 else if (isset($_GET['del'])) {
     $id = $_GET['del'];
     $audioController->delAudio($id);
-}
-else if (isset($_GET['alert'])) {
+} else if (isset($_GET['alert'])) {
     $alert = $_GET['alert'];
     $id = $_GET['id'];
 
@@ -40,7 +43,7 @@ else if (isset($_GET['alert'])) {
                     document.querySelector('.alert').classList.remove('show');
                 }, 1500);
             </script>";
-    } // Add this case to your existing alert handler
+    } 
     else if ($alert == 'editSuccess') {
         echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' 
               style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
@@ -72,6 +75,7 @@ else if (isset($_GET['alert'])) {
     <script src="../js/tooltip.js"></script>
 </head>
 <body>
+<?php include 'components/header.php'; ?>
 <?php include 'components/navbar.php'; ?>
 
 <div class="main">
@@ -82,7 +86,7 @@ else if (isset($_GET['alert'])) {
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="mb-0">Audio Management</h5>
                         <div class="d-flex">
-                            <select class="form-select form-select-sm me-2" id="audioFilter" style="width: 106px;">
+                            <select class="form-select form-select-sm me-2 d-none" id="audioFilter" style="width: 106px;">
                                 <option value="all" selected>All</option>
                                 <option value="active">Active</option>
                                 <option value="deleted">Deleted</option>
@@ -105,8 +109,8 @@ else if (isset($_GET['alert'])) {
                                     <th class="text-center">Audio ID</th>
                                     <th class="text-center">Title</th>
                                     <th class="text-center">Duration</th>
-                                    <th class="text-center">Upload Date</th>
                                     <th class="text-center">Size</th>
+                                    <th class="text-center">Description</th>
                                     <th class="text-center">Actions</th>
                                 </tr>
                                 </thead>
@@ -124,7 +128,6 @@ else if (isset($_GET['alert'])) {
     </div>
 </div>
 
-<!-- Add Audio Modal -->
 <div class="modal fade" id="AddAudioModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
@@ -143,6 +146,11 @@ else if (isset($_GET['alert'])) {
                         <input type="file" class="form-control" id="audioFile" name="audioFile" accept=".mp3,.wav"
                                required>
                     </div>
+                    <div class="mb-3">
+                        <label for="audioDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="audioDescription" name="audioDescription"
+                                  rows="3"></textarea>
+                    </div>
                     <div class="d-flex justify-content-end">
                         <button type="submit" class="btn btn-primary">Upload Audio</button>
                     </div>
@@ -152,7 +160,6 @@ else if (isset($_GET['alert'])) {
     </div>
 </div>
 
-<!-- Edit Audio Modal -->
 <div class="modal fade" id="EditAudioModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
@@ -177,6 +184,11 @@ else if (isset($_GET['alert'])) {
                                accept=".mp3,.wav">
                         <small class="form-text text-muted">Leave empty to keep the existing audio file</small>
                     </div>
+                    <div class="mb-3">
+                        <label for="editAudioDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="editAudioDescription" name="editAudioDescription"
+                                  rows="3"></textarea>
+                    </div>
                     <div class="d-flex justify-content-end">
                         <button type="submit" class="btn btn-primary">Save Changes</button>
                     </div>
@@ -186,7 +198,6 @@ else if (isset($_GET['alert'])) {
     </div>
 </div>
 
-<!-- Audio Player Modal -->
 <div class="modal fade" id="AudioPlayerModal">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">

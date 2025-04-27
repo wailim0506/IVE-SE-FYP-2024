@@ -32,15 +32,23 @@ class modelModel
         return $row['total'];
     }
 
-    public function addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName): bool
+    public function addModel($newID, $name, $model_tmp_name, $modelName, $preview_tmp_name, $previewName, $description,$model_glb_tem_name,$modelGLBName): bool
     {
-        $uploads_dir = '../uploads/Model/Model';
-        $file_name = "";
-        //$tmp_name = $_FILES['addModel']['tmp_name'][0];
+        $uploads_dir = '../uploads/Model/Model/forIOS';
         $file_extension = pathinfo($modelName, PATHINFO_EXTENSION);
         $file_name = $newID . "_" . $name . "." . $file_extension;
         $target_path = "$uploads_dir/$file_name";
         if (move_uploaded_file($model_tmp_name, $target_path)) {
+            echo "<script>console.log('File uploaded successfully!');</script>";
+        } else {
+            echo "<script>console.log('Failed to upload file!');</script>";
+        }
+
+        $uploads_dir = '../uploads/Model/Model';
+        $file_extension = pathinfo($modelGLBName, PATHINFO_EXTENSION);
+        $file_name_glb = $newID . "_" . $name . "." . $file_extension;
+        $target_path = "$uploads_dir/$file_name_glb";
+        if (move_uploaded_file($model_glb_tem_name, $target_path)) {
             echo "<script>console.log('File uploaded successfully!');</script>";
         } else {
             echo "<script>console.log('Failed to upload file!');</script>";
@@ -56,10 +64,10 @@ class modelModel
             echo "<script>console.log('Error: " . print_r($_FILES['addImage']['error'], true) . "');</script>";
         }
 
-        $sql = "INSERT INTO model (ModelID, ModelName, ModelFileName, PreviewImgName) VALUES (?,?,?,?)";
+        $sql = "INSERT INTO model (ModelID, ModelName, ModelFileName,ModelFileNameForIos, PreviewImgName, Description) VALUES (?,?,?,?,?,?)";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, 'ssss', $newID, $name, $file_name, $preview_name);
+            mysqli_stmt_bind_param($stmt, 'ssssss', $newID, $name, $file_name_glb,$file_name, $preview_name, $description);
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
@@ -74,7 +82,7 @@ class modelModel
 
     public function delModel($id): bool
     {
-        $sql = "SELECT ModelFileName, PreviewImgName FROM model WHERE ModelID = ?";
+        $sql = "SELECT ModelFileName,ModelFileNameForIos,PreviewImgName FROM model WHERE ModelID = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
             mysqli_stmt_bind_param($stmt, 's', $id);
@@ -84,6 +92,14 @@ class modelModel
                 $row = mysqli_fetch_assoc($result);
                 $uploads_dir = '../uploads/Model/Model';
                 $file_path = "$uploads_dir/" . $row['ModelFileName'];
+                if (unlink($file_path)) {
+                    echo "<script>console.log('File deleted successfully!');</script>";
+                } else {
+                    echo "<script>console.log('Failed to delete file!');</script>";
+                }
+
+                $uploads_dir = '../uploads/Model/Model/forIOS';
+                $file_path = "$uploads_dir/" . $row['ModelFileNameForIos'];
                 if (unlink($file_path)) {
                     echo "<script>console.log('File deleted successfully!');</script>";
                 } else {
@@ -134,16 +150,16 @@ class modelModel
         }
     }
 
-    public function getModelFileNameById($id)
+    public function getModelFileNameById_USDZ($id)
     {
-        $sql = "SELECT ModelFileName FROM model WHERE ModelID = ?";
+        $sql = "SELECT ModelFileNameForIos FROM model WHERE ModelID = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
         if ($stmt) {
             mysqli_stmt_bind_param($stmt, 's', $id);
             if (mysqli_stmt_execute($stmt)) {
                 $result = mysqli_stmt_get_result($stmt);
                 $row = mysqli_fetch_assoc($result);
-                return $row['ModelFileName'];
+                return $row['ModelFileNameForIos'];
             } else {
                 return false;
             }
@@ -170,36 +186,56 @@ class modelModel
         }
     }
 
-    public function updateModel($name,$file_name,$preview_name,$id){
-        $sql = "UPDATE model SET ModelName = ?, ModelFileName = ?, PreviewImgName = ? WHERE ModelID = ?";
+    public function updateModel($name, $file_name, $preview_name, $id, $description,$file_name_glb)
+    {
+        $sql = "UPDATE model SET ModelName = ?, ModelFileName = ?, ModelFileNameForIos = ?, PreviewImgName = ?, Description = ? WHERE ModelID = ?";
         $stmt = mysqli_prepare($this->conn, $sql);
-        if ($stmt){
-            mysqli_stmt_bind_param($stmt, 'ssss', $name, $file_name, $preview_name, $id);
-            if (mysqli_stmt_execute($stmt)){
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, 'ssssss', $name, $file_name_glb,$file_name, $preview_name, $description, $id);
+            if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
-            }else{
+            } else {
                 mysqli_stmt_close($stmt);
                 return false;
             }
-        }else{
+        } else {
             return false;
         }
     }
 
-    public function getModelNameById($id){
+    public function getModelNameById($id)
+    {
         $modelSql = "SELECT ModelName FROM model WHERE ModelID = ?";
         $stmt = mysqli_prepare($this->conn, $modelSql);
-        if ($stmt){
+        if ($stmt) {
             mysqli_stmt_bind_param($stmt, 's', $id);
-            if (mysqli_stmt_execute($stmt)){
+            if (mysqli_stmt_execute($stmt)) {
                 $result = mysqli_stmt_get_result($stmt);
                 $row = mysqli_fetch_assoc($result);
                 return $row['ModelName'];
-            }else{
+            } else {
                 return false;
             }
-        }else{
+        } else {
+            return false;
+        }
+    }
+
+    public function getModelFileNameById_GLB($id)
+    {
+        $sql = "SELECT ModelFileName FROM model WHERE ModelID = ?";
+        $stmt = mysqli_prepare($this->conn, $sql);
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, 's', $id);
+            if (mysqli_stmt_execute($stmt)) {
+                $result = mysqli_stmt_get_result($stmt);
+                $row = mysqli_fetch_assoc($result);
+                return $row['ModelFileName'];
+            } else {
+                return false;
+            }
+        } else {
             return false;
         }
     }

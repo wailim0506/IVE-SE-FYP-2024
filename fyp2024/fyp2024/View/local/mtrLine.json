@@ -1,0 +1,62 @@
+{
+  "AEL": {
+    "vid": "001",
+    "en_name": "Airport Express",
+    "zh_name": "機場快綫",
+    "zh_simplified": "机场快线"
+  },
+  "TCL": {
+    "vid": "002",
+    "en_name": "Tung Chung Line",
+    "zh_name": "東涌綫",
+    "zh_simplified": "东涌线"
+  },
+  "TML": {
+    "vid": "003",
+    "en_name": "Tuen Ma Line",
+    "zh_name": "屯馬綫",
+    "zh_simplified": "屯马线"
+  },
+  "TKL": {
+    "vid": "004",
+    "en_name": "Tseung Kwan O Line",
+    "zh_name": "將軍澳綫",
+    "zh_simplified": "将军澳线"
+  },
+  "EAL": {
+    "vid": "005",
+    "en_name": "East Rail Line",
+    "zh_name": "東鐵綫",
+    "zh_simplified": "东铁线"
+  },
+  "SIL": {
+    "vid": "006",
+    "en_name": "South Island Line",
+    "zh_name": "南港島綫",
+    "zh_simplified": "南港岛线"
+  },
+  "TWL": {
+    "vid": "007",
+    "en_name": "Tsuen Wan Line",
+    "zh_name": "荃灣綫",
+    "zh_simplified": "荃湾线"
+  },
+  "ISL": {
+    "vid": "008",
+    "en_name": "Island Line",
+    "zh_name": "港島綫",
+    "zh_simplified": "港岛线"
+  },
+  "KTL": {
+    "vid": "009",
+    "en_name": "Kwun Tong Line",
+    "zh_name": "觀塘綫",
+    "zh_simplified": "观塘线"
+  },
+  "DRL": {
+    "vid": "010",
+    "en_name": "Disneyland Resort Line",
+    "zh_name": "迪士尼綫",
+    "zh_simplified": "迪士尼线"
+  }
+}

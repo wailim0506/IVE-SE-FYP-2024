@@ -5,12 +5,19 @@ use controllers\viewHotSpotController;
 
 include 'databaseConnection.php';
 include 'controllers/viewHotSpotController.php';
+
+session_start();
+if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
+    header('Location: ../index.php');
+    exit();
+}
 $viewHotSpotController = new viewHotSpotController($conn);
 ?>
 
 <?php
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
+    echo "<script>localStorage.setItem('hotSpotID', " . json_encode($id) . ");</script>";
     $place = $viewHotSpotController->getOneHotSpot($id);
     if (isset($_GET['del'])) {
         $del = $_GET['del'];
@@ -67,11 +74,50 @@ if (isset($_GET['id'])) {
         $viewHotSpotController->updateDesc($id, $desc);
     }
 
+    if (isset($_POST['editName'])) {
+        $name = $_POST['editName'];
+        $viewHotSpotController->renameHotSpot($id, $name);
+    }
+
+    if (isset($_POST['editName'])) {
+        $name = $_POST['editName'];
+        $viewHotSpotController->renameHotSpot($id, $name);
+    }
+
+    if (isset($_POST['editScope'])) {
+        $scope = $_POST['editScope'];
+        $viewHotSpotController->editHotSpotScope($id, $scope);
+    }
+
+    if (isset($_POST['editLat']) && isset($_POST['editLong'])) {
+        $latitude = $_POST['editLat'];
+        $longitude = $_POST['editLong'];
+        $viewHotSpotController->updateCoordinate($id, $latitude, $longitude);
+    }
+
     if (isset($_GET['alert'])) {
         $alert = $_GET['alert'];
         if ($alert == 'desc') {
             echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
             echo " Description updated successfully!";
+            echo "</div>";
+            echo "<script>
+                setTimeout(function() {
+                    document.querySelector('.alert').classList.remove('show');
+                }, 2000);
+            </script>";
+        } elseif ($alert == 'name') {
+            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo " Name updated successfully!";
+            echo "</div>";
+            echo "<script>
+                setTimeout(function() {
+                    document.querySelector('.alert').classList.remove('show');
+                }, 2000);
+            </script>";
+        } elseif ($alert == 'coor') {
+            echo "<div class='alert alert-success alert-dismissible fade show ms-1 me-1 text-center' role='alert' style='position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 80%; z-index: 100;'>";
+            echo " Coordinate updated successfully!";
             echo "</div>";
             echo "<script>
                 setTimeout(function() {
@@ -108,6 +154,7 @@ if (isset($_GET['id'])) {
 </head>
 
 <body>
+<?php include 'components/header.php'; ?>
 <?php include 'components/navbar.php'; ?>
 
 <div class="main">
@@ -173,18 +220,35 @@ if (isset($_GET['id'])) {
                         <h5>Hot Spot ID</h5>
                         <p><?php echo $place['HotSpotID']; ?></p>
 
-                        <h5>Name</h5>
+                        <h5>Name
+                            <i class='material-icons ms-2' style='font-size:inherit;cursor:pointer'
+                               data-bs-toggle="modal" data-bs-target="#EditNameModal">edit</i></h5>
                         <p><?php echo $place['Name']; ?></p>
 
-                        <h5>Location</h5>
-                        <p><?php echo $place['Location']; ?></p>
+                        <h5>Coordinate
+                            <i class='material-icons ms-2' style='font-size:inherit;cursor:pointer'
+                               data-bs-toggle="modal" data-bs-target="#EditCoorModal">edit</i>
+                        </h5>
+                        <p><?php echo $place['latitude']; ?>, <?php echo $place['longitude']; ?></p>
+
+                        <h5>Scope
+                            <i class='material-icons ms-2' style='font-size:inherit;cursor:pointer'
+                               data-bs-toggle="modal" data-bs-target="#EditScopeModal">edit</i>
+                        </h5>
+                        <p><?php echo $place['Scope']; ?></p>
 
                         <h5>
                             Description
                             <i class='material-icons ms-2' style='font-size:inherit;cursor:pointer'
                                data-bs-toggle="modal" data-bs-target="#EditDescModal">edit</i>
+                            <button id="convertToAudioBtn" class="btn btn-secondary btn-sm ms-3">Convert to Audio
+                            </button>
                         </h5>
-                        <p><?php echo $place['Description']; ?></p>
+                        <p id="ddd"><?php echo $place['Description']; ?></p>
+                        <?php
+                        echo "<script>localStorage.setItem('desc', " . json_encode(str_replace(array("\r", "\n"), '', str_replace('<br />', '', $place['Description']))) . ");</script>";
+                        echo "<script>localStorage.setItem('placeName', " . json_encode($place['Name']) . ");</script>";
+                        ?>
                     </div>
                 </div>
             </div>
@@ -192,16 +256,13 @@ if (isset($_GET['id'])) {
     </div>
 </div>
 
-<!-- Image Modal -->
 <div class="modal fade" id="ImageModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Image(s) of <?php echo htmlspecialchars($place['Name']); ?></h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body">
                 <div class="text-end mb-2">
                     <button class='btn btn-primary btn-sm'
@@ -254,7 +315,6 @@ if (isset($_GET['id'])) {
                     </tbody>
                 </table>
             </div>
-            <!-- Modal footer -->
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm" data-bs-dismiss="modal">Close</button>
             </div>
@@ -262,18 +322,14 @@ if (isset($_GET['id'])) {
     </div>
 </div>
 
-<!-- Add Image Modal -->
 <div class="modal fade" id="AddImageModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Add Image to <?php echo htmlspecialchars($place['Name']); ?></h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" onclick="location.reload();"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body">
-                <!-- <form action="viewHotSpot.php" method="post" enctype="multipart/form-data"> -->
                 <?php
                 echo "<form action='viewHotSpot.php?id={$id}' method='post' enctype='multipart/form-data'>";
                 ?>
@@ -287,7 +343,6 @@ if (isset($_GET['id'])) {
                            accept=".jpeg,.jpg,.png,.svg">
                 </div>
                 <div id="fileNames" class="mt-2"></div>
-                <!-- Modal footer -->
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Upload</button>
                 </div>
@@ -297,16 +352,13 @@ if (isset($_GET['id'])) {
     </div>
 </div>
 
-<!-- Edit Desc Modal -->
 <div class="modal fade" id="EditDescModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Edit Description of <?php echo htmlspecialchars($place['Name']); ?></h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body text-center">
                 <?php
                 echo "<form action='viewHotSpot.php?id={$id}' method='post'>";
@@ -316,7 +368,6 @@ if (isset($_GET['id'])) {
                 <div class="mb-3">
                     <div class="w-100 d-flex justify-content-between">
                         <label for="editDesc" class="form-label text-start">Description:</label>
-                        <!-- Add AI Generate Description Button -->
                         <div class="mb-3 text-end">
                             <button type="button" class="btn btn-secondary btn-sm" id="generateDescriptionBtn">
                                 <span class="button-text">Generate Description with AI</span>
@@ -338,7 +389,6 @@ if (isset($_GET['id'])) {
                     </div>
                 </div>
 
-                <!-- Modal footer -->
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Save</button>
                 </div>
@@ -348,6 +398,116 @@ if (isset($_GET['id'])) {
     </div>
 </div>
 
+<div class="modal fade" id="EditNameModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Name of <?php echo htmlspecialchars($place['Name']); ?></h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <?php
+                echo "<form action='viewHotSpot.php?id={$id}' method='post'>";
+                ?>
+                <input type="hidden" name="id" value="<?php echo $id; ?>">
+
+                <div class="mb-3">
+                    <div class="w-100 d-flex justify-content-between">
+                        <label for="editName" class="form-label text-start">Name:</label>
+                    </div>
+                    <div class="position-relative">
+                        <input class="form-control" id="editName" name="editName"
+                               value="<?php echo htmlspecialchars($place['Name']); ?>"
+                               required>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="EditScopeModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Scope of <?php echo htmlspecialchars($place['Name']); ?></h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <?php
+                echo "<form action='viewHotSpot.php?id={$id}' method='post'>";
+                ?>
+                <input type="hidden" name="id" value="<?php echo $id; ?>">
+
+                <div class="mb-3">
+                    <div class="w-100 d-flex justify-content-between">
+                        <label for="editScope" class="form-label text-start">Scope:</label>
+                    </div>
+                    <div class="position-relative">
+                        <input class="form-control" id="editScope" name="editScope"
+                               value="<?php echo htmlspecialchars($place['Scope']); ?>"
+                               required type="number">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="EditCoorModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Coordinate of <?php echo htmlspecialchars($place['Name']); ?></h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <?php
+                echo "<form action='viewHotSpot.php?id={$id}' method='post'>";
+                ?>
+                <input type="hidden" name="id" value="<?php echo $id; ?>">
+
+                <div class="mb-3">
+                    <div class="w-100 d-flex justify-content-between">
+                        <label for="editLat" class="form-label text-start">Latitude:</label>
+                    </div>
+                    <div class="position-relative">
+                        <input class="form-control" id="editLat" type="number" step="any" name="editLat"
+                               value="<?php echo htmlspecialchars($place['latitude']); ?>"
+                               required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="w-100 d-flex justify-content-between">
+                        <label for="editLong" class="form-label text-start">Longitude:</label>
+                    </div>
+                    <div class="position-relative">
+                        <input class="form-control" type="number" step="any" id="editLong" name="editLong"
+                               value="<?php echo htmlspecialchars($place['longitude']); ?>"
+                               required>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 <style>
     .dot-flashing {
         position: relative;
@@ -419,7 +579,6 @@ if (isset($_GET['id'])) {
         const spinner = generateButton.querySelector('.spinner-border');
         const loadingOverlay = document.getElementById('loadingOverlay');
 
-        // Update button state during generation
         generateButton.disabled = true;
         buttonText.textContent = 'Generating...';
         spinner.classList.remove('d-none');
@@ -428,8 +587,8 @@ if (isset($_GET['id'])) {
 
         const placeName = "<?php echo htmlspecialchars($place['Name']); ?>";
 
-        const api1Url = 'http://localhost:3000/api/chat';
-        const api2Url = 'ai.php';
+        const api1Url = 'http://localhost:8000/php/Tool/deepseek_api.php';
+        const api2Url = 'http://localhost:8000/php/Tool/backUp_ai_api.php';
 
         const commonMessage = `You are a tour guide, write a 5-paragraph description for ${placeName} in Hong Kong. Follow this structure:
 
@@ -442,7 +601,7 @@ if (isset($_GET['id'])) {
         Paragraph 4 (Practical Info): Include best time to visit, entry fees, and travel tips.
 
         Paragraph 5 (Call to Action): End with a persuasive reason to visit and a memorable closing line."
-        no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, the max output token is 8K, write as long as possibe but dont exceed it (8K max token output)`;
+        no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, write 250 - 300 words in total`;
 
         const api1Payload = {
             method: 'POST',
@@ -500,7 +659,6 @@ if (isset($_GET['id'])) {
                 alert('Failed to generate description using either API. Please try again.');
             }
         } finally {
-            // Reset all states after completion
             generateButton.disabled = false;
             buttonText.textContent = 'Generate Description with AI';
             spinner.classList.add('d-none');

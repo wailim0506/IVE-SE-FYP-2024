@@ -1,13 +1,11 @@
-let map3d; // Global variable to store map instance
+let map3d;
 
 function openEditModal() {
-    // Get all data from the table row
     const row = $(this).closest('tr');
     const id = row.find('.id').text();
     const mId = row.find('[data-modelId]').attr('data-modelId');
     const [lat, lng, alt] = row.find('.latlong').text().split(', ');
 
-    // Populate form fields
     $('#editRecordID').val(id);
     $('#editArContent').val(mId);
     $('#editLatitude').val(lat);
@@ -35,7 +33,6 @@ $(document).ready(function () {
         var lat = row.find('.latlong').attr('data-lat');
         var lng = row.find('.latlong').attr('data-lng');
 
-        // Ensure we have valid coordinates and map instance
         if (map3d && lat && lng) {
             const flyToCamera = {
                 center: {
@@ -54,20 +51,16 @@ $(document).ready(function () {
         }
     });
 
-    // Add event listener for model filter
     $('#modelSelect').change(function () {
         const selectedModelId = $(this).val();
 
-        // Fetch filtered data
         $.ajax({
-            url: '../php/getFilteredAnchors.php',
+            url: 'http://localhost:8000/php/Tool/getFilteredAnchors.php',
             method: 'GET',
             data: { modelId: selectedModelId },
             success: function (response) {
-                // Clear existing table rows
                 $('#anchorList').empty();
 
-                // Populate table with filtered data
                 response.forEach(function (anchor) {
                     const row = `
                         <tr>
@@ -88,7 +81,6 @@ $(document).ready(function () {
                     $('#anchorList').append(row);
                 });
 
-                // Reinitialize event handlers for new buttons
                 $('.delBtn').click(function () {
                     var id = $(this).closest('tr').find('.id').text();
                     if (confirm(`Are you sure you want to delete this model's anchor (ID: ${id})?`)) {
@@ -121,7 +113,6 @@ $(document).ready(function () {
                     }
                 });
 
-                // Update map markers
                 init3DMap(false, 22.308942172939737, 114.17449857421508);
             },
             error: function (xhr, status, error) {
@@ -131,5 +122,4 @@ $(document).ready(function () {
     });
 });
 
-// Make map3d accessible globally
 window.map3d = map3d;

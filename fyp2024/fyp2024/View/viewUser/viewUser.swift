@@ -10,41 +10,16 @@ import SwiftUI
 struct viewUser: View {
     
     @State private var isActive = false
+    @ObservedObject var userModel = UserModel()
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack (){
                 NavigationLink {
                     viewLogin()
                 } label: {
-                    Rectangle()
-                        .cornerRadius(20)
-                        .frame(width: 370, height: 120)
-                        .foregroundStyle(Color.white)
-                        .overlay{
-                            HStack(alignment: .top){
-                                
-                                Image("iconEggplant")
-                                    .resizable()
-                                    .frame(width: 80, height: 80)
-                                    .clipShape(Circle())
-                                    .overlay{
-                                        Circle().stroke(.colorLofiPink, lineWidth: 6)
-                                    }
-                                
-                                VStack(alignment: .leading, spacing: 10) {
-                                    Text("Login")
-                                        .bold()
-                                        .font(.title)
-                                        .foregroundColor(Color.primary)
-                                    
-                                    Text("Explore time and space")
-                                        .foregroundColor(Color.secondary)
-                                }
-                                .padding(.leading, 10.0)
-                                
-                            }
-                        }
+                    
+                    viewLoginStatusBar()
                 }
                 
                 
@@ -100,6 +75,22 @@ struct viewUser: View {
 
                     
                 }
+                .environmentObject(userModel)
+                
+//                Button(action: {
+//                    userModel.logout()
+//                }) {
+//                    Text("Logout")
+//                        .foregroundStyle(Color.purple)
+//                        .font(.subheadline)
+//                        .padding(.horizontal, 8)
+//                        .padding(10)
+//                        .overlay {
+//                            RoundedRectangle(cornerRadius: 15)
+//                                .stroke(Color.colorLofiPink, lineWidth: 3.5)
+//                                .opacity(0.8)
+//                        }
+//                }
                 
                 Spacer()
             }

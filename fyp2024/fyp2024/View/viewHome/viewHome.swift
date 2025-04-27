@@ -8,8 +8,11 @@
 import SwiftUI
 
 struct viewHome: View {
+    @State private var isARViewPresented = false
+    @State private var navigationViewPresented = false
+    @EnvironmentObject var locManager: controllerLocation
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack{
                 Image("imageVictoriaHabour")
                     .resizable()
@@ -48,25 +51,30 @@ struct viewHome: View {
             
                 HStack{
                     Rectangle()
-                        .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top)).opacity(0.9)
+                        .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top))
+                        .opacity(0.9)
                         .cornerRadius(20)
                         .frame(width: 180, height: 120)
                         .padding(.leading, 15)
-                        .overlay{
-                            HStack(alignment: .center){
-                                                VStack(alignment: .center, spacing: 3) {
-                                                    Image(systemName: "camera.filters")
-                                                        .foregroundStyle(Color.white)
-                                                        .font(Font.system(size: 50))
-                                                        .frame(alignment: .center)
-                                                            Text("AR Reality")
-                                                                .bold()
-                                                                .font(.title3)
-                                                                .foregroundColor(.white)
-                                                }
-                                            }
-                                            .padding(.leading, 15)
-                        }
+                        .overlay {
+                                HStack(alignment: .center) {
+                                    VStack(alignment: .center, spacing: 3) {
+                                        Image(systemName: "camera.filters")
+                                            .foregroundStyle(Color.white)
+                                            .font(Font.system(size: 50))
+                                            .frame(alignment: .center)
+                                        Text("AR Creator")
+                                            .bold()
+                                            .font(.title3)
+                                            .foregroundColor(.white)
+                                    }
+                                }
+                                .padding(.leading, 15)
+                            }
+                            .onTapGesture {
+                                ViewCreator()
+                            }
+                            
                     Spacer()
                     
                     Rectangle()
@@ -81,7 +89,7 @@ struct viewHome: View {
                                                         .foregroundStyle(Color.white)
                                                         .font(Font.system(size: 50))
                                                         .frame(alignment: .center)
-                                                            Text("Navigation")
+                                                            Text("AR Experience")
                                                                 .bold()
                                                                 .font(.title3)
                                                                 .foregroundColor(.white)
@@ -89,15 +97,21 @@ struct viewHome: View {
                                             }
                             .padding(.trailing, 15)
                         }
+                        .onTapGesture{
+                            navigationViewPresented = true
+                        }
+                        .fullScreenCover(isPresented: $navigationViewPresented){
+                            NavigationView(destinationLat: 22.24743755439182, destinationLong: 114.15261041210759)
+                        }
                 }
                 .padding(.top, 3)
                 .padding(.bottom, 8)
                 
                 viewHotSpot()
+                    .environmentObject(locManager)
                 Spacer()
             }
         }
-        
     }
 }
 

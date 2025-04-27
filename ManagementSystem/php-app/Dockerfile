@@ -1,4 +1,3 @@
-# Use the official PHP image with Apache
 FROM php:apache
 
 # Install the MySQLi extension
@@ -6,6 +5,11 @@ RUN docker-php-ext-install mysqli
 
 # Enable the MySQLi extension
 RUN docker-php-ext-enable mysqli
+
+# Install and enable curl extension
+RUN apt-get update && apt-get install -y libcurl4-openssl-dev
+RUN docker-php-ext-install curl
+RUN docker-php-ext-enable curl
 
 # Copy custom php.ini configuration to set upload limits
 COPY php.ini /usr/local/etc/php/

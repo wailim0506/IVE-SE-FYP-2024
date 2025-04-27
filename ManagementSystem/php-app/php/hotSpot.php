@@ -5,25 +5,28 @@ use controllers\hotSpotController;
 
 include 'databaseConnection.php';
 include 'controllers/hotSpotController.php';
+session_start();
+if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
+    header('Location: ../index.php');
+    exit();
+}
 $hotSpotController = new hotSpotController($conn);
+$list = json_decode($hotSpotController->getAllHotSpotLatLng(), true);
 ?>
 
 <?php
-if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['addDescription']) && isset($_FILES['addImage'])) {
+if (isset($_POST['addName']) && isset($_POST['addDescription']) && isset($_FILES['addImage']) && isset($_POST['addLatitude']) && isset($_POST['addLongitude'])) {
     $name = $_POST['addName'];
-    $location = $_POST['addLocation'];
     $description = $_POST['addDescription'];
-
-    $hotSpotController->addHotSpot($_FILES['addImage']['name'], $_FILES['addImage']['tmp_name'], $_POST['addImageName'], $name, $location, $description);
-} elseif (isset($_POST['editID']) && isset($_POST['editName']) && isset($_POST['editLocation'])) {
+    $latitude = $_POST['addLatitude'];
+    $longitude = $_POST['addLongitude'];
+    $hotSpotController->addHotSpot($_FILES['addImage']['name'], $_FILES['addImage']['tmp_name'], $_POST['addImageName'], $name, $description, $latitude, $longitude);
+} elseif (isset($_POST['editID']) && isset($_POST['editName'])) {
     $id = $_POST['editID'];
     $name = $_POST['editName'];
-    $location = $_POST['editLocation'];
-
-    $hotSpotController->editHotSpot($id, $name, $location);
+    $hotSpotController->editHotSpot($id, $name);
 } else if (isset($_GET['del'])) {
     $id = $_GET['del'];
-
     $hotSpotController->delHotSpot($id);
 } else if (isset($_GET['alert'])) {
     $alert = $_GET['alert'];
@@ -67,10 +70,133 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
     <link rel="stylesheet" href="../css/hotSpot.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <script src="../js/tooltip.js"></script>
+    <style>
+        #map {
+            height: 400px;
+        }
+
+        .price-tag {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .pin-label {
+            background-color: white;
+            color: black;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 3px;
+            margin-bottom: 3px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+            border: 1px solid #ccc;
+        }
+
+        .map-pin {
+            width: 0;
+            height: 0;
+            background: transparent;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 24px solid #E52E2E;
+            position: relative;
+        }
+
+        .map-pin::before {
+            content: "";
+            position: absolute;
+            top: -32px;
+            left: -10px;
+            width: 20px;
+            height: 20px;
+            background-color: #E52E2E;
+            border-radius: 50%;
+        }
+
+        .map-pin::after {
+            content: "";
+            position: absolute;
+            top: -28px;
+            left: -6px;
+            width: 12px;
+            height: 12px;
+            background-color: white;
+            border-radius: 50%;
+        }
+    </style>
+    <script>
+        $(document).ready(function () {
+            let map;
+
+            async function initMap() {
+                const {Map} = await google.maps.importLibrary("maps");
+                const {AdvancedMarkerElement} = await google.maps.importLibrary("marker");
+                map = new Map(document.getElementById("map"), {
+                    center: {lat: 22.360418551886752, lng: 114.15750544081983},
+
+                    mapId: "4504f8b37365c3d0",
+                    disableDefaultUI: true,
+                    zoom: 10.7,
+                })
+
+                <?php
+                echo "var locations = [];";
+                foreach ($list as $hotSpot) {
+                    $name = $hotSpot['Name'];
+                    $latitude = $hotSpot['latitude'];
+                    $longitude = $hotSpot['longitude'];
+                    $radius = $hotSpot['Scope'];
+                    echo "locations.push({ lat: $latitude, lng: $longitude, name: '$name' , radius: '$radius'});";
+                }
+                ?>
+
+
+                locations.forEach(location => {
+                    const markerElement = document.createElement("div");
+                    markerElement.className = "price-tag";
+
+                    const label = document.createElement("div");
+                    label.className = "pin-label";
+                    label.textContent = location.name;
+
+                    const pin = document.createElement("div");
+                    pin.className = "map-pin";
+
+                    markerElement.appendChild(label);
+                    markerElement.appendChild(pin);
+
+                    new AdvancedMarkerElement({
+                        map,
+                        position: {lat: location.lat, lng: location.lng},
+                        title: location.name,
+                        content: markerElement
+                    });
+
+                    const cityCircle = new google.maps.Circle({
+                        strokeColor: "#75f05a",
+                        strokeOpacity: 0.8,
+                        strokeWeight: 2,
+                        fillColor: "#75f05a",
+                        fillOpacity: 0.35,
+                        map: map,
+                        center: {lat: location.lat, lng: location.lng},
+                        radius: Number(location.radius)
+                    });
+                });
+
+            }
+
+            initMap();
+        });
+    </script>
 
 </head>
 
 <body>
+<?php include 'components/header.php'; ?>
 <?php include 'components/navbar.php'; ?>
 
 <div class="main">
@@ -102,13 +228,18 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                         </div>
                     </div>
                     <div class="card-body">
+                        <div id="map"></div>
+
+                        <script
+                                src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAp6s5-r-447AdmXd1qHWEYmz1iaMizPEg&callback=initMap&v=weekly&language=en&region=HK"
+                                defer
+                        ></script>
                         <div>
                             <table class="table table-striped">
                                 <thead>
                                 <tr>
                                     <th class="text-center">ID</th>
                                     <th class="text-center">Name</th>
-                                    <th class="text-center">Location</th>
                                     <th class="text-center">Cover Image</th>
                                     <th class="text-center">Actions</th>
                                 </tr>
@@ -119,10 +250,10 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                                     $id = $_GET['ID'];
                                     if ($id != 'all') {
                                         $hotSpotController->displayHotSpot($id);
-                                    }else{
+                                    } else {
                                         $hotSpotController->displayHotSpot("");
                                     }
-                                }else{
+                                } else {
                                     $hotSpotController->displayHotSpot("");
                                 }
                                 ?>
@@ -139,18 +270,13 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
 <div class="modal fade" id="AddModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Add Hot Spot</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body">
                 <div class="col-md-12">
                     <div class="">
-                        <!-- <div class="card-header">
-                            <h5>Add New Hot Spot</h5>
-                        </div> -->
                         <div class="card-body">
                             <form id="placeForm" method="POST" action="hotSpot.php" enctype="multipart/form-data">
                                 <div class="mb-3">
@@ -158,14 +284,29 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                                     <input type="text" class="form-control" id="addName" name="addName" required>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="addLocation" class="form-label">Location:</label>
-                                    <input type="text" class="form-control" id="addLocation" name="addLocation"
-                                           required>
+                                    <div class="w-100 d-flex justify-content-between">
+                                        <label for="addLatitude" class="form-label text-start">Coordinates:</label>
+                                        <div class="text-end">
+                                            <button type="button" class="btn btn-secondary btn-sm mb-1"
+                                                    id="getCoordinateBtn">
+                                                Get Coordinate
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="input-group mb-2">
+                                        <span class="input-group-text" style="width: 100px;">Latitude</span>
+                                        <input type="number" step="any" class="form-control" id="addLatitude"
+                                               name="addLatitude" placeholder="e.g., 22.3193" required>
+                                    </div>
+                                    <div class="input-group mb-2">
+                                        <span class="input-group-text" style="width: 100px;">Longitude</span>
+                                        <input type="number" step="any" class="form-control" id="addLongitude"
+                                               name="addLongitude" placeholder="e.g., 114.1694" required>
+                                    </div>
                                 </div>
                                 <div class="mb-3">
                                     <div class="w-100 d-flex justify-content-between">
                                         <label for="addDescription" class="form-label text-start">Description:</label>
-                                        <!-- Add AI Generate Description Button -->
                                         <div class="mb-3 text-end">
                                             <button type="button" class="btn btn-secondary btn-sm"
                                                     id="generateAddDescriptionBtn">
@@ -214,18 +355,13 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
 <div class="modal fade" id="EditModal">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
-            <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title">Edit Hot Spot</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <!-- Modal body -->
             <div class="modal-body">
                 <div class="col-md-12">
                     <div class="">
-                        <!-- <div class="card-header">
-                            <h5>Edit Hot Spot</h5>
-                        </div> -->
                         <div class="card-body">
                             <form id="editPlaceForm" method="POST" action="hotSpot.php" enctype="multipart/form-data">
                                 <div class="mb-3">
@@ -236,11 +372,6 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                                 <div class="mb-3">
                                     <label for="editName" class="form-label">Hot Spot Name</label>
                                     <input type="text" class="form-control" id="editName" name="editName" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="editLocation" class="form-label">Location</label>
-                                    <input type="text" class="form-control" id="editLocation" name="editLocation"
-                                           required>
                                 </div>
                                 <div class="d-flex justify-content-end">
                                     <button type="submit" class="btn btn-primary">Save Changes</button>
@@ -286,15 +417,14 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
             return;
         }
 
-        // Update button state only during generation
         generateButton.disabled = true;
         buttonText.textContent = 'Generating...';
         spinner.classList.remove('d-none');
         descriptionTextarea.disabled = true;
         loadingOverlay.classList.remove('d-none');
 
-        const api1Url = 'http://localhost:3000/api/chat';
-        const api2Url = 'ai.php';
+        const api1Url = 'http://localhost:8000/php/Tool/deepseek_api.php';
+        const api2Url = 'http://localhost:8000/php/Tool/backUp_ai_api.php';
 
         const commonMessage = `You are a tour guide, write a 5-paragraph description for ${placeName} in Hong Kong. Follow this structure:
 
@@ -308,7 +438,7 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
 
         Paragraph 5 (Call to Action): End with a persuasive reason to visit and a memorable closing line.
 
-        no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, the max output token is 8K, write as long as possible but dont exceed it (8K max token output)`;
+        no need any irrelevant wording in your response, no need * to represent bold, NO NEED FORMATTING, write 250 - 300 words in total.`;
 
         const api1Payload = {
             method: 'POST',
@@ -365,7 +495,6 @@ if (isset($_POST['addName']) && isset($_POST['addLocation']) && isset($_POST['ad
                 alert('Failed to generate description using either API. Please try again.');
             }
         } finally {
-            // Reset all states after completion
             generateButton.disabled = false;
             buttonText.textContent = 'Generate Description with AI';
             spinner.classList.add('d-none');

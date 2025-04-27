@@ -5,16 +5,23 @@ use controllers\modelAnchorController;
 
 include 'databaseConnection.php';
 include 'controllers/modelAnchorController.php';
+
+session_start();
+if (!isset($_SESSION['uname']) || empty($_SESSION['uname'])) {
+    header('Location: ../index.php');
+    exit();
+}
 $modelAnchorController = new modelAnchorController($conn);
 ?>
 <?php
-if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POST['addLongitude']) && isset($_POST['addAltitude']) && isset($_POST['addAudio'])) {
+if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POST['addLongitude']) && isset($_POST['addAltitude']) && isset($_POST['addAudio']) && isset($_POST['addHotSpot'])) {
     $modelID = $_POST['addArContent'];
     $latitude = $_POST['addLatitude'];
     $longitude = $_POST['addLongitude'];
     $altitude = $_POST['addAltitude'];
     $audioID = $_POST['addAudio'];
-    $modelAnchorController->addModelAnchor($modelID, $latitude, $longitude, $altitude, $audioID);
+    $hotSpotID = $_POST['addHotSpot'];
+    $modelAnchorController->addModelAnchor($modelID, $latitude, $longitude, $altitude, $audioID, $hotSpotID);
 } elseif (isset($_GET['del'])) {
     $recordID = $_GET['del'];
     $modelAnchorController->delModelAnchor($recordID);
@@ -57,10 +64,10 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <script src="../js/tooltip.js"></script>
-
 </head>
 
 <body>
+<?php include 'components/header.php'; ?>
 <?php include 'components/navbar.php'; ?>
 
 <div class="main">
@@ -69,16 +76,6 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h4 class="mb-0">Model's Anchor List</h4>
                 <div class="d-flex gap-2">
-                    <select class="form-select d-none" id="modelSelect" style="width: 200px;">
-                        <option value="all">All Models</option>
-                        <?php
-//                        $sql = "SELECT * FROM model";
-//                        $result = mysqli_query($conn, $sql);
-//                        while ($row = mysqli_fetch_assoc($result)) {
-//                            echo "<option value='{$row['ModelID']}'>{$row['ModelID']} - {$row['ModelName']}</option>";
-//                        }
-                        ?>
-                    </select>
                     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#AddModal">
                         <i class="material-icons">add</i>
                         Add Anchor
@@ -109,12 +106,14 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
                     <tr>
                         <th class="text-center" onclick="sortTable(0, 'anchorTable')">ID <i
                                     class="material-icons sort-icon">arrow_upward</i></th>
-                        <th class="text-center" onclick="sortTable(1, 'anchorTable')">Model Name <i
+                        <th class="text-center" onclick="sortTable(1, 'anchorTable')">Model<i
                                     class="material-icons sort-icon">arrow_upward</i></th>
-                        <th class="text-center" onclick="sortTable(2, 'anchorTable')">Audio Name <i
+                        <th class="text-center" onclick="sortTable(2, 'anchorTable')">Hot Spot<i
                                     class="material-icons sort-icon">arrow_upward</i></th>
-                        <th class="text-center" onclick="sortTable(3, 'anchorTable')">Location (Latitude, Longitude,
-                            Altitude) <i class="material-icons sort-icon">arrow_upward</i></th>
+                        <th class="text-center" onclick="sortTable(3, 'anchorTable')">Audio<i
+                                    class="material-icons sort-icon">arrow_upward</i></th>
+                        <th class="text-center" onclick="sortTable(4, 'anchorTable')">Latitude, Longitude,
+                            Altitude<i class="material-icons sort-icon">arrow_upward</i></th>
                         <th class="text-center">Actions</th>
                     </tr>
                     </thead>
@@ -148,6 +147,16 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
                                         <option value="">Select Model</option>
                                         <?php
                                         $modelAnchorController->populatedModalModelSelect();
+                                        ?>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="addHotSpot" class="form-label">Select Hot Spot for this
+                                        anchor</label>
+                                    <select class="form-select" id="addHotSpot" required name="addHotSpot">
+                                        <option value="">Select Hot Spot</option>
+                                        <?php
+                                        $modelAnchorController->populatedModalHotSpotSelect();
                                         ?>
                                     </select>
                                 </div>
@@ -222,7 +231,7 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
         var zoom = isZoom;
         var flyLat = parseFloat(flyLat);
         var flyLng = parseFloat(flyLng);
-        const {Map3DElement, Marker3DElement} = await google.maps.importLibrary("maps3d");
+        const {Map3DElement, MapMode, Marker3DElement, Model3DElement} = await google.maps.importLibrary("maps3d");
         const {PinElement} = await google.maps.importLibrary("marker");
 
 
@@ -234,20 +243,19 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
 
 
         map3d = new Map3DElement({
-            center: {lat: 22.308942172939737, lng: 114.17449857421508, altitude: 0},
+            center: {lat: 22.3, lng: 114.17, altitude: 0},
             tilt: 50.5,
             range: 29000,
-            defaultLabelsDisabled: true,
+            mode: MapMode.HYBRID,
         });
 
-        // Make map3d globally accessible
         window.map3d = map3d;
 
         <?php
         foreach ($modelAnchorController->displayAnchorOnMap() as $row) {
             echo "const marker_{$row['ModelAnchorID']} = new Marker3DElement({
                         position: { lat: {$row['Latitude']}, lng: {$row['Longitude']},},
-                        label: '{$row['ModelAnchorID']}',
+                        label: '{$row['ModelName']}',
                         title: '{$row['ModelAnchorID']}',
                         collisionBehavior: google.maps.CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY
                       });
@@ -264,6 +272,23 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
                 durationMillis: 3000,
             });
         }
+
+        <?php
+        $i = 0;
+        foreach ($modelAnchorController->displayModelOnMap() as $row) {
+            echo "const model_{$row['ModelID']}_{$i} = new Model3DElement({
+                src: '../uploads/Model/Model/{$row['ModelFileName']}',
+                position: {lat: {$row['Latitude']}, lng: {$row['Longitude']}, altitude: {$row['Altitude']},
+                },
+                altitudeMode: 'ABSOLUTE',
+                orientation: {tilt: {$row['Tilt']}, roll: {$row['Roll']},
+                },
+                scale: {$row['Scale']},
+            });
+            map3d.append(model_{$row['ModelID']}_{$i});";
+            $i++;
+        }
+        ?>
 
         map.addEventListener('gmp-click', (event) => {
             const coordDisplay = document.getElementById('coordinateDisplay');

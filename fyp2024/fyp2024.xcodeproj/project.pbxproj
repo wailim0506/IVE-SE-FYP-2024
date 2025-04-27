@@ -6,6 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		533891422D9AE972003A7526 /* ARCoreAugmentedFaces in Frameworks */ = {isa = PBXBuildFile; productRef = 533891412D9AE972003A7526 /* ARCoreAugmentedFaces */; };
+		533BF9DA2D9AEE2200C2ED90 /* MySQLKit in Frameworks */ = {isa = PBXBuildFile; productRef = 533BF9D92D9AEE2200C2ED90 /* MySQLKit */; };
+		53988E0D2D9AC9B400848D6C /* ARCoreCloudAnchors in Frameworks */ = {isa = PBXBuildFile; productRef = 53988E0C2D9AC9B400848D6C /* ARCoreCloudAnchors */; };
+		53988E0F2D9AC9B400848D6C /* ARCoreGARSession in Frameworks */ = {isa = PBXBuildFile; productRef = 53988E0E2D9AC9B400848D6C /* ARCoreGARSession */; };
+		53988E112D9AC9B400848D6C /* ARCoreGeospatial in Frameworks */ = {isa = PBXBuildFile; productRef = 53988E102D9AC9B400848D6C /* ARCoreGeospatial */; };
+		53988E132D9AC9B400848D6C /* ARCoreSemantics in Frameworks */ = {isa = PBXBuildFile; productRef = 53988E122D9AC9B400848D6C /* ARCoreSemantics */; };
+		53CA93842D5A7F3400280978 /* GooglePlaces in Frameworks */ = {isa = PBXBuildFile; productRef = 53CA93832D5A7F3400280978 /* GooglePlaces */; };
+		53CA93862D5A7F3400280978 /* GooglePlacesSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 53CA93852D5A7F3400280978 /* GooglePlacesSwift */; };
+		53CA93892D5A7F5200280978 /* GoogleMaps in Frameworks */ = {isa = PBXBuildFile; productRef = 53CA93882D5A7F5200280978 /* GoogleMaps */; };
+		53CA938C2D5A7F6B00280978 /* GoogleNavigation in Frameworks */ = {isa = PBXBuildFile; productRef = 53CA938B2D5A7F6B00280978 /* GoogleNavigation */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		537D9A402D0F2A4E00DADE0E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -23,15 +36,47 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		53988E0A2D9AC95600848D6C /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		537D9A2F2D0F2A4D00DADE0E /* fyp2024.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fyp2024.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		537D9A3F2D0F2A4E00DADE0E /* fyp2024Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = fyp2024Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		537D9A492D0F2A4E00DADE0E /* fyp2024UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = fyp2024UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		576D434B7A5D1B79FAC64F80 /* Pods-fyp2024Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fyp2024Tests.debug.xcconfig"; path = "Target Support Files/Pods-fyp2024Tests/Pods-fyp2024Tests.debug.xcconfig"; sourceTree = "<group>"; };
+		9B10FA43435F58A15CF0BE94 /* Pods-fyp2024.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fyp2024.debug.xcconfig"; path = "Target Support Files/Pods-fyp2024/Pods-fyp2024.debug.xcconfig"; sourceTree = "<group>"; };
+		B521099FE9357002613DCDDE /* Pods-fyp2024.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fyp2024.release.xcconfig"; path = "Target Support Files/Pods-fyp2024/Pods-fyp2024.release.xcconfig"; sourceTree = "<group>"; };
+		C00B0A6B1B76B3BD42FE9191 /* Pods-fyp2024Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fyp2024Tests.release.xcconfig"; path = "Target Support Files/Pods-fyp2024Tests/Pods-fyp2024Tests.release.xcconfig"; sourceTree = "<group>"; };
+		D38846B5A15C32F68A1A8FD4 /* Pods-fyp2024-fyp2024UITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fyp2024-fyp2024UITests.debug.xcconfig"; path = "Target Support Files/Pods-fyp2024-fyp2024UITests/Pods-fyp2024-fyp2024UITests.debug.xcconfig"; sourceTree = "<group>"; };
+		E3BE7F9B0BC70E3D12A94F7F /* Pods-fyp2024-fyp2024UITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-fyp2024-fyp2024UITests.release.xcconfig"; path = "Target Support Files/Pods-fyp2024-fyp2024UITests/Pods-fyp2024-fyp2024UITests.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		53E2AEBF2D5A5DFD00BB63E0 /* Exceptions for "fyp2024" folder in "fyp2024" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 537D9A2E2D0F2A4D00DADE0E /* fyp2024 */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		537D9A312D0F2A4D00DADE0E /* fyp2024 */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				53E2AEBF2D5A5DFD00BB63E0 /* Exceptions for "fyp2024" folder in "fyp2024" target */,
+			);
 			path = fyp2024;
 			sourceTree = "<group>";
 		};
@@ -52,6 +97,16 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				53CA938C2D5A7F6B00280978 /* GoogleNavigation in Frameworks */,
+				533891422D9AE972003A7526 /* ARCoreAugmentedFaces in Frameworks */,
+				53988E0F2D9AC9B400848D6C /* ARCoreGARSession in Frameworks */,
+				533BF9DA2D9AEE2200C2ED90 /* MySQLKit in Frameworks */,
+				53CA93892D5A7F5200280978 /* GoogleMaps in Frameworks */,
+				53988E132D9AC9B400848D6C /* ARCoreSemantics in Frameworks */,
+				53CA93842D5A7F3400280978 /* GooglePlaces in Frameworks */,
+				53988E0D2D9AC9B400848D6C /* ARCoreCloudAnchors in Frameworks */,
+				53CA93862D5A7F3400280978 /* GooglePlacesSwift in Frameworks */,
+				53988E112D9AC9B400848D6C /* ARCoreGeospatial in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -72,6 +127,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		01B6C5E669DE3948D480E448 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				9B10FA43435F58A15CF0BE94 /* Pods-fyp2024.debug.xcconfig */,
+				B521099FE9357002613DCDDE /* Pods-fyp2024.release.xcconfig */,
+				D38846B5A15C32F68A1A8FD4 /* Pods-fyp2024-fyp2024UITests.debug.xcconfig */,
+				E3BE7F9B0BC70E3D12A94F7F /* Pods-fyp2024-fyp2024UITests.release.xcconfig */,
+				576D434B7A5D1B79FAC64F80 /* Pods-fyp2024Tests.debug.xcconfig */,
+				C00B0A6B1B76B3BD42FE9191 /* Pods-fyp2024Tests.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
 		537D9A262D0F2A4D00DADE0E = {
 			isa = PBXGroup;
 			children = (
@@ -79,6 +147,8 @@
 				537D9A422D0F2A4E00DADE0E /* fyp2024Tests */,
 				537D9A4C2D0F2A4E00DADE0E /* fyp2024UITests */,
 				537D9A302D0F2A4D00DADE0E /* Products */,
+				01B6C5E669DE3948D480E448 /* Pods */,
+				C4B3457FA2E6586D906FABE2 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -92,6 +162,13 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		C4B3457FA2E6586D906FABE2 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -99,9 +176,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 537D9A532D0F2A4E00DADE0E /* Build configuration list for PBXNativeTarget "fyp2024" */;
 			buildPhases = (
+				9B2F8B95D454FBCC435ABB91 /* [CP] Check Pods Manifest.lock */,
 				537D9A2B2D0F2A4D00DADE0E /* Sources */,
 				537D9A2C2D0F2A4D00DADE0E /* Frameworks */,
 				537D9A2D2D0F2A4D00DADE0E /* Resources */,
+				53988E0A2D9AC95600848D6C /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -112,6 +191,16 @@
 			);
 			name = fyp2024;
 			packageProductDependencies = (
+				53CA93832D5A7F3400280978 /* GooglePlaces */,
+				53CA93852D5A7F3400280978 /* GooglePlacesSwift */,
+				53CA93882D5A7F5200280978 /* GoogleMaps */,
+				53CA938B2D5A7F6B00280978 /* GoogleNavigation */,
+				53988E0C2D9AC9B400848D6C /* ARCoreCloudAnchors */,
+				53988E0E2D9AC9B400848D6C /* ARCoreGARSession */,
+				53988E102D9AC9B400848D6C /* ARCoreGeospatial */,
+				53988E122D9AC9B400848D6C /* ARCoreSemantics */,
+				533891412D9AE972003A7526 /* ARCoreAugmentedFaces */,
+				533BF9D92D9AEE2200C2ED90 /* MySQLKit */,
 			);
 			productName = fyp2024;
 			productReference = 537D9A2F2D0F2A4D00DADE0E /* fyp2024.app */;
@@ -121,6 +210,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 537D9A562D0F2A4E00DADE0E /* Build configuration list for PBXNativeTarget "fyp2024Tests" */;
 			buildPhases = (
+				CB7C70FD934EF13CEEF00B3B /* [CP] Check Pods Manifest.lock */,
 				537D9A3B2D0F2A4E00DADE0E /* Sources */,
 				537D9A3C2D0F2A4E00DADE0E /* Frameworks */,
 				537D9A3D2D0F2A4E00DADE0E /* Resources */,
@@ -134,8 +224,6 @@
 				537D9A422D0F2A4E00DADE0E /* fyp2024Tests */,
 			);
 			name = fyp2024Tests;
-			packageProductDependencies = (
-			);
 			productName = fyp2024Tests;
 			productReference = 537D9A3F2D0F2A4E00DADE0E /* fyp2024Tests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -144,6 +232,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 537D9A592D0F2A4E00DADE0E /* Build configuration list for PBXNativeTarget "fyp2024UITests" */;
 			buildPhases = (
+				618EC282D69DAFD6C881FCFE /* [CP] Check Pods Manifest.lock */,
 				537D9A452D0F2A4E00DADE0E /* Sources */,
 				537D9A462D0F2A4E00DADE0E /* Frameworks */,
 				537D9A472D0F2A4E00DADE0E /* Resources */,
@@ -157,8 +246,6 @@
 				537D9A4C2D0F2A4E00DADE0E /* fyp2024UITests */,
 			);
 			name = fyp2024UITests;
-			packageProductDependencies = (
-			);
 			productName = fyp2024UITests;
 			productReference = 537D9A492D0F2A4E00DADE0E /* fyp2024UITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
@@ -195,6 +282,13 @@
 			);
 			mainGroup = 537D9A262D0F2A4D00DADE0E;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				53CA93822D5A7F3400280978 /* XCRemoteSwiftPackageReference "ios-places-sdk" */,
+				53CA93872D5A7F5200280978 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */,
+				53CA938A2D5A7F6B00280978 /* XCRemoteSwiftPackageReference "ios-navigation-sdk" */,
+				53988E0B2D9AC9B400848D6C /* XCRemoteSwiftPackageReference "arcore-ios-sdk" */,
+				533893F52D9AEDEF003A7526 /* XCRemoteSwiftPackageReference "mysql-kit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 537D9A302D0F2A4D00DADE0E /* Products */;
 			projectDirPath = "";
@@ -230,6 +324,75 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		618EC282D69DAFD6C881FCFE /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-fyp2024-fyp2024UITests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		9B2F8B95D454FBCC435ABB91 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-fyp2024-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		CB7C70FD934EF13CEEF00B3B /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-fyp2024Tests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		537D9A2B2D0F2A4D00DADE0E /* Sources */ = {
@@ -390,25 +553,33 @@
 		};
 		537D9A542D0F2A4E00DADE0E /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9B10FA43435F58A15CF0BE94 /* Pods-fyp2024.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"fyp2024/Preview Content\"";
+				DEVELOPMENT_TEAM = N546YB58C9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = fyp2024/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "";
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "This App requires Camera for AR interaction";
+				INFOPLIST_KEY_NSLocationUsageDescription = "This App store the screen shot to your photo app";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = fyp2024.fyp2024;
+				PRODUCT_BUNDLE_IDENTIFIER = github.hwh;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -418,25 +589,33 @@
 		};
 		537D9A552D0F2A4E00DADE0E /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B521099FE9357002613DCDDE /* Pods-fyp2024.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"fyp2024/Preview Content\"";
+				DEVELOPMENT_TEAM = N546YB58C9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = fyp2024/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "";
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "This App requires Camera for AR interaction";
+				INFOPLIST_KEY_NSLocationUsageDescription = "This App store the screen shot to your photo app";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = fyp2024.fyp2024;
+				PRODUCT_BUNDLE_IDENTIFIER = github.hwh;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -446,6 +625,7 @@
 		};
 		537D9A572D0F2A4E00DADE0E /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 576D434B7A5D1B79FAC64F80 /* Pods-fyp2024Tests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -464,6 +644,7 @@
 		};
 		537D9A582D0F2A4E00DADE0E /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = C00B0A6B1B76B3BD42FE9191 /* Pods-fyp2024Tests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -482,6 +663,7 @@
 		};
 		537D9A5A2D0F2A4E00DADE0E /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = D38846B5A15C32F68A1A8FD4 /* Pods-fyp2024-fyp2024UITests.debug.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -498,6 +680,7 @@
 		};
 		537D9A5B2D0F2A4E00DADE0E /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = E3BE7F9B0BC70E3D12A94F7F /* Pods-fyp2024-fyp2024UITests.release.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -552,6 +735,102 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		533893F52D9AEDEF003A7526 /* XCRemoteSwiftPackageReference "mysql-kit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/vapor/mysql-kit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.9.0;
+			};
+		};
+		53988E0B2D9AC9B400848D6C /* XCRemoteSwiftPackageReference "arcore-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google-ar/arcore-ios-sdk";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 1.48.0;
+			};
+		};
+		53CA93822D5A7F3400280978 /* XCRemoteSwiftPackageReference "ios-places-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-places-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.3.0;
+			};
+		};
+		53CA93872D5A7F5200280978 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-maps-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.3.0;
+			};
+		};
+		53CA938A2D5A7F6B00280978 /* XCRemoteSwiftPackageReference "ios-navigation-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-navigation-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		533891412D9AE972003A7526 /* ARCoreAugmentedFaces */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53988E0B2D9AC9B400848D6C /* XCRemoteSwiftPackageReference "arcore-ios-sdk" */;
+			productName = ARCoreAugmentedFaces;
+		};
+		533BF9D92D9AEE2200C2ED90 /* MySQLKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 533893F52D9AEDEF003A7526 /* XCRemoteSwiftPackageReference "mysql-kit" */;
+			productName = MySQLKit;
+		};
+		53988E0C2D9AC9B400848D6C /* ARCoreCloudAnchors */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53988E0B2D9AC9B400848D6C /* XCRemoteSwiftPackageReference "arcore-ios-sdk" */;
+			productName = ARCoreCloudAnchors;
+		};
+		53988E0E2D9AC9B400848D6C /* ARCoreGARSession */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53988E0B2D9AC9B400848D6C /* XCRemoteSwiftPackageReference "arcore-ios-sdk" */;
+			productName = ARCoreGARSession;
+		};
+		53988E102D9AC9B400848D6C /* ARCoreGeospatial */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53988E0B2D9AC9B400848D6C /* XCRemoteSwiftPackageReference "arcore-ios-sdk" */;
+			productName = ARCoreGeospatial;
+		};
+		53988E122D9AC9B400848D6C /* ARCoreSemantics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53988E0B2D9AC9B400848D6C /* XCRemoteSwiftPackageReference "arcore-ios-sdk" */;
+			productName = ARCoreSemantics;
+		};
+		53CA93832D5A7F3400280978 /* GooglePlaces */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53CA93822D5A7F3400280978 /* XCRemoteSwiftPackageReference "ios-places-sdk" */;
+			productName = GooglePlaces;
+		};
+		53CA93852D5A7F3400280978 /* GooglePlacesSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53CA93822D5A7F3400280978 /* XCRemoteSwiftPackageReference "ios-places-sdk" */;
+			productName = GooglePlacesSwift;
+		};
+		53CA93882D5A7F5200280978 /* GoogleMaps */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53CA93872D5A7F5200280978 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */;
+			productName = GoogleMaps;
+		};
+		53CA938B2D5A7F6B00280978 /* GoogleNavigation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53CA938A2D5A7F6B00280978 /* XCRemoteSwiftPackageReference "ios-navigation-sdk" */;
+			productName = GoogleNavigation;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 537D9A272D0F2A4D00DADE0E /* Project object */;
 }
