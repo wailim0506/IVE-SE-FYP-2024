@@ -1,7 +1,11 @@
 <?php
+global $conn;
 include './php/databaseConnection.php';
 include './php/aes_gcm_utils.php';
-
+include './php/controllers/indexController.php';
+$indexController = new controllers\indexController($conn);
+?>
+<?php
 // Add logout handling
 if (isset($_GET['action']) && $_GET['action'] == 'logout') {
     session_start();
@@ -18,22 +22,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'logout') {
 if (isset($_POST['username_email']) && isset($_POST['password'])) {
     $uname = $_POST['username_email'];
     $pw = $_POST['password'];
-
-    $sql = "SELECT Password FROM admin WHERE UserName = '$uname'";
-    
-    $result = mysqli_query($conn, $sql);
-    if (mysqli_num_rows($result) > 0) {
-        $row = mysqli_fetch_assoc($result);
-        $encrypted_pw = $row['Password'];
-        $decrypted_pw = decryptData($uname, $encrypted_pw);
-        if ($decrypted_pw === $pw) {
-            header("Location: ./php/home.php");
-        } else {
-            header("Location: index.php?alert=error&type=pw");
-        }
-    } else {
-        header("Location: index.php?alert=error&type=user");
-    }
+    $indexController->verifyLoginPassword($uname, $pw);
 }
 
 if (isset($_GET['alert']) && isset($_GET['type'])) {

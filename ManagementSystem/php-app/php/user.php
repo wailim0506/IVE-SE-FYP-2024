@@ -1,5 +1,9 @@
 <?php
-    include 'databaseConnection.php';
+global $conn;
+include 'databaseConnection.php';
+include 'controllers/userController.php';
+
+$userController = new controllers\userController($conn);
 ?>
 
 <?php 
@@ -8,44 +12,17 @@
         $editUserName = $_POST['editUserName'];
         $editUserEmail = $_POST['editUserEmail'];
         $editJoinDate = $_POST['editJoinDate'];
-
-        $sql = "UPDATE user SET UserName='$editUserName', Email='$editUserEmail', JoinDate='$editJoinDate' WHERE UserID='$editUserID'";
-        if (mysqli_query($conn, $sql)) {
-            echo "<script>console.log('user updated successfully')</script>";
-            echo "<script>location.href='user.php?alert=editSuccess&id={$editUserID}'</script>";
-        }else{
-            echo "<script>console.log('Error updating user: ".mysqli_error($conn)."')</script>";
-        }
+        $userController->editUser($editUserName, $editUserEmail, $editJoinDate, $editUserID);
     }elseif (isset($_GET['del'])) {
         $delUserID = $_GET['del'];
-        $sql = "UPDATE user SET status='deleted' WHERE UserID='$delUserID'";
-        if (mysqli_query($conn, $sql)) {
-            echo "<script>console.log('user deleted successfully')</script>";
-            echo "<script>location.href='user.php?alert=delSuccess&id={$delUserID}'</script>";
-        }else{
-            echo "<script>console.log('Error deleting user: ".mysqli_error($conn)."')</script>";
-        }
+        $userController->delUser($delUserID);
     }elseif (isset($_POST['addUserName'])) {
-        $sql = "SELECT COUNT(UserID) AS total FROM user";
-        $result = mysqli_query($conn, $sql);
-        $row = mysqli_fetch_assoc($result);
-        $newUserID = $row['total'] + 1;
-
-        $newUserID = "U".str_pad($newUserID, 5, "0", STR_PAD_LEFT);
-
+        $newUserID = $userController->getNewUserID();
         $addUserName = $_POST['addUserName'];
         $addUserEmail = $_POST['addUserEmail'];
         $addUserPassword = $_POST['addUserPassword'];
         $addJoinDate = $_POST['addJoinDate'];
-
-        $sql = "INSERT INTO user (UserID, UserName, Email, Password, JoinDate, Status) VALUES ('$newUserID', '$addUserName', '$addUserEmail', '$addUserPassword', '$addJoinDate', 'active')";
-        if (mysqli_query($conn, $sql)) {
-            echo "<script>console.log('user added successfully')</script>";
-            echo "<script>location.href='user.php?alert=addSuccess&id={$newUserID}'</script>";
-        }else{
-            echo "<script>console.log('Error adding user: ".mysqli_error($conn)."')</script>";
-
-        }  
+        $userController->addUser($newUserID, $addUserName, $addUserEmail, $addUserPassword, $addJoinDate, 'active');
     }else if (isset($_GET['alert'])){
         $alert = $_GET['alert'];
         $id = $_GET['id'];
@@ -97,7 +74,7 @@
                 <div class="col-md-12">
                     <div class="card">
                         <div class="card-header d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0">User Management</h5>
+                            <h5 class="mb-0 ms-1">User Management</h5>
                             <div class="d-flex align-items-center gap-2">
                                 <select class="form-select form-select-sm" id="userStatusFilter" style="width: 96px;">
                                     <?php 
@@ -150,32 +127,11 @@
                                     </thead>
                                     <tbody id="userList">
                                     <?php 
-                                        $sql = "SELECT * FROM user";
-                                        if (isset($_GET['status'])){
+                                        if (isset($_GET['status'])) {
                                             $status = $_GET['status'];
-                                            if ($status != 'all') {
-                                               $sql = $sql." WHERE Status='$status'";
-                                            }
-                                        }
-                                        $result = mysqli_query($conn, $sql);
-                                        if (mysqli_num_rows($result) > 0) {
-                                            while($row = mysqli_fetch_assoc($result)) {
-                                                echo "<tr>";
-                                                echo "<td class='id align-middle text-center'>".$row['UserID']."</td>";
-                                                echo "<td class='align-middle text-center name'>".$row['UserName']."</td>";
-                                                echo "<td class='align-middle text-center email'>".$row['Email']."</td>";
-                                                echo "<td class='align-middle text-center date'>".$row['JoinDate']."</td>";
-                                                echo "<td class='align-middle text-center status'>".ucfirst($row['Status'])."</td>";
-                                                echo "<td class='align-middle text-center'>";
-                                                echo "<div class='action-buttons'>";
-                                                echo "<button class='btn btn-warning btn-sm editBtn' data-bs-toggle='modal' data-bs-target='#EditUserModal'>Edit<i class='material-icons'>edit</i></button>";
-                                                echo "<button class='btn btn-danger btn-sm delBtn'>Delete<i class='material-icons'>delete</i></button>";
-                                                echo "</div>";
-                                                echo "</td>";
-                                                echo "</tr>";
-                                            }
-                                        }else {
-                                            echo "<script>console.log('0 results')</script>";
+                                            $userController->getUser($status);
+                                        }else{
+                                            $userController->getUser('all');
                                         }
                                     ?>
                                     </tbody>
@@ -241,7 +197,7 @@
                         <div class="mb-3">
                             <label for="editUserID" class="form-label">User ID</label>
                             <input type="text" class="form-control" id="editUserID" readonly
-                                   data-bs-toggle="tooltip" title="Read Only" name="editUserID">
+                                style='background-color:#f0f0f0' data-bs-toggle="tooltip" title="Read Only" name="editUserID">
                         </div>
                         <div class="mb-3">
                             <label for="editUserName" class="form-label">User Name</label>

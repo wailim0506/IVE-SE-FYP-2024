@@ -1,0 +1,119 @@
+<?php
+
+namespace models;
+
+class modelAnchorModel
+{
+    private $conn;
+
+    public function __construct($conn)
+    {
+        $this->conn = $conn;
+    }
+
+    public function delModelAnchor($id)
+    {
+        $sql = "UPDATE model_anchor SET Status = 'deleted' WHERE ModelAnchorID = ?";
+        $stmt = mysqli_prepare($this->conn, $sql);
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, 's', $id);
+            if (mysqli_stmt_execute($stmt)) {
+                mysqli_stmt_close($stmt);
+                return true;
+            } else {
+                mysqli_stmt_close($stmt);
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+
+    public function getAllModelAnchor()
+    {
+        $sql = "SELECT * FROM model_anchor WHERE Status = 'active'";
+        $result = mysqli_query($this->conn, $sql);
+        $models = [];
+        if (mysqli_num_rows($result) > 0) {
+            while ($row = mysqli_fetch_assoc($result)) {
+                $models[] = $row;
+            }
+        }
+        echo "<script>console.log('".json_encode($models)."');</script>";
+        return $models;
+    }
+
+    public function addModelAnchor($newRecordID, $modelID, $latitude, $longitude, $altitude, $audioID){
+        $sql = "INSERT INTO model_anchor (ModelAnchorID, ModelID, Latitude, Longitude, Altitude, AudioID) VALUES (?,?,?,?,?,?)";
+        $stmt = mysqli_prepare($this->conn, $sql);
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, 'ssssss', $newRecordID, $modelID, $latitude, $longitude, $altitude, $audioID);
+            if (mysqli_stmt_execute($stmt)) {
+                mysqli_stmt_close($stmt);
+                return true;
+            } else {
+                mysqli_stmt_close($stmt);
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+
+    public function countModelAnchor()
+    {
+        $sql = "SELECT COUNT(ModelAnchorID) AS total FROM model_anchor";
+        $result = mysqli_query($this->conn, $sql);
+        $row = mysqli_fetch_assoc($result);
+        return $row['total'];
+    }
+
+    public function displayAnchorOnMap()
+    {
+        $sql = "SELECT ma.*, m.ModelName 
+                       FROM model_anchor ma 
+                       JOIN model m ON ma.ModelID = m.ModelID 
+                       WHERE ma.Status = 'active'";
+        $result = mysqli_query($this->conn, $sql);
+        $models = [];
+        if (mysqli_num_rows($result) > 0) {
+            while ($row = mysqli_fetch_assoc($result)) {
+                $models[] = $row;
+            }
+        }
+        return $models;
+    }
+
+    public function getAnchorByID($id)
+    {
+        $sql = "SELECT * FROM model_anchor WHERE ModelAnchorID = ?";
+        $stmt = mysqli_prepare($this->conn, $sql);
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, 's', $id);
+            mysqli_stmt_execute($stmt);
+            $result = mysqli_stmt_get_result($stmt);
+            $row = mysqli_fetch_assoc($result);
+            return $row;
+        } else {
+            return false;
+        }
+    }
+
+    public function editModelAnchor($id,$modelID,$latitude,$longitude,$altitude,$audioID)
+    {
+        $sql = "UPDATE model_anchor SET ModelID = ?, Latitude = ?, Longitude = ?, Altitude = ?, AudioID = ? WHERE ModelAnchorID = ?";
+        $stmt = mysqli_prepare($this->conn, $sql);
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, 'ssssss', $modelID, $latitude, $longitude, $altitude, $audioID, $id);
+            if (mysqli_stmt_execute($stmt)) {
+                mysqli_stmt_close($stmt);
+                return true;
+            } else {
+                mysqli_stmt_close($stmt);
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+}
