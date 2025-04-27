@@ -10,9 +10,15 @@ struct viewActivityRecord: View {
     var image: String
     var date: String
     var time: String
+    var latitude: String
+    var longitude: String
     var place: String
+    var filename: String
+    let onDelete: () -> Void
     
     @State private var isExpanded = false
+    @State private var isShowingPhoto = false
+    @State private var isShowingMap = false
     
     var rectangleBg: some View {
         RoundedRectangle(cornerRadius: 35)
@@ -27,7 +33,8 @@ struct viewActivityRecord: View {
                 .overlay {
                     VStack {
                         HStack(alignment: .top) {
-                            Image(image)
+                            //Read img from img path
+                            Image(uiImage: UIImage(contentsOfFile: image) ?? UIImage())
                                 .resizable()
                                 .frame(width: 85, height: 85)
                                 .clipShape(Circle())
@@ -54,55 +61,96 @@ struct viewActivityRecord: View {
                         if isExpanded {
                             HStack {
                                 Button(action: {
-                                    // Action for first button
+                                            // Toggle the state to show the full-screen cover
+                                            isShowingPhoto = true
+                                        }) {
+                                            RoundedRectangle(cornerRadius: 20)
+                                                .foregroundStyle(Color.colorDarkLofiPink) // Ensure this color is defined in your project
+                                                .opacity(0.4)
+                                                .frame(width: 120, height: 100)
+                                                .overlay(
+                                                    VStack {
+                                                        Image(systemName: "video.circle")
+                                                            .foregroundStyle(Color.white)
+                                                            .font(Font.system(size: 50))
+                                                        Text("Replay")
+                                                            .font(.body)
+                                                            .foregroundColor(.secondary)
+                                                            .padding(.top, 6.0)
+                                                    }
+                                                    .padding(5)
+                                                )
+                                        }
+                                        .fullScreenCover(isPresented: $isShowingPhoto) {
+                                            ViewPhoto(
+                                                placeName: place,
+                                                latitude: latitude,
+                                                longitude: longitude,
+                                                imgPath: filename,
+                                                date: date,
+                                                time: time
+                                            )
+                                        }
+                                
+                                Button(action: {
+                                    isShowingMap = true
                                 }) {
-                                    RoundedRectangle(cornerRadius: 35)
+                                    RoundedRectangle(cornerRadius: 20)
                                         .foregroundStyle(Color.colorDarkLofiPink)
                                         .opacity(0.4)
-                                        .frame(width: 150, height: 100)
+                                        .frame(width: 120, height: 100)
                                         .overlay(
-                                            VStack{
-                                                VStack(alignment: .center, spacing: 1) {
-                                                    Image(systemName: "video.circle")
-                                                        .foregroundStyle(Color.white)
-                                                        .font(Font.system(size: 50))
-                                                        .frame(alignment: .center)
-                                                        
-                                                    
-                                                    Text("Replay")
-                                                        .font(.body)
-                                                        .foregroundColor(.secondary)
-                                                        .multilineTextAlignment(.center)
-                                                        .padding(.top, 6.0)
-                                                }
-                                                    .padding(5)
+                                            VStack {
+                                                Image(systemName: "location.circle.fill")
+                                                    .foregroundStyle(Color.white)
+                                                    .font(Font.system(size: 50))
+                                                Text("Find Location")
+                                                    .font(.body)
+                                                    .foregroundColor(.secondary)
+                                                    .multilineTextAlignment(.center)
+                                                    .padding(.top, 6.0)
                                             }
+                                                .padding(5)
                                         )
+                                }
+                                .fullScreenCover(isPresented: $isShowingMap) {
+                                    ViewLocation(
+                                        latitude: Double(latitude) ?? 0.0,
+                                        longitude: Double(longitude) ?? 0.0,
+                                        placeName: place
+                                    )
                                 }
                                 
                                 Button(action: {
-                                    // Action for second button
+                                    if(deleteFolder(folderName: filename)){
+                                        print("Delete folder success")
+                                        //Update list
+                                        onDelete()
+                                    }else {
+                                        print("Delete folder fail")
+                                    }
                                 }) {
-                                    RoundedRectangle(cornerRadius: 35)
-                                        .foregroundStyle(Color.colorDarkLofiPink)
+                                    RoundedRectangle(cornerRadius: 20)
+                                        .foregroundStyle(Color.red)
                                         .opacity(0.4)
-                                        .frame(width: 150, height: 100)
+                                        .frame(width: 80, height: 100)
                                         .overlay(
                                             VStack{
                                                 VStack(alignment: .center, spacing: 1) {
-                                                    Image(systemName: "location.circle.fill")
+                                                    Image(systemName: "trash.circle")
                                                         .foregroundStyle(Color.white)
-                                                        .font(Font.system(size: 50))
+                                                        .font(Font.system(size: 45))
                                                         .frame(alignment: .center)
+                                                        .padding(.top, 5.0)
                                                         
                                                     
-                                                    Text("Find Location")
+                                                    Text("Delete")
                                                         .font(.body)
                                                         .foregroundColor(.secondary)
                                                         .multilineTextAlignment(.center)
-                                                        .padding(.top, 6.0)
+                                                        .padding(.top, 8.0)
                                                 }
-                                                    .padding(5)
+                                                    .padding(7)
                                             }
                                         )
                                 }
@@ -118,8 +166,33 @@ struct viewActivityRecord: View {
                 }
         }
     }
+    
+    //Delete folder
+    func deleteFolder(folderName: String) -> Bool {
+        var deleted = false
+        guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+            return deleted
+        }
+        
+        let recordsFolderURL = documentsDirectory.appendingPathComponent("records")
+        let fileURL = recordsFolderURL.appendingPathComponent(folderName)
+        
+        do {
+            if FileManager.default.fileExists(atPath: fileURL.path) {
+                try FileManager.default.removeItem(at: fileURL)
+                deleted = true
+            }
+        } catch {
+            print("Error deleting file: \(error.localizedDescription)")
+            deleted = false
+        }
+        
+        return deleted
+    }
 }
 
-#Preview {
-    viewActivityRecord(image: "imageTempleStreet", date: "11/12/22", time: "12:15", place: "Temple Street")
-}
+
+
+//#Preview {
+//    viewActivityRecord(image: "imageTempleStreet", date: "11/12/22", time: "12:15", place: "Temple Street", filename: "null", onDelete: () -> Void)
+//}

@@ -10,7 +10,10 @@ import UIKit
 import GoogleMaps
 
 struct ContentView: View {
-        @EnvironmentObject var userModel: UserModel
+    @EnvironmentObject var userModel: UserModel
+    @EnvironmentObject var locManager: controllerLocation
+
+
     //get the device width
     // width * 0.8
     var body: some View {
@@ -45,6 +48,7 @@ struct ContentView: View {
 
         }
         .environmentObject(userModel) // Ensure the environment object is available to all child views
+        .environmentObject(locManager)
         .accentColor(.colorLofiPink)
         
     }

@@ -9,7 +9,7 @@ import SwiftUI
 import Foundation
 
 struct viewHotSpot: View {
-    
+    @EnvironmentObject var locManager: controllerLocation
     @State private var data: [HotSpot] = []
     @State private var error: Error?
     
@@ -33,7 +33,8 @@ struct viewHotSpot: View {
                     HStack {
                         ForEach(data) { item in
                             NavigationLink {
-                                viewIntroNObjPage(name: item.name, image: item.coverImage, description: item.description)
+                                viewIntroNObjPage(name: item.name, image: item.coverImage, description: item.description, hotSpotID: item.id)
+                                    .environmentObject(locManager)
                             } label: {
                                 buttonLanscapeRectangle(image: item.coverImage)
                             }

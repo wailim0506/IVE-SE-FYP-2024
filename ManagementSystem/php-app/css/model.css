@@ -57,7 +57,6 @@
 }
 
 .modal-header {
-  /* background: rgba(107, 115, 255, 0.1); */
   color: #333;
   border-radius: 15px 15px 0 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
@@ -114,4 +113,11 @@
 
 .table tbody tr:hover {
   background-color: rgba(107, 115, 255, 0.05);
+}
+
+#editModelFileNames_glb,
+#editModelFileNames,
+#addModelFileNames,
+#addModelFileNames_glb {
+  font-weight: bold;
 }

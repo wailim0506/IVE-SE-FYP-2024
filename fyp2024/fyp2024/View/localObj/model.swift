@@ -15,7 +15,7 @@ struct Model: Identifiable, Codable { // 3d model info, for download 3d model li
     enum CodingKeys: String, CodingKey {
         case id = "ModelID"
         case modelName = "ModelName"
-        case modelFileName = "ModelFileName"
+        case modelFileName = "ModelFileNameForIos"
         case previewImgName = "PreviewImgName"
         case description = "description"
     }

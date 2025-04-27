@@ -31,13 +31,5 @@ services:
     depends_on:
       - db
 
-  # node-app:
-  #   build: ./node-app
-  #   container_name: node-app
-  #   ports:
-  #     - "3000:3000"
-  #   depends_on:
-  #     - db
-
 volumes:
   fyp2024:
