@@ -7,7 +7,7 @@
 
 import SwiftUI
 import Foundation
-import struct GeospatialExample.SavedARSession
+import struct fyp2024.SavedARSession
 
 // View model for managing AR sessions
 class ARSessionManager: ObservableObject {
