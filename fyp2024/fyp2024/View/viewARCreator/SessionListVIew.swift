@@ -2,7 +2,7 @@
 //  SessionListView.swift
 //  GeospatialExample
 //
-//  Created by stse2122 on 20/4/2025.
+//  Created on 20/4/2025.
 //
 
 import SwiftUI
@@ -70,7 +70,7 @@ struct SaveSessionView: View {
     var onSave: (String, String) -> Void
     
     var body: some View {
-        NavigationView {
+//        NavigationView {
             Form {
                 Section(header: Text("Session Information")) {
                     TextField("Session Name", text: $sessionName)
@@ -90,7 +90,7 @@ struct SaveSessionView: View {
                 }
                 .disabled(sessionName.isEmpty)
             )
-        }
+   //     }
     }
 }
 
@@ -101,7 +101,7 @@ struct SessionListView: View {
     @Binding var isPresented: Bool
     
     var body: some View {
-        NavigationView {
+//        NavigationView {
             List {
                 ForEach(sessionManager.sessions) { session in
                     VStack(alignment: .leading, spacing: 4) {
@@ -143,7 +143,7 @@ struct SessionListView: View {
                     }
                 }
             )
-        }
+        //}
     }
     
     private func formattedDate(_ date: Date) -> String {
