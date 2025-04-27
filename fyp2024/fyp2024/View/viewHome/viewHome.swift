@@ -10,6 +10,7 @@ import SwiftUI
 struct viewHome: View {
     @State private var isARViewPresented = false
     @State private var navigationViewPresented = false
+    @State private var viewCreatorPresented = false // Add this new state variable
     @EnvironmentObject var locManager: controllerLocation
     var body: some View {
         NavigationStack {
@@ -50,33 +51,34 @@ struct viewHome: View {
                
             
                 HStack{
-                    NavigationLink {
-                        ViewCreator()
-                    } label :{
-                        Rectangle()
-                            .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top))
-                            .opacity(0.9)
-                            .cornerRadius(20)
-                            .frame(width: 180, height: 120)
-                            .padding(.leading, 15)
-                            .overlay {
-                                    HStack(alignment: .center) {
-                                        VStack(alignment: .center, spacing: 3) {
-                                            Image(systemName: "camera.filters")
-                                                .foregroundStyle(Color.white)
-                                                .font(Font.system(size: 50))
-                                                .frame(alignment: .center)
-                                            Text("AR Creator")
-                                                .bold()
-                                                .font(.title3)
-                                                .foregroundColor(.white)
-                                        }
+                    Rectangle()
+                        .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top))
+                        .opacity(0.9)
+                        .cornerRadius(20)
+                        .frame(width: 180, height: 120)
+                        .padding(.leading, 15)
+                        .overlay {
+                                HStack(alignment: .center) {
+                                    VStack(alignment: .center, spacing: 3) {
+                                        Image(systemName: "camera.filters")
+                                            .foregroundStyle(Color.white)
+                                            .font(Font.system(size: 50))
+                                            .frame(alignment: .center)
+                                        Text("AR Creator")
+                                            .bold()
+                                            .font(.title3)
+                                            .foregroundColor(.white)
                                     }
-                                    .padding(.leading, 15)
                                 }
-                    }
+                                .padding(.leading, 15)
+                            }
+                        .onTapGesture {
+                            viewCreatorPresented = true
+                        }
+                        .fullScreenCover(isPresented: $viewCreatorPresented) {
+                            ViewCreatorWrapper() // Use the wrapper with back button
+                        }
                     
-                            
                     Spacer()
                     
                     Rectangle()
