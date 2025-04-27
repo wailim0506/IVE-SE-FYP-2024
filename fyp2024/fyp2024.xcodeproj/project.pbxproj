@@ -80,16 +80,6 @@
 			path = fyp2024;
 			sourceTree = "<group>";
 		};
-		537D9A422D0F2A4E00DADE0E /* fyp2024Tests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = fyp2024Tests;
-			sourceTree = "<group>";
-		};
-		537D9A4C2D0F2A4E00DADE0E /* fyp2024UITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = fyp2024UITests;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -144,8 +134,6 @@
 			isa = PBXGroup;
 			children = (
 				537D9A312D0F2A4D00DADE0E /* fyp2024 */,
-				537D9A422D0F2A4E00DADE0E /* fyp2024Tests */,
-				537D9A4C2D0F2A4E00DADE0E /* fyp2024UITests */,
 				537D9A302D0F2A4D00DADE0E /* Products */,
 				01B6C5E669DE3948D480E448 /* Pods */,
 				C4B3457FA2E6586D906FABE2 /* Frameworks */,
@@ -220,9 +208,6 @@
 			dependencies = (
 				537D9A412D0F2A4E00DADE0E /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				537D9A422D0F2A4E00DADE0E /* fyp2024Tests */,
-			);
 			name = fyp2024Tests;
 			productName = fyp2024Tests;
 			productReference = 537D9A3F2D0F2A4E00DADE0E /* fyp2024Tests.xctest */;
@@ -241,9 +226,6 @@
 			);
 			dependencies = (
 				537D9A4B2D0F2A4E00DADE0E /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				537D9A4C2D0F2A4E00DADE0E /* fyp2024UITests */,
 			);
 			name = fyp2024UITests;
 			productName = fyp2024UITests;
