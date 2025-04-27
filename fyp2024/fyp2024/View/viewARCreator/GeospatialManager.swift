@@ -24,7 +24,7 @@ import simd
 import SwiftUI
 
 // Import the shared model
-import struct GeospatialExample.SavedARSession
+import struct fyp2024.SavedARSession
 
 /// Model object for using the Geospatial API and placing Geospatial anchors.
 class GeospatialManager: NSObject, ObservableObject, CLLocationManagerDelegate {
