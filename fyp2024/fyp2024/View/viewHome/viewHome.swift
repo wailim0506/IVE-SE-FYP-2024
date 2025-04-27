@@ -50,30 +50,32 @@ struct viewHome: View {
                
             
                 HStack{
-                    Rectangle()
-                        .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top))
-                        .opacity(0.9)
-                        .cornerRadius(20)
-                        .frame(width: 180, height: 120)
-                        .padding(.leading, 15)
-                        .overlay {
-                                HStack(alignment: .center) {
-                                    VStack(alignment: .center, spacing: 3) {
-                                        Image(systemName: "camera.filters")
-                                            .foregroundStyle(Color.white)
-                                            .font(Font.system(size: 50))
-                                            .frame(alignment: .center)
-                                        Text("AR Creator")
-                                            .bold()
-                                            .font(.title3)
-                                            .foregroundColor(.white)
+                    NavigationLink {
+                        ViewCreator()
+                    } label :{
+                        Rectangle()
+                            .foregroundStyle(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top))
+                            .opacity(0.9)
+                            .cornerRadius(20)
+                            .frame(width: 180, height: 120)
+                            .padding(.leading, 15)
+                            .overlay {
+                                    HStack(alignment: .center) {
+                                        VStack(alignment: .center, spacing: 3) {
+                                            Image(systemName: "camera.filters")
+                                                .foregroundStyle(Color.white)
+                                                .font(Font.system(size: 50))
+                                                .frame(alignment: .center)
+                                            Text("AR Creator")
+                                                .bold()
+                                                .font(.title3)
+                                                .foregroundColor(.white)
+                                        }
                                     }
+                                    .padding(.leading, 15)
                                 }
-                                .padding(.leading, 15)
-                            }
-                            .onTapGesture {
-                                ViewCreator()
-                            }
+                    }
+                    
                             
                     Spacer()
                     
