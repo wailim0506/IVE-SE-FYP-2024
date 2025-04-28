@@ -25,3 +25,7 @@ Password: fyp2024
 ## Open Index Page
 
 1. Go to [http://localhost:8000/](http://localhost:8000/)
+```text
+Username: Admin_1
+Password: 123456
+```
