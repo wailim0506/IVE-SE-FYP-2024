@@ -242,7 +242,7 @@ struct ViewCreator: View {
                         }
                         .border(Color.gray, width: 0.5)
                     }
-                    
+                    .padding(.bottom, 30)
                     .ignoresSafeArea()
                     .background(Color.white)
                     

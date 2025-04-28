@@ -10,6 +10,7 @@ import SwiftUI
 struct viewHome: View {
     @State private var isARViewPresented = false
     @State private var navigationViewPresented = false
+    @State private var viewCreatorPresented = false // Add this new state variable
     @EnvironmentObject var locManager: controllerLocation
     var body: some View {
         NavigationStack {
@@ -71,10 +72,13 @@ struct viewHome: View {
                                 }
                                 .padding(.leading, 15)
                             }
-                            .onTapGesture {
-                                ViewCreator()
-                            }
-                            
+                        .onTapGesture {
+                            viewCreatorPresented = true
+                        }
+                        .fullScreenCover(isPresented: $viewCreatorPresented) {
+                            ViewCreatorWrapper() // Use the wrapper with back button
+                        }
+                    
                     Spacer()
                     
                     Rectangle()
