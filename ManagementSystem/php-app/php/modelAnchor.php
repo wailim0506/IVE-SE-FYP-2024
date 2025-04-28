@@ -294,6 +294,9 @@ if (isset($_POST['addArContent']) && isset($_POST['addLatitude']) && isset($_POS
             const coordDisplay = document.getElementById('coordinateDisplay');
             const coordText = document.getElementById('coordinateText');
             coordText.textContent = `Latitude: ${event.position.lat.toFixed(6)}, Longitude: ${event.position.lng.toFixed(6)}, Altitude: ${event.position.altitude.toFixed(1)}m`;
+            $('#addLatitude').val(event.position.lat.toFixed(6));
+            $('#addLongitude').val(event.position.lng.toFixed(6));
+            $('#addAltitude').val(event.position.altitude.toFixed(1));
             coordDisplay.classList.add('show');
         });
 

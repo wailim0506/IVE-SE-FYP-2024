@@ -153,7 +153,7 @@ if (isset($_GET['alert']) && isset($_GET['type'])) {
                                     <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe">
                                     <label class="form-check-label" for="rememberMe">Remember me</label>
                                 </div>
-                                <a href="#" class="forgot-password">Forgot Password?</a>
+                                <a href="#" class="forgot-password d-none">Forgot Password?</a>
                             </div>
                             <div class="d-grid mt-4">
                                 <button type="submit" class="btn btn-login text-white">LOGIN</button>
