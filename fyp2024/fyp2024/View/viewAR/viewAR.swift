@@ -41,15 +41,16 @@ struct viewAR: View {
             VStack {
                 HStack {
                     Button(action: {
-                        self.presentationMode.wrappedValue.dismiss()
+                        arViewController.terminateARSession() // Terminate AR session
+                        presentationMode.wrappedValue.dismiss()
                     }) {
                         Image(systemName: "arrow.backward.square.fill")
                             .resizable()
                             .scaledToFit()
                             .frame(width: 40, height: 40)
                             .foregroundColor(.indigo)
-                    }
-                    .padding()
+                        }
+                        .padding()
                     
                     Spacer()
                 }

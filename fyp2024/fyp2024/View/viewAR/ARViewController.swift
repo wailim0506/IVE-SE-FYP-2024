@@ -16,6 +16,7 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
     var hotSpotName = "";
     var locManager = controllerLocation()
     
+    
     // Store a reference to the last added object
     var lastAddedObject: SCNNode?
     
@@ -36,6 +37,8 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
         // Initialize and configure the ARSCNView
         sceneView = ARSCNView(frame: self.view.frame)
         self.view.addSubview(sceneView)
+        sceneView.preferredFramesPerSecond = 30 // Reduce from default 60 FPS
+        sceneView.antialiasingMode = .none // Disable antialiasing
         
         // Set the view's delegate
         sceneView.delegate = self
@@ -80,8 +83,21 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
             
             // Check if we tapped on a node
             if let hitResult = hitTestResults.first {
-                // Remove the tapped node from the scene
-                hitResult.node.removeFromParentNode()
+                // Find the top-level node of the model
+                var targetNode: SCNNode? = hitResult.node
+                while let node = targetNode, node.parent != sceneView.scene.rootNode {
+                    targetNode = node.parent
+                }
+                
+                // Remove the top-level node (the entire model)
+                if let nodeToRemove = targetNode {
+                    nodeToRemove.removeFromParentNode()
+                    
+                    // Clear lastAddedObject if it was the removed node
+                    if nodeToRemove == lastAddedObject {
+                        lastAddedObject = nil
+                    }
+                }
             }
         }
     }
@@ -183,6 +199,8 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
         })
     }
     
+    
+    
     func storeRecord() -> Bool{
         var stored = false
         guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
@@ -256,5 +274,22 @@ class ARViewController: UIViewController, ARSCNViewDelegate {
     }
 }
 
+extension ARViewController {
+    func terminateARSession() {
+        // Pause the AR session
+        sceneView.session.pause()
+        
+        // Remove all nodes from the scene
+        sceneView.scene.rootNode.enumerateChildNodes { (node, _) in
+            node.removeFromParentNode()
+        }
+        
+        // Clear the last added object reference
+        lastAddedObject = nil
+        
+        // Optionally, remove the sceneView from the view hierarchy
+        sceneView.removeFromSuperview()
+    }
+}
 
 

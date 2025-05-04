@@ -50,4 +50,8 @@ struct ARContentView: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: ARViewController, context: Context) {
             // No updates needed for now
     }
+    
+    func terminateARSession() {
+            arViewController.terminateARSession()
+        }
 }

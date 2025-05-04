@@ -14,6 +14,7 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
     private var latitude: Double = 0
     private var longitude: Double = 0
     private var newestJSON: Any?
+    private var locationUpdateTimer: Timer?
 
     override init() {
         super.init()
@@ -25,18 +26,32 @@ class controllerLocation: NSObject, ObservableObject, CLLocationManagerDelegate 
 
     // Configure continuous location monitoring
     func setupLocationMonitoring() {
-        let status = manager.authorizationStatus
-        switch status {
-        case .notDetermined:
-            manager.requestWhenInUseAuthorization()
-        case .authorizedWhenInUse, .authorizedAlways:
-            manager.startUpdatingLocation()
-        case .denied, .restricted:
-            print("Location access denied or restricted")
-        @unknown default:
-            break
+            let status = manager.authorizationStatus
+            switch status {
+            case .notDetermined:
+                manager.requestWhenInUseAuthorization()
+            case .authorizedWhenInUse, .authorizedAlways:
+                startLocationUpdates()
+            case .denied, .restricted:
+                print("Location access denied or restricted")
+            @unknown default:
+                break
+            }
         }
-    }
+    
+    private func startLocationUpdates() {
+            manager.startUpdatingLocation()
+            
+            // Invalidate any existing timer
+            locationUpdateTimer?.invalidate()
+            
+            // Create a timer to process location updates every 10 seconds
+            locationUpdateTimer = Timer.scheduledTimer(withTimeInterval: 10.0, repeats: true) { [weak self] _ in
+                guard let self = self, let currentLocation = self.location else { return }
+                self.latitude = currentLocation.coordinate.latitude
+                self.longitude = currentLocation.coordinate.longitude
+            }
+        }
     
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let newLocation = locations.last else { return }
