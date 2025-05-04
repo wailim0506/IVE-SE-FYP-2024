@@ -19,7 +19,7 @@ struct buttonLanscapeRectangle: View {
                 .aspectRatio(contentMode: .fill)
                 .frame(width: 150, height: 200)
                 .cornerRadius(15)
-        } else if let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/uploads/HotSp/ot/\(image)") {
+        } else if let url = URL(string: "http://\(ApiConfig.shared.baseURL):8000/uploads/HotSpot/\(image)") {
             AsyncImage(url: url) { phase in
                 switch phase {
                 case .success(let image):
