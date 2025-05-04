@@ -34,6 +34,7 @@ struct viewIntroNObjPage: View {
                     
                     Spacer()
                 }
+                .padding(.bottom, 16.0)
                 
                 let urlString = "http://\(ApiConfig.shared.baseURL):8000/uploads/HotSpot/\(image)"
                 if let url = URL(string: urlString) {
@@ -78,7 +79,7 @@ struct viewIntroNObjPage: View {
                     
                     Spacer()
                 }
-                .padding(.top, 10)
+                .padding(.top, 20)
                 .padding(.leading, 15)
                 
                 Text(cleanHTML(from: description))
