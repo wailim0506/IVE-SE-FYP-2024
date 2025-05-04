@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BV1-FR-VrT">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="tXr-a1-R10">
+            <objects>
+                <viewController storyboardIdentifier="ViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="BV1-FR-VrT" customClass="ViewController" customModule="fyp2024" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" ambiguous="YES" id="Ma0-Fz-KrA">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <arscnView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="azz-PJ-fCR">
+                                <rect key="frame" x="24" y="48" width="390" height="809"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="390" id="AYO-sl-6a4"/>
+                                    <constraint firstAttribute="height" constant="650" id="juX-D6-Lae"/>
+                                </constraints>
+                            </arscnView>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" mapType="standard" translatesAutoresizingMaskIntoConstraints="NO" id="o3r-2s-jwy">
+                                <rect key="frame" x="218" y="682" width="180" height="180"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="180" id="8eN-or-ab4"/>
+                                    <constraint firstAttribute="height" constant="180" id="FwH-wd-hAd"/>
+                                </constraints>
+                            </mapView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="qRm-Jb-I29"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <constraints>
+                            <constraint firstAttribute="bottomMargin" secondItem="azz-PJ-fCR" secondAttribute="bottom" constant="1" id="0eU-g3-XLi"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="o3r-2s-jwy" secondAttribute="trailing" id="CCn-Rs-LFj"/>
+                            <constraint firstItem="azz-PJ-fCR" firstAttribute="top" secondItem="qRm-Jb-I29" secondAttribute="top" id="Jss-Tw-HLQ"/>
+                            <constraint firstAttribute="bottomMargin" secondItem="o3r-2s-jwy" secondAttribute="bottom" id="QWq-Us-fMB"/>
+                            <constraint firstItem="qRm-Jb-I29" firstAttribute="trailing" secondItem="azz-PJ-fCR" secondAttribute="trailing" id="Rh8-Y4-K68"/>
+                            <constraint firstItem="qRm-Jb-I29" firstAttribute="trailing" secondItem="azz-PJ-fCR" secondAttribute="trailing" id="S38-1T-2qG"/>
+                            <constraint firstItem="qRm-Jb-I29" firstAttribute="bottom" secondItem="azz-PJ-fCR" secondAttribute="bottom" constant="5" id="arE-dW-Kvf"/>
+                            <constraint firstItem="o3r-2s-jwy" firstAttribute="leading" secondItem="qRm-Jb-I29" secondAttribute="trailing" constant="-196" id="qLu-Nu-AgF"/>
+                            <constraint firstItem="azz-PJ-fCR" firstAttribute="top" secondItem="Ma0-Fz-KrA" secondAttribute="topMargin" constant="5" id="wE2-4P-Vgu"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="mapView" destination="o3r-2s-jwy" id="ukD-jf-hHX"/>
+                        <outlet property="sceneView" destination="azz-PJ-fCR" id="mLS-96-H8O"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="SZV-WD-TEh" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="136.80000000000001" y="133.5832083958021"/>
+        </scene>
+    </scenes>
+</document>

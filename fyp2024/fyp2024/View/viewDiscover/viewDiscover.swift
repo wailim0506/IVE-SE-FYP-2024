@@ -10,6 +10,8 @@ import MapKit
 
 struct viewDiscover: View {
     @EnvironmentObject var locManager: controllerLocation
+    
+    @State private var viewNavigationPresented = false
     @State private var name = ""
     @State private var text = ""
     @State private var firstTime = true
@@ -97,7 +99,7 @@ struct viewDiscover: View {
                         buttonBorderShape
                             .overlay{
                                 Button(action:{
-                                   //....
+                                    viewNavigationPresented = true
                                 }){
                                     Image(systemName: "figure.walk.diamond")
                                         .foregroundStyle(Color.purple)
@@ -105,6 +107,10 @@ struct viewDiscover: View {
                                         .frame(alignment: .center)
                                     
                                 }
+                            }
+                            .fullScreenCover(isPresented: $viewNavigationPresented) {
+                                StoryboardARView()  // Use our new storyboard bridge
+                                    .edgesIgnoringSafeArea(.all)
                             }
                         buttonBorderShape
                             .overlay{
