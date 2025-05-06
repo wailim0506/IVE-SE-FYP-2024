@@ -10,6 +10,8 @@ import MapKit
 
 struct viewDiscover: View {
     @EnvironmentObject var locManager: controllerLocation
+    
+    @State private var viewNavigationPresented = false
     @State private var name = ""
     @State private var text = ""
     @State private var firstTime = true
@@ -31,7 +33,7 @@ struct viewDiscover: View {
             .fill(Color(.systemBackground))
             .stroke(LinearGradient(gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]), startPoint: .bottom, endPoint: .top), lineWidth: 3.5)
                 .opacity(0.9)
-                .frame(width: 70, height: 70)
+                .frame(width: 50, height: 50)
         }
     
     var body: some View {
@@ -39,6 +41,7 @@ struct viewDiscover: View {
             HotspotMapView()
             
             Map(position: $cameraPosition, selection: $mapSelection) {
+
                 //Hotspot Pins
                 ForEach(hotSpots) { hotSpot in
                     Marker(hotSpot.name, coordinate: hotSpot.coordinate)
@@ -92,24 +95,38 @@ struct viewDiscover: View {
                 Spacer()
                 HStack{
                     Spacer()
-                    buttonBorderShape
-                        .overlay{
-                            Button(action:{
-                               updateLoc()
-                            }){
-                                Image(systemName: "location")
-                                    .foregroundStyle(Color.purple)
-                                    .font(Font.system(size: 30))
-                                    .frame(alignment: .center)
-                                
+                    VStack {
+                        buttonBorderShape
+                            .overlay{
+                                Button(action:{
+                                    viewNavigationPresented = true
+                                }){
+                                    Image(systemName: "figure.walk.diamond")
+                                        .foregroundStyle(Color.purple)
+                                        .font(Font.system(size: 24))
+                                        .frame(alignment: .center)
+                                    
+                                }
                             }
-                        }
-                            .padding(.trailing, 20)
-                            .padding(.bottom, 20)
-                            .onTapGesture {
-                                //show user location (??)
+                            .fullScreenCover(isPresented: $viewNavigationPresented) {
+                                StoryboardARView()  // Use our new storyboard bridge
+                                    .edgesIgnoringSafeArea(.all)
                             }
-                        
+                        buttonBorderShape
+                            .overlay{
+                                Button(action:{
+                                   updateLoc()
+                                }){
+                                    Image(systemName: "location")
+                                        .foregroundStyle(Color.purple)
+                                        .font(Font.system(size: 24))
+                                        .frame(alignment: .center)
+                                    
+                                }
+                            }
+                                .padding(.bottom, 20)
+                    }
+                    .padding(.trailing, 25)
                 }
             }
             

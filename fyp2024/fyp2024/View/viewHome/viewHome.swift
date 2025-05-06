@@ -10,7 +10,7 @@ import SwiftUI
 struct viewHome: View {
     @State private var isARViewPresented = false
     @State private var navigationViewPresented = false
-    @State private var viewCreatorPresented = false // Add this new state variable
+    @State private var viewCreatorPresented = false
     @EnvironmentObject var locManager: controllerLocation
     var body: some View {
         NavigationStack {
@@ -105,7 +105,9 @@ struct viewHome: View {
                             navigationViewPresented = true
                         }
                         .fullScreenCover(isPresented: $navigationViewPresented){
-                            NavigationView(destinationLat: 22.24743755439182, destinationLong: 114.15261041210759)
+                            // Replace with ViewARNavigationWrapper for AR-based navigation
+                            ViewARNavigationWrapper()
+                                .edgesIgnoringSafeArea(.all)
                         }
                 }
                 .padding(.top, 3)

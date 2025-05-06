@@ -1,20 +1,20 @@
 //
-//  ViewCreatorWrapper.swift
+//  viewARNavigationWrapper.swift
 //  fyp2024
 //
-//  Created to add a back button to ViewCreator
+//  Created by Delta Lamda on 5/5/2025.
 //
 
 import SwiftUI
 
-// This view wraps the original ViewCreator and adds a back button
-struct ViewCreatorWrapper: View {
+
+struct ViewARNavigationWrapper: View {
     @Environment(\.dismiss) private var dismiss
     
     var body: some View {
         ZStack(alignment: .topLeading) {
             // Original ViewCreator view
-            ViewCreator()
+            arNavigationView()
             
             // Back button
             Button(action: {
@@ -31,12 +31,11 @@ struct ViewCreatorWrapper: View {
                 .background(
                     Capsule()
                         .fill(
-                            .white
-//                            LinearGradient(
-//                                gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]),
-//                                startPoint: .leading,
-//                                endPoint: .trailing
-//                            )
+                            LinearGradient(
+                                gradient: Gradient(colors: [.colorLofiPink, .colorLofiBlue]),
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
                         )
                 )
                 .shadow(color: Color.black.opacity(0.2), radius: 4, x: 0, y: 2)
